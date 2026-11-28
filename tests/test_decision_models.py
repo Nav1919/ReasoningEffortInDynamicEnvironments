@@ -1,6 +1,8 @@
 # Offline checks for the shared model client.
 # They do not call Ollama and cannot be mistaken for episode performance.
+import json
 import unittest
+from unittest import mock
 
 from decision_model_experiments.models import (
     DEFAULT_REASONING_MODEL,
@@ -159,6 +161,117 @@ class InstantModelTests(unittest.TestCase):
         self.assertIsNone(result.error)
         self.assertEqual(result.output_tokens, 1)
         self.assertEqual(parse_action(result.response, result.error), "U")
+
+
+class DecisionModelTests(unittest.TestCase):
+    def test_choice_request_uses_systemone_and_freeway_actions(self):
+        captured = {}
+
+        def fake_post(endpoint, payload):
+            captured["endpoint"] = endpoint
+            captured["payload"] = payload
+            return {
+                "model": "d1",
+                "answers": {
+                    "action": {
+                        "type": "choice",
+                        "choice": "D",
+                        "probabilities": {"U": 0.2, "D": 0.7, "S": 0.1},
+                        "confidence": 0.4,
+                    },
+                },
+                "usage": {"input_tokens": 9, "output_tokens": 0},
+            }
+
+        result = _client(post_json_fn=fake_post).call_decision_model(
+            "player y is 3", ["U", "D", "S"],
+        )
+        payload = captured["payload"]
+        self.assertEqual(captured["endpoint"], "systemone")
+        self.assertEqual(payload["model"], "d1")
+        self.assertEqual(payload["state"], "player y is 3")
+        self.assertEqual(
+            payload["questions"]["action"]["criteria"],
+            {"U": "Move up", "D": "Move down", "S": "Stay"},
+        )
+        self.assertNotIn("think", payload)
+        self.assertNotIn("options", payload)
+        self.assertEqual(result.content, "D")
+        self.assertFalse(result.think)
+        self.assertEqual(result.max_tokens, 0)
+        self.assertEqual(result.input_tokens, 9)
+        self.assertEqual(result.output_tokens, 0)
+        self.assertIsNone(result.error)
+        self.assertEqual(parse_action(result.response, result.error), "D")
+
+    def test_posts_to_the_v1_systemone_path(self):
+        captured = {}
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({
+                    "model": "d1",
+                    "answers": {
+                        "action": {
+                            "type": "choice",
+                            "choice": "S",
+                            "probabilities": {"U": 0.1, "D": 0.1, "S": 0.8},
+                            "confidence": 0.6,
+                        },
+                    },
+                    "usage": {"input_tokens": 3, "output_tokens": 0},
+                }).encode("utf-8")
+
+        def fake_urlopen(request, timeout=None):
+            captured["url"] = request.full_url
+            captured["body"] = json.loads(request.data.decode("utf-8"))
+            return FakeResponse()
+
+        with mock.patch(
+            "decision_model_experiments.models.urlopen", fake_urlopen,
+        ):
+            result = ModelClient().call_decision_model("Warmup.", ("U", "D", "S"))
+        self.assertEqual(captured["url"], "http://localhost:11434/v1/systemone")
+        self.assertEqual(set(captured["body"]["questions"]["action"]["criteria"]), {"U", "D", "S"})
+        self.assertEqual(result.content, "S")
+        self.assertEqual(parse_action(result.response, result.error), "S")
+
+    def test_invalid_choice_is_not_an_action(self):
+        def fake_post(endpoint, payload):
+            return {
+                "answers": {
+                    "action": {"type": "choice", "choice": "up", "probabilities": {}, "confidence": 0},
+                },
+                "usage": {"input_tokens": 1, "output_tokens": 0},
+            }
+
+        result = _client(post_json_fn=fake_post).call_decision_model(
+            "state", {"U": "Up", "D": "Down", "S": "Stay"},
+        )
+        self.assertEqual(result.content, "up")
+        self.assertIsNone(parse_action(result.response, result.error))
+
+    def test_failed_request_is_kept(self):
+        def boom(endpoint, payload):
+            raise TimeoutError("slow")
+
+        result = _client(post_json_fn=boom).call_decision_model(
+            "state", ["U", "D", "S"],
+        )
+        self.assertIsNone(result.response)
+        self.assertEqual(result.content, "")
+        self.assertIn("TimeoutError", result.error)
+        self.assertIsNone(parse_action(result.response, result.error))
+
+    def test_fewer_than_two_categories_is_rejected(self):
+        with self.assertRaises(ValueError):
+            _client().call_decision_model("state", ["U"])
 
 
 if __name__ == "__main__":

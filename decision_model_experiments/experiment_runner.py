@@ -17,12 +17,14 @@ Usage from the repository root (no Ollama in offline tests):
         --context-mode both --observer-tokens 10 --time-pressure 3 \\
         --log-path logs/both_episode.json
 
-The pygame Freeway window is on by default. Pass `--no-render` for a
+The pygame Freeway window is on by default and opens before model warmup,
+so the board is visible while Ollama loads. Pass `--no-render` for a
 headless run (offline tests always stay headless). The installed
 RealtimeGym wheel has no sprite assets, so the window is drawn from
 `env.pos` / `env.cars` rather than `FreewayRender`.
 
-Inputs: CLI settings, a local Ollama model, and live Freeway observations.
+Inputs: CLI settings, a local Ollama observer, the System One actor
+(`/v1/systemone`), and live Freeway observations.
 Output: one JSON file per episode (`logs/decision_model_*.json` by default).
 `--log-path` refuses to overwrite an existing file.
 
@@ -51,10 +53,12 @@ from pathlib import Path
 
 from decision_model_experiments.actor_agent import FALLBACK_ACTION, ActorAgent
 from decision_model_experiments.models import (
+    DEFAULT_DECISION_MODEL,
     DEFAULT_REASONING_MODEL,
     ModelClient,
     ModelConfig,
     post_json,
+    systemone_choice_payload,
 )
 from decision_model_experiments.observer_agent import ObserverAgent
 
@@ -371,6 +375,12 @@ def build_arg_parser():
     )
     parser.add_argument("--seed", type=int, choices=range(8), default=0)
     parser.add_argument("--model", default=DEFAULT_REASONING_MODEL)
+    parser.add_argument(
+        "--decision-model",
+        default=DEFAULT_DECISION_MODEL,
+        dest="decision_model",
+        help="System One model that chooses U, D, or S (default: d1).",
+    )
     parser.add_argument("--model-seed", type=int, default=0, dest="model_seed")
     parser.add_argument(
         "--thinking",
@@ -423,6 +433,7 @@ class ExperimentRunner:
             "real_seed": None,
             "settings": {
                 "model": args.model,
+                "decision_model": getattr(args, "decision_model", DEFAULT_DECISION_MODEL),
                 "seed": args.seed,
                 "model_seed": args.model_seed,
                 "observer_tokens": args.observer_tokens,
@@ -459,24 +470,29 @@ class ExperimentRunner:
         if unused_in_observation:
             x_label += " (unused)"
             pressure_label += " (unused)"
+        decision_model = getattr(args, "decision_model", DEFAULT_DECISION_MODEL)
         print(
             f"Starting Freeway episode | mode {args.context_mode} | "
-            f"{x_label} | {pressure_label}",
+            f"actor {decision_model} | {x_label} | {pressure_label}",
             flush=True,
         )
         try:
-            # Metadata and warmup happen before reset so their latency is not
-            # mixed into the first think/act, and so a missing model fails first.
+            # Show the board before the blocking model loads. Warmup still
+            # finishes before the first action, so load time stays out of
+            # the first decision.
+            print("Fetching observer metadata...", flush=True)
             episode["model_metadata"] = post_json("show", {"model": args.model})
-            episode["warmup"] = self._warmup()
             env, real_seed, _ = _make_freeway(args.seed)
             episode["real_seed"] = int(real_seed)
             if getattr(args, "render", False):
+                print("Opening Freeway window...", flush=True)
                 self._window = _open_freeway_window(
                     f"Freeway | {args.context_mode}",
                 )
             observation, done = env.reset()
             episode["initial_observation"] = copy.deepcopy(observation)
+            self._draw_env(env)
+            episode["warmup"] = self._warmup()
             self._draw_env(env)
             if args.context_mode == "observation":
                 collisions, done = self._run_observation_loop(
@@ -533,25 +549,57 @@ class ExperimentRunner:
         return log_directory / f"decision_model_{timestamp}.json"
 
     def _warmup(self):
-        payload = {
-            "model": self.args.model,
-            "messages": [{"role": "user", "content": "Return only S."}],
-            "think": False,
-            "stream": False,
-            "keep_alive": "5m",
-        }
-        started = time.perf_counter()
-        try:
-            response = post_json("chat", payload)
-            error = None
-        except Exception as exception:
+        # Observation never calls the observer. Loading that chat model first
+        # only delays the actor and the window.
+        if self.args.context_mode == "observation":
+            print("Observer warmup skipped (observation mode).", flush=True)
+            payload = None
             response = None
-            error = f"{type(exception).__name__}: {exception}"
+            error = None
+            chat_latency = 0.0
+        else:
+            print(f"Loading observer {self.args.model}...", flush=True)
+            payload = {
+                "model": self.args.model,
+                "messages": [{"role": "user", "content": "Return only S."}],
+                "think": False,
+                "stream": False,
+                "keep_alive": "5m",
+                "options": {"num_predict": 8},
+            }
+            started = time.perf_counter()
+            try:
+                response = post_json("chat", payload)
+                error = None
+            except Exception as exception:
+                response = None
+                error = f"{type(exception).__name__}: {exception}"
+            chat_latency = time.perf_counter() - started
+            print(f"Observer ready in {chat_latency:.1f}s.", flush=True)
+        # A missing decision model fails before the first logged action.
+        decision_model = getattr(self.args, "decision_model", DEFAULT_DECISION_MODEL)
+        print(f"Loading decision model {decision_model}...", flush=True)
+        decision_payload = systemone_choice_payload(
+            decision_model,
+            "Warmup.",
+            ("U", "D", "S"),
+        )
+        decision_started = time.perf_counter()
+        decision_response = post_json("systemone", decision_payload)
+        decision_latency = time.perf_counter() - decision_started
+        print(f"Decision model ready in {decision_latency:.1f}s.", flush=True)
         return {
             "request": payload,
             "response": response,
             "error": error,
-            "latency_seconds": time.perf_counter() - started,
+            "latency_seconds": chat_latency,
+            "skipped_observer": self.args.context_mode == "observation",
+            "decision_model": {
+                "request": decision_payload,
+                "response": decision_response,
+                "error": None,
+                "latency_seconds": decision_latency,
+            },
         }
 
     def _write_log(self, log_path, episode):
@@ -703,7 +751,11 @@ class ExperimentRunner:
 def main(argv=None):
     args = parse_args(argv)
     client = ModelClient(
-        ModelConfig(reasoning_model=args.model, seed=args.model_seed),
+        ModelConfig(
+            reasoning_model=args.model,
+            decision_model=args.decision_model,
+            seed=args.model_seed,
+        ),
     )
     observer = ObserverAgent(
         client,

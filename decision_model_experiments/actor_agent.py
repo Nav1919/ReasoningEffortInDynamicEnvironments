@@ -1,7 +1,7 @@
 """Choose a Freeway action from a runner-built context.
 
-The actor is the decision model. It does not know the experimental
-`context_mode`; the runner already assembled the context string.
+The actor is the System One decision model. It does not know the
+experimental `context_mode`; the runner already assembled the context string.
 
 Import: `from decision_model_experiments.actor_agent import ActorAgent`
 Call: `ActorAgent(client).act(context) -> "U"|"D"|"S"`
@@ -15,6 +15,7 @@ from decision_model_experiments.models import parse_action
 
 
 FALLBACK_ACTION = "S"
+DECISION_ACTIONS = ("U", "D", "S")
 
 
 PROGRESS_OBJECTIVE = (
@@ -66,12 +67,10 @@ class ActorAgent:
         self.last_action_source = None
 
     def act(self, context: str) -> str:
-        """Ask the instant model for one action. Fall back to S if invalid."""
+        """Ask the System One model for one action. Fall back to S if invalid."""
         prompt = build_actor_prompt(context)
-        # Thinking stays off for the actor unless a later experiment changes this call.
-        self.last_result = self.client.call_instant_model(
-            prompt, max_tokens=self.max_tokens, think=False,
-        )
+        # One forward pass over U, D, and S. No chat generation and no thinking.
+        self.last_result = self.client.call_decision_model(prompt, DECISION_ACTIONS)
         parsed = parse_action(self.last_result.response, self.last_result.error)
         if parsed is None:
             # Preserve the failed or unparsable reply; the environment still needs an action.

@@ -9,7 +9,6 @@ from decision_model_experiments.actor_agent import (
     build_actor_prompt,
 )
 from decision_model_experiments.models import (
-    DEFAULT_REASONING_MODEL,
     GenerationResult,
     ModelClient,
     ModelConfig,
@@ -47,30 +46,38 @@ class ActorActTests(unittest.TestCase):
         self.assertEqual(list(inspect.signature(ActorAgent.act).parameters), ["self", "context"])
         self.assertNotIn("context_mode", inspect.signature(ActorAgent.__init__).parameters)
 
-    def test_act_calls_instant_model_with_thinking_off(self):
+    def test_act_calls_systemone_for_u_d_or_s(self):
         captured = {}
 
         def fake_post(endpoint, payload):
             captured["endpoint"] = endpoint
             captured["payload"] = payload
             return {
-                "message": {"content": "U", "thinking": ""},
-                "done_reason": "stop",
-                "eval_count": 1,
-                "prompt_eval_count": 12,
+                "model": payload["model"],
+                "answers": {
+                    "action": {
+                        "type": "choice",
+                        "choice": "U",
+                        "probabilities": {"U": 0.8, "D": 0.1, "S": 0.1},
+                        "confidence": 0.5,
+                    },
+                },
+                "usage": {"input_tokens": 12, "output_tokens": 0},
             }
 
         actor = _actor(fake_post, max_tokens=8)
         action = actor.act(SAMPLE_CONTEXT)
         payload = captured["payload"]
+        criteria = payload["questions"]["action"]["criteria"]
         self.assertEqual(action, "U")
         self.assertEqual(actor.last_action_source, "actor")
-        self.assertEqual(captured["endpoint"], "chat")
-        self.assertEqual(payload["model"], DEFAULT_REASONING_MODEL)
-        self.assertEqual(payload["think"], False)
-        self.assertEqual(payload["options"]["num_predict"], 8)
-        self.assertIn(SAMPLE_CONTEXT, payload["messages"][0]["content"])
-        self.assertIn("Return only U, D, or S", payload["messages"][0]["content"])
+        self.assertEqual(captured["endpoint"], "systemone")
+        self.assertEqual(payload["model"], "d1")
+        self.assertNotIn("think", payload)
+        self.assertNotIn("options", payload)
+        self.assertEqual(set(criteria), {"U", "D", "S"})
+        self.assertIn(SAMPLE_CONTEXT, payload["state"])
+        self.assertIn("Return only U, D, or S", payload["state"])
         self.assertIsInstance(actor.last_result, GenerationResult)
         self.assertEqual(actor.last_result.content, "U")
         self.assertFalse(actor.last_result.think)
@@ -78,7 +85,17 @@ class ActorActTests(unittest.TestCase):
 
     def test_prose_is_a_failure_plus_fallback_s(self):
         def fake_post(endpoint, payload):
-            return {"message": {"content": "Choose U"}, "done_reason": "stop"}
+            return {
+                "answers": {
+                    "action": {
+                        "type": "choice",
+                        "choice": "Choose U",
+                        "probabilities": {"Choose U": 1},
+                        "confidence": 1,
+                    },
+                },
+                "usage": {"input_tokens": 4, "output_tokens": 0},
+            }
 
         actor = _actor(fake_post)
         self.assertEqual(actor.act(SAMPLE_CONTEXT), FALLBACK_ACTION)
