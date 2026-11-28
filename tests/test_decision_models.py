@@ -8,6 +8,7 @@ from decision_model_experiments.models import (
     DEFAULT_REASONING_MODEL,
     ModelClient,
     ModelConfig,
+    choice_probabilities,
     parse_action,
 )
 
@@ -29,6 +30,23 @@ class ParseActionTests(unittest.TestCase):
                             "done_reason": reason}
                 self.assertEqual(parse_action(response), expected)
         self.assertIsNone(parse_action(None, "HTTP failed"))
+
+    def test_choice_probabilities_keep_u_d_and_s(self):
+        response = {
+            "answers": {
+                "action": {
+                    "type": "choice",
+                    "choice": "U",
+                    "probabilities": {"U": 0.4028833245836498, "d": 0.271, "S": "0.326"},
+                },
+            },
+        }
+        self.assertEqual(
+            choice_probabilities(response),
+            {"U": 0.4028833245836498, "D": 0.271, "S": 0.326},
+        )
+        self.assertIsNone(choice_probabilities({"answers": {"action": {"choice": "U"}}}))
+        self.assertIsNone(choice_probabilities(None))
 
 
 class ReasoningModelTests(unittest.TestCase):

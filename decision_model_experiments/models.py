@@ -94,24 +94,53 @@ def systemone_choice_payload(model, state, categories, keep_alive="5m"):
     }
 
 
-def _systemone_choice(response):
+def _systemone_answer(response):
+    # The named question is the Freeway action. Some replies omit that key
+    # and put the only choice answer under another name.
+    if not isinstance(response, dict):
+        return None
     answers = response.get("answers")
     if not isinstance(answers, dict):
         return None
     answer = answers.get(DECISION_QUESTION)
+    if isinstance(answer, dict):
+        return answer
+    for candidate in answers.values():
+        if isinstance(candidate, dict) and candidate.get("type") == "choice":
+            return candidate
+    return None
+
+
+def _systemone_choice(response):
+    answer = _systemone_answer(response)
     if not isinstance(answer, dict):
-        for candidate in answers.values():
-            if isinstance(candidate, dict) and candidate.get("type") == "choice":
-                answer = candidate
-                break
-        else:
-            return None
+        return None
     if answer.get("type") not in (None, "choice"):
         return None
     choice = answer.get("choice")
     if not isinstance(choice, str):
         return None
     return choice
+
+
+def choice_probabilities(response):
+    """Return U/D/S probabilities from a System One reply, or None if absent."""
+    answer = _systemone_answer(response)
+    if not isinstance(answer, dict):
+        return None
+    raw = answer.get("probabilities")
+    if not isinstance(raw, dict) or not raw:
+        return None
+    probabilities = {}
+    for key, value in raw.items():
+        label = str(key).strip().upper()
+        if label not in {"U", "D", "S"}:
+            continue
+        try:
+            probabilities[label] = float(value)
+        except (TypeError, ValueError):
+            continue
+    return probabilities or None
 
 
 def parse_action(response, error=None):

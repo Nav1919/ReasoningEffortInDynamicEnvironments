@@ -24,6 +24,7 @@ from decision_model_experiments.experiment_runner import (
     build_actor_context,
     count_reasoning_tokens,
     draw_freeway_surface,
+    format_move_probabilities,
     join_reasoning_tokens,
     parse_args,
     reveal_prefix_lengths,
@@ -46,6 +47,37 @@ LIVE_OBSERVATION = {
     "game_turn": 2,
     "state": {"player_states": 3, "car_states": [[1, 12, "right", 6, 4]]},
 }
+
+
+class MoveProbabilityPrintTests(unittest.TestCase):
+    def test_turn_line_lists_each_action_probability(self):
+        result = GenerationResult(
+            prompt="state",
+            max_tokens=0,
+            think=False,
+            payload={},
+            response={
+                "answers": {
+                    "action": {
+                        "type": "choice",
+                        "choice": "U",
+                        "probabilities": {"U": 0.4028, "D": 0.2712, "S": 0.326},
+                    },
+                },
+            },
+            error=None,
+            content="U",
+            thinking="",
+            done_reason="stop",
+            output_tokens=0,
+            input_tokens=10,
+            latency_seconds=0.1,
+        )
+        self.assertEqual(
+            format_move_probabilities(result),
+            "U=0.403 D=0.271 S=0.326",
+        )
+        self.assertEqual(format_move_probabilities(None), "probabilities unavailable")
 
 
 class TokenizationMethodTests(unittest.TestCase):

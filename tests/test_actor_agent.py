@@ -27,10 +27,20 @@ class ActorPromptTests(unittest.TestCase):
     def test_prompt_includes_context_and_asks_for_an_action_letter(self):
         prompt = build_actor_prompt(SAMPLE_CONTEXT)
         self.assertIn(SAMPLE_CONTEXT, prompt)
-        self.assertIn("Choose one action", prompt)
-        self.assertIn("Return only U, D, or S", prompt)
-        self.assertIn("Your objective is to CROSS", prompt)
-        self.assertIn("Make upward progress when possible", prompt)
+        self.assertIn("The goal is to get to y=9", prompt)
+        self.assertIn("U is the only move that gains a lane toward y=9", prompt)
+        self.assertIn("D spends one lane of that progress to get out of the way", prompt)
+        self.assertIn("U increases y by 1", prompt)
+        self.assertIn("D decreases y by 1", prompt)
+        self.assertIn("S leaves y unchanged", prompt)
+        self.assertIn("state.player_states is the player's current y", prompt)
+        self.assertIn("[lane_y, head_x, direction, speed, length]", prompt)
+        self.assertIn(
+            "Use the JSON to see where each block will go in the future, and base the decision on that",
+            prompt,
+        )
+        self.assertIn("Choose U, D, or S", prompt)
+        self.assertNotIn("highest score possible", prompt)
         self.assertNotIn("context_mode", prompt)
         self.assertNotIn("Write reasoning only", prompt)
         self.assertNotIn("do not choose an action letter", prompt)
@@ -77,7 +87,7 @@ class ActorActTests(unittest.TestCase):
         self.assertNotIn("options", payload)
         self.assertEqual(set(criteria), {"U", "D", "S"})
         self.assertIn(SAMPLE_CONTEXT, payload["state"])
-        self.assertIn("Return only U, D, or S", payload["state"])
+        self.assertIn("Choose U, D, or S", payload["state"])
         self.assertIsInstance(actor.last_result, GenerationResult)
         self.assertEqual(actor.last_result.content, "U")
         self.assertFalse(actor.last_result.think)

@@ -57,6 +57,7 @@ from decision_model_experiments.models import (
     DEFAULT_REASONING_MODEL,
     ModelClient,
     ModelConfig,
+    choice_probabilities,
     post_json,
     systemone_choice_payload,
 )
@@ -194,6 +195,26 @@ def generation_result_fields(result):
         "input_tokens": result.input_tokens,
         "latency_seconds": result.latency_seconds,
     }
+
+
+def format_move_probabilities(result):
+    """Text for the turn line: the decision model's probability for U, D, and S.
+
+    The printed letter is the chosen action. These numbers are the distribution
+    that choice came from. A missing or failed reply has no distribution.
+    """
+    response = getattr(result, "response", None)
+    probabilities = choice_probabilities(response)
+    if not probabilities:
+        return "probabilities unavailable"
+    parts = []
+    for action in ("U", "D", "S"):
+        value = probabilities.get(action)
+        if value is None:
+            parts.append(f"{action}=?")
+        else:
+            parts.append(f"{action}={value:.3f}")
+    return " ".join(parts)
 
 
 def unused_reasoning_from_trace(trace, revealed_token_count, method=TOKENIZATION_METHOD):
@@ -724,6 +745,7 @@ class ExperimentRunner:
         })
         print(
             f"Turn {env.game_turn:3d} | {action} | {source} | "
+            f"{format_move_probabilities(self.actor.last_result)} | "
             f"revealed {revealed_token_count} | "
             f"Score {score} | Collision {collided}",
             flush=True,
