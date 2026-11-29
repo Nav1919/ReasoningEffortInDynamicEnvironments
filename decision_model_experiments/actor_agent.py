@@ -1,7 +1,7 @@
 """Choose a Freeway action from a runner-built context.
 
-The actor is the decision model. It does not know the experimental
-`context_mode`; the runner already assembled the context string.
+The actor is the System One decision model. It does not know the
+experimental `context_mode`; the runner already assembled the context string.
 
 Import: `from decision_model_experiments.actor_agent import ActorAgent`
 Call: `ActorAgent(client).act(context) -> "U"|"D"|"S"`
@@ -15,42 +15,29 @@ from decision_model_experiments.models import parse_action
 
 
 FALLBACK_ACTION = "S"
-
-
-PROGRESS_OBJECTIVE = (
-    "Your objective is to CROSS, not to survive at the starting line. "
-    "Staying forever loses at turn 100. Make upward progress when possible; "
-    "use S or D when traffic makes that useful. S is not automatically safe "
-    "in a traffic lane. Choose for the next action opportunity despite "
-    "uncertainty; do not wait forever for a perfectly certain crossing.\n"
-)
+DECISION_ACTIONS = ("U", "D", "S")
 
 
 def build_actor_prompt(context):
-    # Ask for a single executable letter. Do not mention context_mode; the
-    # runner already chose what to put in `context`. Omit wall-clock tick
-    # language because this experiment is discrete token-reveal, not latency.
-    # The progress prefix is the same crossing guidance as run_model_freeway.py
-    # `--prompt progress`: the original wording prefers S at y=0.
-    return (
-        PROGRESS_OBJECTIVE
-        + "Play Freeway. Choose one action: U (up), D (down), or S (stay). "
-        "Reach y=9 from y=0 while avoiding cars in lanes y=1 through y=8. "
-        "U increases player y by 1; D decreases it by 1; S leaves it unchanged. "
-        "The player stays at x=0. player_states is player y. "
-        "Each car_states entry is [lane_y, head_x, direction, speed, length]. "
-        "Positions, speed, and length use units of 1/12 of a board column. "
-        "Speed is the positive distance moved per turn. "
-        "For right-moving cars the tail is head_x-length; "
-        "for left-moving cars it is head_x+length. Cars wrap around the board. "
-        "The player moves before cars move and collisions are checked. "
-        "A collision resets the player and traffic to their starting layout. "
-        "Score starts at 100 and falls by 1 each turn. "
-        "The episode ends on reaching the goal or after 100 turns. "
-        "Return only U, D, or S.\n\n"
-        "Context:\n"
-        + context
-    )
+    # Ask for one letter. Do not mention context_mode; the runner already
+    # chose what to put in `context`. The JSON is the only board description,
+    # and the choice is based on where those blocks move next.
+    return f"""The goal is to get to y=9 starting from y=0. 
+Balance U, D, and S between making forward progress and avoiding obstacles.
+U is the only move that gains a lane toward y=9, so choose it when the lane above is open. U into a block throws away the lanes already gained and makes the goal harder.
+D spends one lane of that progress to get out of the way. Choose D when U would hit a block and stepping back avoids it; the lane you give up is the cost of keeping the rest. Use S when U would hit and the current lane stays clear, because D would spend progress you do not need to give up.
+U increases y by 1. D decreases y by 1. S leaves y unchanged. 
+Read the JSON below. state.player_states is the player's current y. 
+Each state.car_states entry is one block: [lane_y, head_x, direction, speed, length]. 
+lane_y is the block's lane. head_x is its front. The player is at x=0. 
+direction is "right" or "left". speed is how far the block moves each turn. 
+length is how far the body extends behind the head. 
+The tail is head_x-length for "right" and head_x+length for "left".
+Use the JSON to see where each block will go in the future, and base the decision on that. 
+Choose U, D, or S.
+
+Context:
+{context}"""
 
 
 class ActorAgent:
@@ -66,12 +53,10 @@ class ActorAgent:
         self.last_action_source = None
 
     def act(self, context: str) -> str:
-        """Ask the instant model for one action. Fall back to S if invalid."""
+        """Ask the System One model for one action. Fall back to S if invalid."""
         prompt = build_actor_prompt(context)
-        # Thinking stays off for the actor unless a later experiment changes this call.
-        self.last_result = self.client.call_instant_model(
-            prompt, max_tokens=self.max_tokens, think=False,
-        )
+        # One forward pass over U, D, and S. No chat generation and no thinking.
+        self.last_result = self.client.call_decision_model(prompt, DECISION_ACTIONS)
         parsed = parse_action(self.last_result.response, self.last_result.error)
         if parsed is None:
             # Preserve the failed or unparsable reply; the environment still needs an action.

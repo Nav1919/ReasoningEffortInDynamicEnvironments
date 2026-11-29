@@ -24,6 +24,7 @@ from decision_model_experiments.experiment_runner import (
     build_actor_context,
     count_reasoning_tokens,
     draw_freeway_surface,
+    format_move_probabilities,
     join_reasoning_tokens,
     parse_args,
     reveal_prefix_lengths,
@@ -46,6 +47,37 @@ LIVE_OBSERVATION = {
     "game_turn": 2,
     "state": {"player_states": 3, "car_states": [[1, 12, "right", 6, 4]]},
 }
+
+
+class MoveProbabilityPrintTests(unittest.TestCase):
+    def test_turn_line_lists_each_action_probability(self):
+        result = GenerationResult(
+            prompt="state",
+            max_tokens=0,
+            think=False,
+            payload={},
+            response={
+                "answers": {
+                    "action": {
+                        "type": "choice",
+                        "choice": "U",
+                        "probabilities": {"U": 0.4028, "D": 0.2712, "S": 0.326},
+                    },
+                },
+            },
+            error=None,
+            content="U",
+            thinking="",
+            done_reason="stop",
+            output_tokens=0,
+            input_tokens=10,
+            latency_seconds=0.1,
+        )
+        self.assertEqual(
+            format_move_probabilities(result),
+            "U=0.403 D=0.271 S=0.326",
+        )
+        self.assertEqual(format_move_probabilities(None), "probabilities unavailable")
 
 
 class TokenizationMethodTests(unittest.TestCase):
@@ -304,7 +336,7 @@ class FakeEnv:
 
 
 EXPECTED_SETTINGS_KEYS = {
-    "model", "seed", "model_seed", "observer_tokens", "time_pressure",
+    "model", "decision_model", "seed", "model_seed", "observer_tokens", "time_pressure",
     "context_mode", "observation_freshness", "tokenization_method",
     "observer_tokens_unused", "time_pressure_unused", "thinking",
     "thinking_unused", "board", "fallback_action", "actor_thinking",
@@ -341,6 +373,7 @@ class ParseArgsTests(unittest.TestCase):
         self.assertEqual(args.time_pressure, 3)
         self.assertEqual(args.thinking, "on")
         self.assertEqual(args.model, "qwen3:4b-q4_K_M")
+        self.assertEqual(args.decision_model, "d1")
         self.assertTrue(args.render)
 
     def test_no_render_disables_the_pygame_window(self):
@@ -385,11 +418,25 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
         parameters = list(inspect.signature(ExperimentRunner.__init__).parameters)
         self.assertEqual(parameters, ["self", "observer", "actor", "args"])
 
-    def test_warmup_and_metadata_happen_before_reset(self):
+    def test_observation_shows_the_board_before_loading_the_actor(self):
+        # The window opens before System One loads. Observation does not
+        # warm the unused observer chat model.
         events = []
         env = FakeEnv([LIVE_OBSERVATION], done_after=1, events=events)
-        self._run(RaisingObserver(), RecordingActor(), env, context_mode="observation")
-        self.assertEqual(events[:3], ["show", "chat", "reset"])
+        _, saved, _, _ = self._run(
+            RaisingObserver(), RecordingActor(), env, context_mode="observation",
+        )
+        self.assertEqual(events[:3], ["show", "reset", "systemone"])
+        self.assertNotIn("chat", events)
+        self.assertTrue(saved["warmup"]["skipped_observer"])
+
+    def test_reasoning_warms_the_observer_after_the_board_is_ready(self):
+        events = []
+        env = FakeEnv([LIVE_OBSERVATION], done_after=1, events=events)
+        self._run(
+            StubObserver(["a b c"]), RecordingActor(), env, context_mode="reasoning",
+        )
+        self.assertEqual(events[:4], ["show", "reset", "chat", "systemone"])
 
     def test_render_true_opens_our_window_not_upstream_sprites(self):
         env = FakeEnv([LIVE_OBSERVATION], done_after=1)
@@ -527,7 +574,17 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
 
     def test_invalid_actor_output_is_logged_as_fallback(self):
         def actor_post(endpoint, payload):
-            return {"message": {"content": "Choose U"}, "done_reason": "stop"}
+            return {
+                "answers": {
+                    "action": {
+                        "type": "choice",
+                        "choice": "Choose U",
+                        "probabilities": {"Choose U": 1},
+                        "confidence": 1,
+                    },
+                },
+                "usage": {"input_tokens": 4, "output_tokens": 0},
+            }
 
         actor = ActorAgent(ModelClient(ModelConfig(), post_json_fn=actor_post))
         env = FakeEnv([LIVE_OBSERVATION], done_after=1)
