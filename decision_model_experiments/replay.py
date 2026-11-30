@@ -19,7 +19,11 @@ import gzip
 import json
 from pathlib import Path
 
-from decision_model_experiments.experiment_runner import convert_scalar, _make_freeway
+from decision_model_experiments.experiment_runner import (
+    REPLAY_CONTEXT_MODES,
+    convert_scalar,
+    _make_freeway,
+)
 
 
 @dataclass(frozen=True)
@@ -65,8 +69,8 @@ class ReplayTrace:
         _require(isinstance(episode, dict), "Episode must be a JSON object")
         _require(episode.get("environment") == "Freeway-v0", "Expected Freeway-v0")
         _require(isinstance(episode.get("settings"), dict), "Missing settings")
-        _require(episode["settings"].get("context_mode") in
-                 ("observation", "reasoning", "both"), "Missing decision-model context_mode")
+        _require(episode["settings"].get("context_mode") in REPLAY_CONTEXT_MODES,
+                 "Missing decision-model context_mode")
         for key in ("steps", "observer_cycles"):
             _require(isinstance(episode.get(key), list), f"Missing {key} list")
         _require(isinstance(episode.get("summary"), dict), "Missing summary")

@@ -28,8 +28,13 @@ class ActorPromptTests(unittest.TestCase):
         prompt = build_actor_prompt(SAMPLE_CONTEXT, current_y=0)
         self.assertIn(SAMPLE_CONTEXT, prompt)
         self.assertTrue(prompt.startswith(
-            "The goal is to get to y=9, you are currently at y=0."
+            "The ultimate goal is to reach y=9 by making forward progress. You are at y=0."
         ))
+        self.assertIn("take that advice into account", prompt)
+        self.assertIn("How to read the JSON", prompt)
+        self.assertIn("Positive head_x is to the right of the player", prompt)
+        self.assertIn("In state_string the first line is y=9 and the last line is y=0", prompt)
+        self.assertNotIn("You are currently at 9", prompt)
         self.assertNotIn("starting from y=0", prompt)
         self.assertIn("U is the only move that gains a lane toward y=9", prompt)
         self.assertIn("D spends one lane of that progress to get out of the way", prompt)
@@ -50,7 +55,11 @@ class ActorPromptTests(unittest.TestCase):
 
     def test_prompt_does_not_name_experimental_modes(self):
         instructions = build_actor_prompt("lane 1 is empty", current_y=4).split("Context:")[0]
-        self.assertIn("The goal is to get to y=9, you are currently at y=4.", instructions)
+        self.assertIn(
+            "The ultimate goal is to reach y=9 by making forward progress. You are at y=4.",
+            instructions,
+        )
+        self.assertNotIn("You are at y=9", instructions)
         for mode_name in ("reasoning", "observation", "both"):
             self.assertNotIn(mode_name, instructions)
 
@@ -95,7 +104,7 @@ class ActorActTests(unittest.TestCase):
         self.assertEqual(set(criteria), {"U", "D", "S"})
         self.assertIn(SAMPLE_CONTEXT, payload["state"])
         self.assertTrue(payload["state"].startswith(
-            "The goal is to get to y=9, you are currently at y=0."
+            "The ultimate goal is to reach y=9 by making forward progress. You are at y=0."
         ))
         self.assertIn("Choose U, D, or S", payload["state"])
         self.assertIsInstance(actor.last_result, GenerationResult)
