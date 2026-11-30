@@ -296,7 +296,7 @@ class RecordingActor:
         self.last_result = None
         self.last_action_source = source
 
-    def act(self, context):
+    def act(self, context, current_y=None, goal_y=None):
         self.calls.append(context)
         return self.action
 
@@ -594,6 +594,9 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
         self.assertEqual(saved["steps"][0]["action"], "S")
         self.assertEqual(saved["steps"][0]["source"], "fallback")
         self.assertEqual(saved["steps"][0]["actor_result"]["content"], "Choose U")
+        self.assertTrue(saved["steps"][0]["actor_result"]["prompt"].startswith(
+            "The goal is to get to y=9, you are currently at y=3."
+        ))
 
     def test_success_is_terminal_u_from_player_y8(self):
         at_goal_line = {

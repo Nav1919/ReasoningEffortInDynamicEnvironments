@@ -4,7 +4,7 @@ The actor is the System One decision model. It does not know the
 experimental `context_mode`; the runner already assembled the context string.
 
 Import: `from decision_model_experiments.actor_agent import ActorAgent`
-Call: `ActorAgent(client).act(context) -> "U"|"D"|"S"`
+Call: `ActorAgent(client).act(context, current_y) -> "U"|"D"|"S"`
 `actor.last_result` is the full `GenerationResult` for tokens, latency, and failures.
 `actor.last_action_source` is `"actor"` on a parsed letter, otherwise `"fallback"`.
 
@@ -16,13 +16,19 @@ from decision_model_experiments.models import parse_action
 
 FALLBACK_ACTION = "S"
 DECISION_ACTIONS = ("U", "D", "S")
+# Freeway's goal row. The player starts at y=0 and finishes by reaching y=9.
+FREEWAY_GOAL_Y = 9
 
 
-def build_actor_prompt(context):
+def build_actor_prompt(context, current_y, goal_y=FREEWAY_GOAL_Y):
     # Ask for one letter. Do not mention context_mode; the runner already
     # chose what to put in `context`. The JSON is the only board description,
     # and the choice is based on where those blocks move next.
-    return f"""The goal is to get to y=9 starting from y=0. 
+    # Restate the goal and the live y on every turn so the choice stays
+    # anchored to the current position, not the starting line.
+    current_y = int(current_y)
+    goal_y = int(goal_y)
+    return f"""The goal is to get to y={goal_y}, you are currently at y={current_y}.
 Balance U, D, and S between making forward progress and avoiding obstacles.
 U is the only move that gains a lane toward y=9, so choose it when the lane above is open. U into a block throws away the lanes already gained and makes the goal harder.
 D spends one lane of that progress to get out of the way. Choose D when U would hit a block and stepping back avoids it; the lane you give up is the cost of keeping the rest. Use S when U would hit and the current lane stays clear, because D would spend progress you do not need to give up.
@@ -52,9 +58,9 @@ class ActorAgent:
         self.last_result = None
         self.last_action_source = None
 
-    def act(self, context: str) -> str:
+    def act(self, context: str, current_y: int, goal_y: int = FREEWAY_GOAL_Y) -> str:
         """Ask the System One model for one action. Fall back to S if invalid."""
-        prompt = build_actor_prompt(context)
+        prompt = build_actor_prompt(context, current_y, goal_y=goal_y)
         # One forward pass over U, D, and S. No chat generation and no thinking.
         self.last_result = self.client.call_decision_model(prompt, DECISION_ACTIONS)
         parsed = parse_action(self.last_result.response, self.last_result.error)

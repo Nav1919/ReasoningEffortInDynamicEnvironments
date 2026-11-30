@@ -356,6 +356,19 @@ def _make_freeway(seed):
     return realtimegym.make("Freeway-v0", seed=seed, render=False)
 
 
+def _current_player_y(observation):
+    """Live player row for the actor's goal line. Freeway stores it in player_states."""
+    if not isinstance(observation, dict):
+        raise ValueError("actor goal line needs an observation dict with state.player_states")
+    state = observation.get("state")
+    if not isinstance(state, dict) or "player_states" not in state:
+        raise ValueError("actor goal line needs state.player_states")
+    value = state["player_states"]
+    if hasattr(value, "item"):
+        value = value.item()
+    return int(value)
+
+
 def _reached_goal(done, steps):
     # Moving up from y=8 reaches the goal, including on the last turn.
     last_step = steps[-1] if steps else None
@@ -723,7 +736,7 @@ class ExperimentRunner:
         observer_cycle_id,
         collisions,
     ):
-        action = self.actor.act(context)
+        action = self.actor.act(context, current_y=_current_player_y(observation))
         source = self.actor.last_action_source or "fallback"
         before = copy.deepcopy(observation)
         observation_after, done, score, collided = env.step(action)
