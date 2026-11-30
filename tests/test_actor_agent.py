@@ -25,9 +25,17 @@ def _actor(post_json_fn, **kwargs):
 
 class ActorPromptTests(unittest.TestCase):
     def test_prompt_includes_context_and_asks_for_an_action_letter(self):
-        prompt = build_actor_prompt(SAMPLE_CONTEXT)
+        prompt = build_actor_prompt(SAMPLE_CONTEXT, current_y=0)
         self.assertIn(SAMPLE_CONTEXT, prompt)
-        self.assertIn("The goal is to get to y=9", prompt)
+        self.assertTrue(prompt.startswith(
+            "The ultimate goal is to reach y=9 by making forward progress. You are at y=0."
+        ))
+        self.assertIn("take that advice into account", prompt)
+        self.assertIn("How to read the JSON", prompt)
+        self.assertIn("Positive head_x is to the right of the player", prompt)
+        self.assertIn("In state_string the first line is y=9 and the last line is y=0", prompt)
+        self.assertNotIn("You are currently at 9", prompt)
+        self.assertNotIn("starting from y=0", prompt)
         self.assertIn("U is the only move that gains a lane toward y=9", prompt)
         self.assertIn("D spends one lane of that progress to get out of the way", prompt)
         self.assertIn("U increases y by 1", prompt)
@@ -46,14 +54,22 @@ class ActorPromptTests(unittest.TestCase):
         self.assertNotIn("do not choose an action letter", prompt)
 
     def test_prompt_does_not_name_experimental_modes(self):
-        instructions = build_actor_prompt("lane 1 is empty").split("Context:")[0]
+        instructions = build_actor_prompt("lane 1 is empty", current_y=4).split("Context:")[0]
+        self.assertIn(
+            "The ultimate goal is to reach y=9 by making forward progress. You are at y=4.",
+            instructions,
+        )
+        self.assertNotIn("You are at y=9", instructions)
         for mode_name in ("reasoning", "observation", "both"):
             self.assertNotIn(mode_name, instructions)
 
 
 class ActorActTests(unittest.TestCase):
     def test_act_does_not_take_context_mode(self):
-        self.assertEqual(list(inspect.signature(ActorAgent.act).parameters), ["self", "context"])
+        self.assertEqual(
+            list(inspect.signature(ActorAgent.act).parameters),
+            ["self", "context", "current_y", "goal_y"],
+        )
         self.assertNotIn("context_mode", inspect.signature(ActorAgent.__init__).parameters)
 
     def test_act_calls_systemone_for_u_d_or_s(self):
@@ -76,7 +92,7 @@ class ActorActTests(unittest.TestCase):
             }
 
         actor = _actor(fake_post, max_tokens=8)
-        action = actor.act(SAMPLE_CONTEXT)
+        action = actor.act(SAMPLE_CONTEXT, current_y=0)
         payload = captured["payload"]
         criteria = payload["questions"]["action"]["criteria"]
         self.assertEqual(action, "U")
@@ -87,6 +103,9 @@ class ActorActTests(unittest.TestCase):
         self.assertNotIn("options", payload)
         self.assertEqual(set(criteria), {"U", "D", "S"})
         self.assertIn(SAMPLE_CONTEXT, payload["state"])
+        self.assertTrue(payload["state"].startswith(
+            "The ultimate goal is to reach y=9 by making forward progress. You are at y=0."
+        ))
         self.assertIn("Choose U, D, or S", payload["state"])
         self.assertIsInstance(actor.last_result, GenerationResult)
         self.assertEqual(actor.last_result.content, "U")
@@ -108,7 +127,7 @@ class ActorActTests(unittest.TestCase):
             }
 
         actor = _actor(fake_post)
-        self.assertEqual(actor.act(SAMPLE_CONTEXT), FALLBACK_ACTION)
+        self.assertEqual(actor.act(SAMPLE_CONTEXT, current_y=0), FALLBACK_ACTION)
         self.assertEqual(actor.last_action_source, "fallback")
         self.assertEqual(actor.last_result.content, "Choose U")
 
@@ -117,7 +136,7 @@ class ActorActTests(unittest.TestCase):
             return {"message": {"content": "U"}, "done_reason": "length"}
 
         actor = _actor(fake_post)
-        self.assertEqual(actor.act(SAMPLE_CONTEXT), FALLBACK_ACTION)
+        self.assertEqual(actor.act(SAMPLE_CONTEXT, current_y=0), FALLBACK_ACTION)
         self.assertEqual(actor.last_action_source, "fallback")
 
     def test_failed_request_is_kept_and_falls_back_to_s(self):
@@ -125,7 +144,7 @@ class ActorActTests(unittest.TestCase):
             raise TimeoutError("slow")
 
         actor = _actor(boom)
-        self.assertEqual(actor.act(SAMPLE_CONTEXT), FALLBACK_ACTION)
+        self.assertEqual(actor.act(SAMPLE_CONTEXT, current_y=0), FALLBACK_ACTION)
         self.assertEqual(actor.last_action_source, "fallback")
         self.assertEqual(actor.last_result.content, "")
         self.assertIsNone(actor.last_result.response)

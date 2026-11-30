@@ -1,21 +1,26 @@
 """Run one discrete Freeway episode with token-reveal time pressure.
 
 The runner owns the episode loop, the reveal schedule, and the actor
-context string. Time pressure is how many new reasoning tokens are
-appended each environment step, not wall-clock delay. The actor never
-sees `context_mode`; this module chooses what to put in `context`.
+context string. Time pressure is how many new advice or reasoning tokens
+are appended each environment step, not wall-clock delay. The actor never
+sees which experiment is running; this module chooses what to put in
+`context`.
 
 Usage from the repository root (no Ollama in offline tests):
 
     python -m decision_model_experiments.experiment_runner --help
     python -m decision_model_experiments.experiment_runner \\
-        --context-mode observation --log-path logs/observation_episode.json
+        --state --log-path logs/state_episode.json
     python -m decision_model_experiments.experiment_runner \\
-        --context-mode reasoning --observer-tokens 10 --time-pressure 3 \\
-        --log-path logs/reasoning_episode.json
+        --observer --observer-tokens 10 --time-pressure 3 \\
+        --log-path logs/observer_episode.json
     python -m decision_model_experiments.experiment_runner \\
-        --context-mode both --observer-tokens 10 --time-pressure 3 \\
-        --log-path logs/both_episode.json
+        --advisor --thinking on --observer-tokens 64 --time-pressure 8 \\
+        --log-path logs/advisor_episode.json
+    python -m decision_model_experiments.experiment_runner \\
+        --generic --time-pressure 8 --log-path logs/generic_episode.json
+    python -m decision_model_experiments.experiment_runner \\
+        --domain --time-pressure 8 --log-path logs/domain_episode.json
 
 The pygame Freeway window is on by default and opens before model warmup,
 so the board is visible while Ollama loads. Pass `--no-render` for a
@@ -23,17 +28,21 @@ headless run (offline tests always stay headless). The installed
 RealtimeGym wheel has no sprite assets, so the window is drawn from
 `env.pos` / `env.cars` rather than `FreewayRender`.
 
-Inputs: CLI settings, a local Ollama observer, the System One actor
-(`/v1/systemone`), and live Freeway observations.
+Inputs: CLI settings, an optional local Ollama advisor or observer, the
+System One actor (`/v1/systemone`), and live Freeway observations.
 Output: one JSON file per episode (`logs/decision_model_*.json` by default).
 `--log-path` refuses to overwrite an existing file.
 
-`observation` is one `act`/`step` per current state and never calls the
-observer. `reasoning` / `both` call `observer.think` once per trace, then
-reveal `time_pressure` tokens per step until that trace is exhausted or
-the episode ends. Inner-loop length uses the actual token count, so a
-short or empty observer reply does not invent extra steps. `x` and
-`time_pressure` are ignored in `observation` and logged as unused.
+`--state` is one `act`/`step` per current state and never calls a second
+model. `--observer` reveals the observer trace, thinking included.
+`--advisor` reveals the advisor's final answer only. `--generic` reveals
+the fixed game advice. `--domain` reveals the same kind of fixed advice,
+worded as a knowledge-work routing task. Those four call their source
+once, reveal `time_pressure` tokens per step, and call it again after
+that text has been fully revealed. The inner-loop length uses the actual
+token count, so a short or empty reply does not invent extra steps.
+Generation budget and thinking are unused for `--state`, `--generic`,
+and `--domain`. Time pressure is unused for `--state`.
 
 `TOKENIZATION_METHOD` is the named approximation (`whitespace`) used
 because model tokenization is unavailable offline; record this name in
@@ -52,6 +61,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from decision_model_experiments.actor_agent import FALLBACK_ACTION, ActorAgent
+from decision_model_experiments.advisor_agent import AdvisorAgent
+from decision_model_experiments.domain_knowledge import DomainKnowledgeAgent
+from decision_model_experiments.generic_advisor_agent import GenericAdvisorAgent
 from decision_model_experiments.models import (
     DEFAULT_DECISION_MODEL,
     DEFAULT_REASONING_MODEL,
@@ -124,13 +136,23 @@ def revealed_reasoning_prefixes(trace, time_pressure, method=TOKENIZATION_METHOD
     return [join_reasoning_tokens(tokens[:length], method=method) for length in lengths]
 
 
-# Locked inner-loop policy: `both` (and `observation`) use the state the
-# runner passes in, which is the live env observation after previous steps.
-# Do not add a frozen-snapshot argument; the observer's original view stays
-# out of actor context unless the caller passes that same dict as `observation`.
+# Locked inner-loop policy: every experiment uses the state the runner
+# passes in, which is the live env observation after previous steps.
+# Do not add a frozen-snapshot argument; the second model's original view
+# stays out of actor context unless the caller passes that same dict.
 OBSERVATION_FRESHNESS = "live"
-CONTEXT_MODES = ("reasoning", "observation", "both")
+EXPERIMENT_MODES = ("state", "advisor", "observer", "generic", "domain")
+# Revealed text in these modes is labeled Advice. The actor still does not
+# learn which mode produced it.
+ADVICE_CONTEXT_MODES = ("advisor", "generic", "domain")
+# Fixed text. These modes do not call the chat model.
+FIXED_ADVICE_MODES = ("generic", "domain")
+# Saved episodes from the earlier three-way comparison. Replay still accepts
+# them. New runs record one of EXPERIMENT_MODES.
+LEGACY_CONTEXT_MODES = ("reasoning", "observation", "both")
+REPLAY_CONTEXT_MODES = LEGACY_CONTEXT_MODES + EXPERIMENT_MODES
 REVEALED_REASONING_LABEL = "Revealed reasoning:"
+ADVICE_LABEL = "Advice:"
 OBSERVATION_LABEL = "Observation:"
 
 
@@ -151,29 +173,28 @@ def format_observation_text(observation, board="full"):
     return json.dumps(snapshot, default=convert_scalar)
 
 
-def build_actor_context(context_mode, revealed, observation, board="full"):
-    """Assemble the condition-specific string `ActorAgent.act` receives.
+def build_actor_context(experiment, revealed, observation, board="full"):
+    """Assemble the string `ActorAgent.act` receives.
 
-    The actor does not know `context_mode`. Unused inputs are omitted:
-    `observation` mode drops `revealed`; `reasoning` mode drops `observation`.
-    `both` concatenates the revealed prefix and the live observation so the
-    actor can notice that the world moved after the observer thought.
+    The actor does not know the experiment. Every mode includes the live
+    observation. `advisor`, `generic`, and `domain` add the revealed advice
+    prefix. `observer` adds the revealed observer trace. `state` adds nothing
+    else, and a revealed prefix passed into that mode stays out of the context.
     """
-    if context_mode not in CONTEXT_MODES:
+    if experiment not in EXPERIMENT_MODES:
         raise ValueError(
-            f"unknown context_mode {context_mode!r}; "
-            f"expected one of {CONTEXT_MODES}"
+            f"unknown experiment {experiment!r}; "
+            f"expected one of {EXPERIMENT_MODES}"
         )
     parts = []
-    if context_mode in ("reasoning", "both"):
+    if experiment == "observer":
         parts.append(f"{REVEALED_REASONING_LABEL}\n{revealed}")
-    if context_mode in ("observation", "both"):
-        # Format only when this mode shows the env state, so a live dict
-        # passed during `reasoning` cannot leak into the actor context.
-        parts.append(
-            f"{OBSERVATION_LABEL}\n"
-            f"{format_observation_text(observation, board=board)}"
-        )
+    elif experiment in ADVICE_CONTEXT_MODES:
+        parts.append(f"{ADVICE_LABEL}\n{revealed}")
+    parts.append(
+        f"{OBSERVATION_LABEL}\n"
+        f"{format_observation_text(observation, board=board)}"
+    )
     return "\n\n".join(parts)
 
 
@@ -356,6 +377,19 @@ def _make_freeway(seed):
     return realtimegym.make("Freeway-v0", seed=seed, render=False)
 
 
+def _current_player_y(observation):
+    """Live player row for the actor's goal line. Freeway stores it in player_states."""
+    if not isinstance(observation, dict):
+        raise ValueError("actor goal line needs an observation dict with state.player_states")
+    state = observation.get("state")
+    if not isinstance(state, dict) or "player_states" not in state:
+        raise ValueError("actor goal line needs state.player_states")
+    value = state["player_states"]
+    if hasattr(value, "item"):
+        value = value.item()
+    return int(value)
+
+
 def _reached_goal(done, steps):
     # Moving up from y=8 reaches the goal, including on the last turn.
     last_step = steps[-1] if steps else None
@@ -369,21 +403,56 @@ def _reached_goal(done, steps):
 def build_arg_parser():
     parser = argparse.ArgumentParser(
         description=(
-            "Run one Freeway episode where the actor sees observer reasoning, "
-            "the current observation, or both."
+            "Run one Freeway episode. The actor always sees the live state. "
+            "Optionally reveal advisor advice, an observer trace, fixed game "
+            "advice, or a knowledge-work framing of the same advice."
         ),
     )
-    parser.add_argument(
-        "--context-mode",
-        choices=CONTEXT_MODES,
-        required=True,
-        help="Actor context condition: reasoning, observation, or both.",
+    experiment = parser.add_mutually_exclusive_group(required=True)
+    experiment.add_argument(
+        "--state",
+        dest="experiment",
+        action="store_const",
+        const="state",
+        help="Live state only. No second model.",
+    )
+    experiment.add_argument(
+        "--advisor",
+        dest="experiment",
+        action="store_const",
+        const="advisor",
+        help="Reveal the advisor's final answer, then the live state. "
+             "The reasoning trace is not shown.",
+    )
+    experiment.add_argument(
+        "--observer",
+        dest="experiment",
+        action="store_const",
+        const="observer",
+        help="Reveal the observer trace, thinking included, then the live state.",
+    )
+    experiment.add_argument(
+        "--generic",
+        dest="experiment",
+        action="store_const",
+        const="generic",
+        help="Reveal the fixed Freeway advice, then the live state.",
+    )
+    experiment.add_argument(
+        "--domain",
+        dest="experiment",
+        action="store_const",
+        const="domain",
+        help="Reveal a fixed knowledge-work framing of Freeway, then the live state. "
+             "No second model.",
     )
     parser.add_argument(
         "--time-pressure",
         type=int,
         default=8,
-        help="New reasoning tokens revealed per environment step (unused in observation).",
+        help="New advice or reasoning tokens revealed per environment step. "
+             "Unused for --state. The second model is called again after the "
+             "current text has been fully revealed.",
     )
     parser.add_argument(
         "--observer-tokens",
@@ -391,8 +460,9 @@ def build_arg_parser():
         type=int,
         default=256,
         dest="observer_tokens",
-        help="Observer generation budget x (unused in observation). "
-             "With thinking on, this budget is spent on thinking first.",
+        help="Advisor or observer generation budget x. Unused for --state, "
+             "--generic, and --domain. With thinking on, this budget is spent "
+             "on thinking first.",
     )
     parser.add_argument("--seed", type=int, choices=range(8), default=0)
     parser.add_argument("--model", default=DEFAULT_REASONING_MODEL)
@@ -407,7 +477,10 @@ def build_arg_parser():
         "--thinking",
         choices=["off", "on"],
         default="on",
-        help="Observer thinking only; unused in observation. Actor thinking stays off.",
+        help="Advisor or observer reasoning. On keeps a hidden trace; off asks "
+             "for the answer directly. Unused for --state, --generic, and "
+             "--domain. The actor never sees the advisor's trace. Actor thinking "
+             "stays off.",
     )
     parser.add_argument("--board", choices=["full", "structured"], default="full")
     parser.add_argument(
@@ -436,18 +509,20 @@ def parse_args(argv=None):
 
 
 class ExperimentRunner:
-    """Own the mode-specific Freeway loop and write one JSON episode log."""
+    """Own the experiment-specific Freeway loop and write one JSON episode log."""
 
-    def __init__(self, observer, actor, args):
+    def __init__(self, observer, actor, args, advisor=None):
         self.observer = observer
         self.actor = actor
+        self.advisor = advisor
         self.args = args
         self._window = None
 
     def run(self):
         args = self.args
         log_path = self._resolve_log_path()
-        unused_in_observation = args.context_mode == "observation"
+        no_generation = args.experiment == "state" or args.experiment in FIXED_ADVICE_MODES
+        no_pressure = args.experiment == "state"
         episode = {
             "environment": "Freeway-v0",
             "requested_seed": args.seed,
@@ -459,13 +534,14 @@ class ExperimentRunner:
                 "model_seed": args.model_seed,
                 "observer_tokens": args.observer_tokens,
                 "time_pressure": args.time_pressure,
-                "context_mode": args.context_mode,
+                "experiment": args.experiment,
+                "context_mode": args.experiment,
                 "observation_freshness": OBSERVATION_FRESHNESS,
                 "tokenization_method": TOKENIZATION_METHOD,
-                "observer_tokens_unused": unused_in_observation,
-                "time_pressure_unused": unused_in_observation,
+                "observer_tokens_unused": no_generation,
+                "time_pressure_unused": no_pressure,
                 "thinking": args.thinking,
-                "thinking_unused": unused_in_observation,
+                "thinking_unused": no_generation,
                 "board": args.board,
                 "fallback_action": FALLBACK_ACTION,
                 "actor_thinking": False,
@@ -488,12 +564,13 @@ class ExperimentRunner:
         unused_reasoning_tokens = 0
         x_label = f"x={args.observer_tokens}"
         pressure_label = f"time_pressure={args.time_pressure}"
-        if unused_in_observation:
+        if no_generation:
             x_label += " (unused)"
+        if no_pressure:
             pressure_label += " (unused)"
         decision_model = getattr(args, "decision_model", DEFAULT_DECISION_MODEL)
         print(
-            f"Starting Freeway episode | mode {args.context_mode} | "
+            f"Starting Freeway episode | mode {args.experiment} | "
             f"actor {decision_model} | {x_label} | {pressure_label}",
             flush=True,
         )
@@ -508,15 +585,15 @@ class ExperimentRunner:
             if getattr(args, "render", False):
                 print("Opening Freeway window...", flush=True)
                 self._window = _open_freeway_window(
-                    f"Freeway | {args.context_mode}",
+                    f"Freeway | {args.experiment}",
                 )
             observation, done = env.reset()
             episode["initial_observation"] = copy.deepcopy(observation)
             self._draw_env(env)
             episode["warmup"] = self._warmup()
             self._draw_env(env)
-            if args.context_mode == "observation":
-                collisions, done = self._run_observation_loop(
+            if args.experiment == "state":
+                collisions, done = self._run_state_loop(
                     env, episode, observation, done,
                 )
             else:
@@ -570,16 +647,20 @@ class ExperimentRunner:
         return log_directory / f"decision_model_{timestamp}.json"
 
     def _warmup(self):
-        # Observation never calls the observer. Loading that chat model first
-        # only delays the actor and the window.
-        if self.args.context_mode == "observation":
-            print("Observer warmup skipped (observation mode).", flush=True)
+        # State and the fixed-advice modes do not call the chat model. Loading
+        # it first only delays the actor and the window.
+        skip_chat = (
+            self.args.experiment == "state"
+            or self.args.experiment in FIXED_ADVICE_MODES
+        )
+        if skip_chat:
+            print(f"Chat-model warmup skipped ({self.args.experiment} mode).", flush=True)
             payload = None
             response = None
             error = None
             chat_latency = 0.0
         else:
-            print(f"Loading observer {self.args.model}...", flush=True)
+            print(f"Loading {self.args.experiment} model {self.args.model}...", flush=True)
             payload = {
                 "model": self.args.model,
                 "messages": [{"role": "user", "content": "Return only S."}],
@@ -596,7 +677,7 @@ class ExperimentRunner:
                 response = None
                 error = f"{type(exception).__name__}: {exception}"
             chat_latency = time.perf_counter() - started
-            print(f"Observer ready in {chat_latency:.1f}s.", flush=True)
+            print(f"{self.args.experiment} model ready in {chat_latency:.1f}s.", flush=True)
         # A missing decision model fails before the first logged action.
         decision_model = getattr(self.args, "decision_model", DEFAULT_DECISION_MODEL)
         print(f"Loading decision model {decision_model}...", flush=True)
@@ -614,7 +695,7 @@ class ExperimentRunner:
             "response": response,
             "error": error,
             "latency_seconds": chat_latency,
-            "skipped_observer": self.args.context_mode == "observation",
+            "skipped_observer": skip_chat,
             "decision_model": {
                 "request": decision_payload,
                 "response": decision_response,
@@ -627,12 +708,26 @@ class ExperimentRunner:
         with log_path.open("w", encoding="utf-8") as file:
             json.dump(episode, file, indent=2, default=convert_scalar)
 
-    def _run_observation_loop(self, env, episode, observation, done):
+    def _produce_text(self, observation):
+        """One advisor answer, observer trace, or copy of the fixed advice.
+
+        The advisor return value is the final answer. Its thinking trace stays
+        on `last_result` and is not part of the text revealed to the actor.
+        """
+        if self.args.experiment == "observer":
+            if self.observer is None:
+                raise RuntimeError("observer experiment requires an ObserverAgent")
+            return self.observer.think(observation), self.observer.last_result
+        if self.advisor is None:
+            raise RuntimeError(f"{self.args.experiment} experiment requires an advisor")
+        return self.advisor.advise(observation), self.advisor.last_result
+
+    def _run_state_loop(self, env, episode, observation, done):
         # Reactive baseline: never think, never reveal, one action per state.
         collisions = 0
         while not done:
             context = build_actor_context(
-                "observation", "", observation, board=self.args.board,
+                "state", "", observation, board=self.args.board,
             )
             observation, done, collisions = self._act_and_step(
                 env,
@@ -651,8 +746,7 @@ class ExperimentRunner:
         unused_reasoning_tokens = 0
         while not done:
             snapshot = copy.deepcopy(observation)
-            reasoning = self.observer.think(observation)
-            result = self.observer.last_result
+            reasoning, result = self._produce_text(observation)
             token_count = count_reasoning_tokens(reasoning)
             lengths = reveal_prefix_lengths(token_count, self.args.time_pressure)
             prefixes = revealed_reasoning_prefixes(
@@ -673,29 +767,35 @@ class ExperimentRunner:
                 "generation": generation_result_fields(result),
             })
             print(
-                f"Observer cycle {cycle_id} | tokens {token_count} | "
+                f"{self.args.experiment} cycle {cycle_id} | tokens {token_count} | "
                 f"prefixes {len(prefixes)}",
                 flush=True,
             )
-            # An empty trace has been fully revealed. Do not invent act/step
-            # cycles, and do not immediately re-think forever.
+            # An empty text has been fully revealed. Do not invent act/step
+            # cycles, and do not immediately ask for another copy forever.
             unused_reasoning, unused_reasoning_tokens = unused_reasoning_from_trace(
                 reasoning, 0,
             )
             if not prefixes:
+                empty_reason = {
+                    "observer": "empty observer trace produced no reveal steps",
+                    "advisor": "empty advisor output produced no reveal steps",
+                    "generic": "empty generic advice produced no reveal steps",
+                    "domain": "empty domain advice produced no reveal steps",
+                }[self.args.experiment]
                 return (
                     collisions,
                     done,
                     unused_reasoning,
                     unused_reasoning_tokens,
-                    "empty observer trace produced no reveal steps",
+                    empty_reason,
                 )
             for prefix, length in zip(prefixes, lengths):
                 unused_reasoning, unused_reasoning_tokens = unused_reasoning_from_trace(
                     reasoning, length,
                 )
                 context = build_actor_context(
-                    self.args.context_mode,
+                    self.args.experiment,
                     prefix,
                     observation,
                     board=self.args.board,
@@ -723,7 +823,7 @@ class ExperimentRunner:
         observer_cycle_id,
         collisions,
     ):
-        action = self.actor.act(context)
+        action = self.actor.act(context, current_y=_current_player_y(observation))
         source = self.actor.last_action_source or "fallback"
         before = copy.deepcopy(observation)
         observation_after, done, score, collided = env.step(action)
@@ -731,7 +831,7 @@ class ExperimentRunner:
         episode["steps"].append({
             "turn": int(env.game_turn),
             "revealed_token_count": revealed_token_count,
-            "context_mode": self.args.context_mode,
+            "context_mode": self.args.experiment,
             "context": context,
             "action": action,
             "source": source,
@@ -779,14 +879,29 @@ def main(argv=None):
             seed=args.model_seed,
         ),
     )
-    observer = ObserverAgent(
-        client,
-        max_tokens=args.observer_tokens,
-        thinking=args.thinking == "on",
-        board=args.board,
-    )
+    thinking = args.thinking == "on"
+    observer = None
+    advisor = None
+    if args.experiment == "observer":
+        observer = ObserverAgent(
+            client,
+            max_tokens=args.observer_tokens,
+            thinking=thinking,
+            board=args.board,
+        )
+    elif args.experiment == "advisor":
+        advisor = AdvisorAgent(
+            client,
+            max_tokens=args.observer_tokens,
+            thinking=thinking,
+            board=args.board,
+        )
+    elif args.experiment == "generic":
+        advisor = GenericAdvisorAgent()
+    elif args.experiment == "domain":
+        advisor = DomainKnowledgeAgent()
     actor = ActorAgent(client)
-    return ExperimentRunner(observer, actor, args).run()
+    return ExperimentRunner(observer, actor, args, advisor=advisor).run()
 
 
 if __name__ == "__main__":

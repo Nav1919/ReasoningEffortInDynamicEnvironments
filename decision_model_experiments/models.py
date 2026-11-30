@@ -1,6 +1,6 @@
 """Call local LLMs.
 
-- call_reasoning_model: Qwen via Ollama `/api/chat` (default `qwen3:4b-q4_K_M`); thinking on by default
+- call_reasoning_model: Qwen via Ollama `/api/chat` (default `qwen3:14b`); thinking on by default
 - call_instant_model: same Ollama chat path and frozen tag; thinking off by default
 - call_decision_model: System One via Ollama `/v1/systemone` (default `d1`); one choice among the supplied categories
 
@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 
 DEFAULT_HOST = "http://localhost:11434"
 DEFAULT_TIMEOUT_SECONDS = 180
-DEFAULT_REASONING_MODEL = "qwen3:4b-q4_K_M"
+DEFAULT_REASONING_MODEL = "qwen3:14b"
 DEFAULT_DECISION_MODEL = "d1"
 DECISION_QUESTION = "action"
 # Short labels for the Freeway letters. Unknown categories describe themselves.

@@ -84,6 +84,24 @@ outputs, errors and observations. Replay verifies the saved Freeway transitions
 first and makes no model calls. Add `--verify-only` to check without a window.
 See [replay controls and verification limits](decision_model_experiments/replay.md).
 
+## Compare agents on matched seeds
+
+One game is still one `experiment_runner` command. The suite runs each selected
+agent on the same environment seeds, leaves those episode logs in `logs/`, and
+writes the comparison to a new results folder. Scores in one group share an
+environment seed. The model sampling seed stays fixed across agents.
+
+```sh
+python -m decision_model_experiments.experiment_runner \
+    --state --seed 0 --no-render --log-path logs/state_seed0.json
+python -m decision_model_experiments.run_experiment_suite \
+    --seeds 0 1 2 --no-render \
+    --results-dir results/decision_model_suite_01
+```
+
+The results folder contains player y over time, final scores grouped by seed,
+and a side-by-side move distribution for each seed.
+
 ### How to Navigate this Repo
 
 - [Decision-model replay](decision_model_experiments/replay.py) loads and verifies
@@ -93,6 +111,17 @@ See [replay controls and verification limits](decision_model_experiments/replay.
   prompt fidelity, navigation and headless GUI rendering.
 - [Replay handoff](decision_model_experiments/replay-handoff.md) records the task
   contract, actual checks, evidence and remaining review work.
+- [Advisor](decision_model_experiments/advisor_agent.py) writes a short final
+  answer about Freeway mechanics and failure modes. The runner shows that
+  answer, not the reasoning trace. [Generic advisor](decision_model_experiments/generic_advisor_agent.py)
+  returns one fixed advice string and makes no model call.
+  [Domain knowledge](decision_model_experiments/domain_knowledge.py) returns
+  one fixed knowledge-work framing of that same advice (`--domain`) and
+  makes no model call.
+- [Experiment suite](decision_model_experiments/run_experiment_suite.py) runs
+  each agent on the same environment seeds and writes player y, same-seed
+  scores, and move distributions under `results/`. Episode logs stay in `logs/`.
+  Tests: `tests/test_run_experiment_suite.py`.
 
 ## Smallest model check
 
@@ -155,10 +184,14 @@ separately from decision latency. A completed episode is not necessarily a cross
 | `replay_freeway.py` | Offline saved-action verification; `test_reproducibility.py` |
 | `test_reproducibility.py` | All 15 episode replays and relocated summary regeneration |
 | `test_evidence_integrity.py` | Saved-file checksums and rejection of damaged replay records |
-| `decision_model_experiments/models.py` | Local LLM calls for the decision-model experiment (observer `call_reasoning_model` via Ollama chat, frozen `qwen3:4b-q4_K_M`; actor `call_decision_model` via `/v1/systemone`, default `d1`, choices U/D/S); `tests/test_decision_models.py` |
-| `decision_model_experiments/observer_agent.py` | Reasoning-only Freeway observer (`think(observation) -> str`); keeps `GenerationResult` for logging; `tests/test_observer_agent.py` |
-| `decision_model_experiments/actor_agent.py` | System One actor (`act(context) -> U/D/S` via `d1`); strict parse with fallback `S`; does not know `context_mode`; `tests/test_actor_agent.py` |
-| `decision_model_experiments/experiment_runner.py` | Discrete Freeway episode runner: CLI, sprite-free pygame window (default on; `--no-render` to disable), token-reveal loop (`observation` / `reasoning` / `both`; live observation in `both`), and one JSON log per episode; `python -m decision_model_experiments.experiment_runner --help`; `tests/test_experiment_runner.py` |
+| `decision_model_experiments/models.py` | Local LLM calls for the decision-model experiment (observer `call_reasoning_model` via Ollama chat, default `qwen3:14b`; actor `call_decision_model` via `/v1/systemone`, default `d1`, choices U/D/S); `tests/test_decision_models.py` |
+| `decision_model_experiments/observer_agent.py` | Reasoning-only Freeway observer (`think(observation) -> str`); the runner reveals thinking and content; `tests/test_observer_agent.py` |
+| `decision_model_experiments/advisor_agent.py` | Freeway advisor (`advise(observation) -> str`); final answer only, reasoning on or off via `thinking`; `tests/test_advisor_agent.py` |
+| `decision_model_experiments/generic_advisor_agent.py` | Fixed Freeway advice string, no model call (`advise(observation) -> str`); `tests/test_generic_advisor_agent.py` |
+| `decision_model_experiments/domain_knowledge.py` | Fixed knowledge-work framing of the same advice, no model call (`advise(observation) -> str`); runner flag `--domain`; `tests/test_domain_knowledge.py` |
+| `decision_model_experiments/actor_agent.py` | System One actor (`act(context) -> U/D/S` via `d1`); strict parse with fallback `S`; does not know the experiment; `tests/test_actor_agent.py` |
+| `decision_model_experiments/experiment_runner.py` | Discrete Freeway episode runner: CLI (`--state`, `--advisor`, `--observer`, `--generic`, `--domain`), sprite-free pygame window (default on; `--no-render` to disable), token-reveal loop, and one JSON log per episode; `python -m decision_model_experiments.experiment_runner --help`; `tests/test_experiment_runner.py` |
+| `decision_model_experiments/run_experiment_suite.py` | Matched suite: each agent on the same environment seeds. Episode logs stay in `logs/`; player y, same-seed scores, and per-seed move distributions go to a new results folder. `python -m decision_model_experiments.run_experiment_suite --help`; `tests/test_run_experiment_suite.py` |
 | `evidence/freeway_20261008/` | Compact published records, metadata, source snapshots and summaries; [inventory](evidence/freeway_20261008/README.md) |
 | `docs/freeway_timing_study.md` | Protocol, measured pilot findings and limitations |
 | `docs/freeway_diagnosis.md` | Earlier local audit; referenced ignored logs are not all published |
