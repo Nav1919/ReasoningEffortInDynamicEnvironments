@@ -20,9 +20,10 @@ Usage from the repository root:
         --seeds 0 1 2 --no-render \\
         --results-dir results/decision_model_suite_01
 
-Inputs: the agents (`state`, `advisor`, `observer`, `generic`, `domain`), the
-environment seeds, and the same model, budget, thinking, and board settings
-as one episode. Outputs: episode logs under `logs/` (or `--log-dir`) and
+Inputs: the agents (`state`, `advisor`, `observer`, `generic`, `domain`),
+the environment seeds, and the same model, budget, thinking, and board
+settings as one episode. `reasoning` is the Qwen actor. It stays out of a
+suite run unless named with `--experiments`. Outputs: episode logs under `logs/` (or `--log-dir`) and
 `manifest.json`, `comparison.json`, CSV tables, and SVG figures in the
 results directory. An existing results directory is refused. A failed
 episode remains in its log and in the results with its error; the other
@@ -59,8 +60,12 @@ AGENT_COLORS = {
     "observer": "#009E73",
     "generic": "#CC79A7",
     "domain": "#56B4E9",
+    "reasoning": "#F0E442",
 }
 ACTION_COLORS = {"U": "#0072B2", "D": "#D55E00", "S": "#009E73"}
+# Agents compared unless --experiments is set. The reasoning actor is a
+# separate full-think run and is not part of this default.
+DEFAULT_EXPERIMENTS = ("state", "advisor", "observer", "generic", "domain")
 COMPARISON_RULE = (
     "Player y, final score, and move distributions are grouped by environment "
     "seed. Scores in one group are from agents that played that same seed."
@@ -1044,8 +1049,9 @@ def parse_suite_args(argv=None):
         "--experiments",
         nargs="+",
         choices=EXPERIMENT_MODES,
-        default=list(EXPERIMENT_MODES),
-        help="Agents to compare. Default: state advisor observer generic domain.",
+        default=list(DEFAULT_EXPERIMENTS),
+        help="Agents to compare. Default: state advisor observer generic domain. "
+             "Add reasoning to let Qwen choose each move itself.",
     )
     parser.add_argument(
         "--seeds",

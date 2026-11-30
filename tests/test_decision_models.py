@@ -61,7 +61,7 @@ class ReasoningModelTests(unittest.TestCase):
             "Return only S.", max_tokens=8,
         )
         self.assertEqual(captured["payload"]["model"], DEFAULT_REASONING_MODEL)
-        self.assertEqual(DEFAULT_REASONING_MODEL, "qwen3:14b")
+        self.assertEqual(DEFAULT_REASONING_MODEL, "qwen3:8b")
 
     def test_payload_copies_frozen_sampling_fields(self):
         captured = {}
@@ -126,7 +126,7 @@ class InstantModelTests(unittest.TestCase):
         )
         self.assertEqual(captured["payload"]["model"], DEFAULT_REASONING_MODEL)
         self.assertEqual(captured["payload"]["think"], False)
-        self.assertEqual(DEFAULT_REASONING_MODEL, "qwen3:14b")
+        self.assertEqual(DEFAULT_REASONING_MODEL, "qwen3:8b")
 
     def test_payload_copies_frozen_sampling_fields(self):
         captured = {}

@@ -1,0 +1,158 @@
+"""Choose a Freeway action with the Qwen reasoning model.
+
+The reasoning actor plays alone. It receives the same context string as the
+System One actor, thinks before it answers, and returns one move. The
+discrete runner waits for that move, so traffic does not advance during
+the call.
+
+Hypothesis: with the board held still, the default reasoning model
+(`qwen3:8b`) can select U, D, or S well enough to cross. This module does
+not run that episode and does not record a result.
+
+Import: `from decision_model_experiments.reasoning_actor_agent import ReasoningActorAgent`
+Call: `ReasoningActorAgent(client).act(context, current_y) -> "U"|"D"|"S"`
+`actor.last_result` is the full `GenerationResult` for tokens, latency, and failures.
+`actor.last_action_source` is `"actor"` on a parsed letter, otherwise `"fallback"`.
+
+The call uses `call_reasoning_model` (Ollama chat). Thinking is on by
+default. The final answer must be exactly U, D, or S. A failed or
+unparsable reply falls back to S and stays on `last_result`.
+
+Ceilings, applied by the runner only for `--reasoning` and written into
+that episode log:
+- `REASONING_ACTOR_MAX_TOKENS` (8192) is the generation ceiling. The model
+  may stop earlier. Override with `--reasoning-tokens`.
+- `REASONING_ACTOR_NUM_CTX` (16384) is the context window for this agent.
+- `REASONING_ACTOR_TIMEOUT_SECONDS` (1800) is the wait for one decision.
+If thinking uses the whole generation ceiling and the final answer is
+empty, one follow-up call with thinking off asks for the letter. That
+follow-up is still the same observation.
+
+Run from the repository root, with Ollama serving the configured model:
+
+    python -m decision_model_experiments.experiment_runner \\
+        --reasoning --seed 0 --no-render \\
+        --log-path logs/reasoning_actor_seed0.json
+
+Tests: `python -m unittest tests.test_reasoning_actor_agent -v`
+They stub the client and do not call Ollama.
+"""
+
+from decision_model_experiments.actor_agent import (
+    FALLBACK_ACTION,
+    FREEWAY_GOAL_Y,
+    build_actor_prompt,
+)
+from decision_model_experiments.models import GenerationResult, parse_action
+
+
+# A ceiling, not a reveal budget. The model may stop as soon as the letter
+# is ready. 8192 leaves room for a full think-then-letter reply.
+REASONING_ACTOR_MAX_TOKENS = 8192
+# Prompt plus that reply. This window is used only by the reasoning actor.
+REASONING_ACTOR_NUM_CTX = 16384
+# One decision. A local 14B think can outlast the shared 180s client timeout.
+REASONING_ACTOR_TIMEOUT_SECONDS = 1800
+# The follow-up asks for a single letter, so it does not get the thinking budget.
+ANSWER_MAX_TOKENS = 16
+
+
+def build_reasoning_actor_prompt(context, current_y, goal_y=FREEWAY_GOAL_Y):
+    # Same board reading as the System One actor. These sentences only change
+    # the reply: the game waits, and the chat content is parsed as one letter.
+    base = build_actor_prompt(context, current_y, goal_y=goal_y)
+    return (
+        f"{base}\n\n"
+        "The game waits for this decision. Reason until the next move is clear.\n"
+        "Put that reasoning in the thinking trace.\n"
+        "The final answer must be exactly one letter: U, D, or S.\n"
+        "Do not add any other word or punctuation to the final answer."
+    )
+
+
+def _add_counts(left, right):
+    if left is None and right is None:
+        return None
+    return (left or 0) + (right or 0)
+
+
+def _with_reasoning_trace(plan, answer):
+    """Keep the hidden trace and the later letter as one logged result.
+
+    The runner stores `last_result`. The decision itself is parsed from the
+    answer call, whose content is the only text `parse_action` will accept.
+    """
+    return GenerationResult(
+        prompt=answer.prompt,
+        max_tokens=answer.max_tokens,
+        think=True,
+        payload={"reasoning": plan.payload, "answer": answer.payload},
+        response={"reasoning": plan.response, "answer": answer.response},
+        error=answer.error or plan.error,
+        content=answer.content or "",
+        thinking=plan.thinking or "",
+        done_reason=answer.done_reason,
+        output_tokens=_add_counts(plan.output_tokens, answer.output_tokens),
+        input_tokens=_add_counts(plan.input_tokens, answer.input_tokens),
+        latency_seconds=plan.latency_seconds + answer.latency_seconds,
+    )
+
+
+class ReasoningActorAgent:
+    """Choose U / D / S from a built context string with the reasoning model."""
+
+    def __init__(
+        self,
+        client,
+        max_tokens=REASONING_ACTOR_MAX_TOKENS,
+        thinking=True,
+        fallback_action=FALLBACK_ACTION,
+    ):
+        if fallback_action not in {"U", "D", "S"}:
+            raise ValueError("fallback_action must be U, D, or S")
+        if max_tokens <= 0:
+            raise ValueError("max_tokens must be a positive token count")
+        self.client = client
+        self.max_tokens = max_tokens
+        self.thinking = thinking
+        self.fallback_action = fallback_action
+        self.last_result = None
+        self.last_action_source = None
+
+    def act(self, context: str, current_y: int, goal_y: int = FREEWAY_GOAL_Y) -> str:
+        """Ask Qwen for one action. Fall back to S if the reply is not a letter."""
+        prompt = build_reasoning_actor_prompt(context, current_y, goal_y=goal_y)
+        self.last_result = self.client.call_reasoning_model(
+            prompt, max_tokens=self.max_tokens, think=self.thinking,
+        )
+        parsed = parse_action(self.last_result.response, self.last_result.error)
+        if parsed is not None:
+            self.last_action_source = "actor"
+            return parsed
+        # A long think can exhaust num_predict before Qwen writes the letter.
+        # Ask once more with reasoning off. Do not retry a failed request,
+        # and do not retry prose: that reply already chose not to answer
+        # with a bare letter.
+        if (
+            self.thinking
+            and self.last_result.error is None
+            and not (self.last_result.content or "").strip()
+        ):
+            answer_prompt = (
+                f"{prompt}\n\n"
+                "The hidden reasoning produced no final answer. "
+                "Reasoning is off. Reply with only U, D, or S."
+            )
+            answer = self.client.call_reasoning_model(
+                answer_prompt,
+                max_tokens=min(self.max_tokens, ANSWER_MAX_TOKENS),
+                think=False,
+            )
+            plan = self.last_result
+            self.last_result = _with_reasoning_trace(plan, answer)
+            parsed = parse_action(answer.response, answer.error)
+            if parsed is not None:
+                self.last_action_source = "actor"
+                return parsed
+        self.last_action_source = "fallback"
+        return self.fallback_action

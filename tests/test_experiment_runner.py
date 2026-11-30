@@ -26,9 +26,11 @@ from decision_model_experiments.experiment_runner import (
     ExperimentRunner,
     build_actor_context,
     count_reasoning_tokens,
+    create_actor,
     draw_freeway_surface,
     format_move_probabilities,
     join_reasoning_tokens,
+    model_config_for,
     parse_args,
     reveal_prefix_lengths,
     revealed_reasoning_prefixes,
@@ -36,6 +38,12 @@ from decision_model_experiments.experiment_runner import (
     unused_reasoning_from_trace,
 )
 from decision_model_experiments.models import GenerationResult, ModelClient, ModelConfig
+from decision_model_experiments.reasoning_actor_agent import (
+    REASONING_ACTOR_MAX_TOKENS,
+    REASONING_ACTOR_NUM_CTX,
+    REASONING_ACTOR_TIMEOUT_SECONDS,
+    ReasoningActorAgent,
+)
 
 
 TEN_TOKEN_TRACE = "t1 t2 t3 t4 t5 t6 t7 t8 t9 t10"
@@ -167,7 +175,7 @@ class ActorContextBuilderTests(unittest.TestCase):
         self.assertEqual(OBSERVATION_FRESHNESS, "live")
         self.assertEqual(
             EXPERIMENT_MODES,
-            ("state", "advisor", "observer", "generic", "domain"),
+            ("state", "advisor", "observer", "generic", "domain", "reasoning"),
         )
 
     def test_state_mode_is_live_state_only(self):
@@ -182,6 +190,16 @@ class ActorContextBuilderTests(unittest.TestCase):
         self.assertNotIn(ADVICE_LABEL, context)
         self.assertNotIn(REVEALED_PREFIX, context)
         self.assertNotIn("FROZEN_BOARD", context)
+
+    def test_reasoning_mode_is_live_state_only(self):
+        context = build_actor_context(
+            "reasoning", REVEALED_PREFIX, LIVE_OBSERVATION,
+        )
+        self.assertIn(OBSERVATION_LABEL, context)
+        self.assertIn("LIVE_BOARD", context)
+        self.assertNotIn(REVEALED_REASONING_LABEL, context)
+        self.assertNotIn(ADVICE_LABEL, context)
+        self.assertNotIn(REVEALED_PREFIX, context)
 
     def test_observer_mode_uses_revealed_trace_and_live_observation(self):
         context = build_actor_context("observer", REVEALED_PREFIX, LIVE_OBSERVATION)
@@ -419,7 +437,7 @@ class ParseArgsTests(unittest.TestCase):
         self.assertEqual(args.observer_tokens, 10)
         self.assertEqual(args.time_pressure, 3)
         self.assertEqual(args.thinking, "on")
-        self.assertEqual(args.model, "qwen3:14b")
+        self.assertEqual(args.model, "qwen3:8b")
         self.assertEqual(args.decision_model, "d1")
         self.assertTrue(args.render)
 
@@ -431,6 +449,32 @@ class ParseArgsTests(unittest.TestCase):
     def test_no_render_disables_the_pygame_window(self):
         args = parse_args(["--state", "--no-render"])
         self.assertFalse(args.render)
+
+    def test_reasoning_flag_selects_the_qwen_actor_budget(self):
+        args = parse_args(["--reasoning", "--no-render"])
+        self.assertEqual(args.experiment, "reasoning")
+        self.assertEqual(args.reasoning_tokens, REASONING_ACTOR_MAX_TOKENS)
+        self.assertEqual(args.thinking, "on")
+        self.assertEqual(args.model, "qwen3:8b")
+        with self.assertRaises(SystemExit):
+            parse_args(["--reasoning", "--state"])
+        with self.assertRaises(SystemExit):
+            parse_args(["--reasoning", "--reasoning-tokens", "0", "--no-render"])
+
+    def test_reasoning_actor_uses_the_wide_context_and_timeout(self):
+        args = parse_args(["--reasoning", "--thinking", "off", "--no-render"])
+        config = model_config_for(args)
+        actor = create_actor(ModelClient(config, post_json_fn=lambda endpoint, payload: {}), args)
+        self.assertIsInstance(actor, ReasoningActorAgent)
+        self.assertEqual(actor.max_tokens, REASONING_ACTOR_MAX_TOKENS)
+        self.assertFalse(actor.thinking)
+        self.assertEqual(config.num_ctx, REASONING_ACTOR_NUM_CTX)
+        self.assertEqual(config.timeout_seconds, REASONING_ACTOR_TIMEOUT_SECONDS)
+        state_args = parse_args(["--state", "--no-render"])
+        state_config = model_config_for(state_args)
+        self.assertIsInstance(create_actor(ModelClient(state_config), state_args), ActorAgent)
+        self.assertEqual(state_config.num_ctx, 4096)
+        self.assertEqual(state_config.timeout_seconds, 180)
 
 
 class ExperimentRunnerLoopTests(unittest.TestCase):
@@ -481,6 +525,43 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
         self.assertEqual(events[:3], ["show", "reset", "systemone"])
         self.assertNotIn("chat", events)
         self.assertTrue(saved["warmup"]["skipped_observer"])
+
+    def test_reasoning_mode_loads_qwen_and_acts_once_per_state(self):
+        events = []
+        env = FakeEnv(
+            [FROZEN_OBSERVATION, LIVE_OBSERVATION],
+            done_after=2,
+            events=events,
+        )
+        actor = RecordingActor("U")
+        _, saved, _, _ = self._run(
+            RaisingObserver(), actor, env,
+            experiment="reasoning", reasoning_tokens=8192, thinking="on",
+        )
+        self.assertEqual(events[:3], ["show", "reset", "chat"])
+        self.assertNotIn("systemone", events)
+        self.assertEqual(len(actor.calls), 2)
+        self.assertNotIn(REVEALED_PREFIX, actor.calls[0])
+        self.assertIn("FROZEN_BOARD", actor.calls[0])
+        self.assertIn("LIVE_BOARD", actor.calls[1])
+        self.assertEqual(saved["observer_cycles"], [])
+        self.assertEqual(saved["settings"]["experiment"], "reasoning")
+        self.assertEqual(saved["settings"]["context_mode"], "reasoning")
+        self.assertTrue(saved["settings"]["actor_thinking"])
+        self.assertEqual(saved["settings"]["actor_model"], saved["settings"]["model"])
+        self.assertEqual(saved["settings"]["reasoning_tokens"], 8192)
+        self.assertFalse(saved["settings"]["reasoning_tokens_unused"])
+        self.assertTrue(saved["settings"]["time_pressure_unused"])
+        self.assertTrue(saved["settings"]["observer_tokens_unused"])
+        self.assertFalse(saved["settings"]["thinking_unused"])
+        self.assertTrue(saved["warmup"]["decision_model"]["skipped"])
+        self.assertEqual(saved["settings"]["actor_num_ctx"], REASONING_ACTOR_NUM_CTX)
+        self.assertEqual(
+            saved["settings"]["actor_timeout_seconds"],
+            REASONING_ACTOR_TIMEOUT_SECONDS,
+        )
+        self.assertEqual([step["action"] for step in saved["steps"]], ["U", "U"])
+        self.assertEqual([step["context_mode"] for step in saved["steps"]], ["reasoning", "reasoning"])
 
     def test_reasoning_warms_the_observer_after_the_board_is_ready(self):
         events = []

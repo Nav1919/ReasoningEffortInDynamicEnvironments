@@ -12,6 +12,7 @@ from decision_model_experiments.experiment_runner import (
     parse_args,
 )
 from decision_model_experiments.run_experiment_suite import (
+    DEFAULT_EXPERIMENTS,
     build_comparison,
     build_episode_argv,
     episode_log_path,
@@ -184,7 +185,7 @@ class MeasurementTests(unittest.TestCase):
 class EpisodeArgvTests(unittest.TestCase):
     def test_each_agent_is_one_individual_runner_invocation(self):
         settings = argparse.Namespace(
-            model="qwen3:14b",
+            model="qwen3:8b",
             decision_model="d1",
             model_seed=3,
             time_pressure=8,
@@ -245,7 +246,9 @@ class EpisodeArgvTests(unittest.TestCase):
         self.assertEqual(suite.observer_tokens, direct.observer_tokens)
         self.assertEqual(suite.thinking, direct.thinking)
         self.assertEqual(suite.board, direct.board)
-        self.assertEqual(list(suite.experiments), list(EXPERIMENT_MODES))
+        self.assertEqual(list(suite.experiments), list(DEFAULT_EXPERIMENTS))
+        self.assertNotIn("reasoning", suite.experiments)
+        self.assertIn("reasoning", EXPERIMENT_MODES)
         self.assertFalse(suite.render)
         self.assertTrue(direct.render)
 

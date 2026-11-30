@@ -20,6 +20,9 @@ reasoning trace. `tests/test_generic_advisor_agent.py` checks the fixed
 advice string.
 `tests/test_actor_agent.py` stubs the same client and checks the actor
 asks for only U/D/S, rejects prose or truncated replies, and falls back to S.
+`tests/test_reasoning_actor_agent.py` checks the Qwen actor uses the same
+board reading, calls the reasoning model, accepts only a finished letter,
+and falls back to S.
 `tests/test_experiment_runner.py` checks the runner-owned reveal schedule
 (`x=10`, `time_pressure=3` → prefixes of length 3, 6, 9, 10; empty or
 short traces do not invent extra steps) using the named `whitespace`
@@ -36,7 +39,7 @@ comparison: player y over time, final scores kept inside one environment seed,
 and per-seed move distributions. It does not call a model.
 
 ```sh
-python -m unittest tests.test_decision_models tests.test_observer_agent tests.test_advisor_agent tests.test_generic_advisor_agent tests.test_actor_agent tests.test_experiment_runner tests.test_run_experiment_suite -v
+python -m unittest tests.test_decision_models tests.test_observer_agent tests.test_advisor_agent tests.test_generic_advisor_agent tests.test_actor_agent tests.test_reasoning_actor_agent tests.test_experiment_runner tests.test_run_experiment_suite -v
 ```
 
 For example, changing a saved collision from true to false must be detected.
