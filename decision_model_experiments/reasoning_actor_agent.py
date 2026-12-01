@@ -83,6 +83,8 @@ def build_reasoning_actor_prompt(context, current_y, goal_y=FREEWAY_GOAL_Y, thin
     else:
         closing = (
             "The game waits for this decision.\n"
+            "If the context contains Revealed reasoning, that text is the only "
+            "reasoning for this move. Do not add reasoning of your own.\n"
             "Do not explain the choice.\n"
             "Reply with exactly one letter: U, D, or S."
         )

@@ -57,6 +57,10 @@ class ReasoningActorPromptTests(unittest.TestCase):
         self.assertIn("The game waits for this decision.", prompt)
         self.assertIn("Reply with exactly one letter: U, D, or S.", prompt)
         self.assertIn("Do not explain the choice.", prompt)
+        self.assertIn(
+            "If the context contains Revealed reasoning, that text is the only reasoning for this move.",
+            prompt,
+        )
         self.assertNotIn("thinking trace", prompt)
         self.assertNotIn("Reason until the next move is clear", prompt)
 
@@ -177,6 +181,10 @@ class ReasoningActorActTests(unittest.TestCase):
         self.assertEqual(calls, [False])
         prompt = actor.last_result.prompt
         self.assertIn("Reply with exactly one letter: U, D, or S.", prompt)
+        self.assertIn(
+            "If the context contains Revealed reasoning, that text is the only reasoning for this move.",
+            prompt,
+        )
         self.assertNotIn("thinking trace", prompt)
         self.assertEqual(actor.last_result.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
         self.assertFalse(actor.last_result.think)

@@ -487,6 +487,28 @@ class ParseArgsTests(unittest.TestCase):
         self.assertEqual(state_config.timeout_seconds, 180)
         self.assertEqual(state_args.reasoning_tokens, REASONING_ACTOR_MAX_TOKENS)
 
+    def test_observer_can_use_qwen_as_the_actor(self):
+        args = parse_args([
+            "--observer", "--qwen-actor", "--time-pressure", "8",
+            "--observer-tokens", "32", "--no-render",
+        ])
+        self.assertEqual(args.experiment, "observer")
+        self.assertTrue(args.qwen_actor)
+        self.assertEqual(args.time_pressure, 8)
+        self.assertEqual(args.thinking, "on")
+        self.assertEqual(args.model, "qwen3:8b")
+        actor = create_actor(
+            ModelClient(model_config_for(args), post_json_fn=lambda endpoint, payload: {}),
+            args,
+        )
+        self.assertIsInstance(actor, ReasoningActorAgent)
+        self.assertFalse(actor.thinking)
+        self.assertEqual(actor.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
+        with self.assertRaises(SystemExit):
+            parse_args(["--state", "--qwen-actor", "--no-render"])
+        with self.assertRaises(SystemExit):
+            parse_args(["--reasoning", "--qwen-actor", "--no-render"])
+
 
 class ExperimentRunnerLoopTests(unittest.TestCase):
     def _run(self, observer, actor, env, advisor=None, **overrides):
@@ -573,6 +595,28 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
         )
         self.assertEqual([step["action"] for step in saved["steps"]], ["U", "U"])
         self.assertEqual([step["context_mode"] for step in saved["steps"]], ["reasoning", "reasoning"])
+
+    def test_qwen_actor_sees_the_revealed_reasoning_prefix(self):
+        events = []
+        env = FakeEnv([LIVE_OBSERVATION], done_after=1, events=events)
+        actor = RecordingActor("U")
+        _, saved, _, _ = self._run(
+            StubObserver([TEN_TOKEN_TRACE]), actor, env,
+            experiment="observer", qwen_actor=True, time_pressure=3, observer_tokens=10,
+        )
+        self.assertIn("chat", events)
+        self.assertNotIn("systemone", events)
+        self.assertEqual(len(actor.calls), 1)
+        self.assertIn(REVEALED_REASONING_LABEL, actor.calls[0])
+        self.assertIn("t1 t2 t3", actor.calls[0])
+        self.assertNotIn("t4", actor.calls[0])
+        self.assertIn("LIVE_BOARD", actor.calls[0])
+        self.assertTrue(saved["settings"]["qwen_actor"])
+        self.assertFalse(saved["settings"]["actor_thinking"])
+        self.assertFalse(saved["settings"]["time_pressure_unused"])
+        self.assertEqual(saved["settings"]["actor_model"], saved["settings"]["model"])
+        self.assertEqual(saved["steps"][0]["revealed_token_count"], 3)
+        self.assertTrue(saved["warmup"]["decision_model"]["skipped"])
 
     def test_reasoning_warms_the_observer_after_the_board_is_ready(self):
         events = []

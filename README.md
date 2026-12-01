@@ -99,6 +99,9 @@ python -m decision_model_experiments.experiment_runner \
 python -m decision_model_experiments.experiment_runner \
     --reasoning --thinking off --seed 0 --no-render \
     --log-path logs/qwen8b_direct_seed0.json
+python -m decision_model_experiments.experiment_runner \
+    --observer --qwen-actor --observer-tokens 32 --time-pressure 8 \
+    --seed 0 --no-render --log-path logs/observer_qwen8b_seed0.json
 python -m decision_model_experiments.run_experiment_suite \
     --seeds 0 1 2 --no-render \
     --results-dir results/decision_model_suite_01
@@ -106,8 +109,10 @@ python -m decision_model_experiments.run_experiment_suite \
 
 `--reasoning` is `qwen3:8b` alone. The environment waits for each move.
 `--thinking off` is that same model with no reasoning trace and a
-one-letter budget. The suite does not include that agent unless
-`--experiments reasoning` is set.
+one-letter budget. `--observer --qwen-actor` shows that model's own
+reasoning under `--time-pressure` and lets `qwen3:8b` choose the move
+from the revealed prefix. The suite does not include the reasoning actor
+unless `--experiments reasoning` is set.
 
 The results folder contains player y over time, final scores grouped by seed,
 and a side-by-side move distribution for each seed.

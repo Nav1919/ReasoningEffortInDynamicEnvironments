@@ -27,6 +27,10 @@ Usage from the repository root (no Ollama in offline tests):
     python -m decision_model_experiments.experiment_runner \\
         --reasoning --thinking off --seed 0 --no-render \\
         --log-path logs/qwen8b_direct_seed0.json
+    python -m decision_model_experiments.experiment_runner \\
+        --observer --qwen-actor --observer-tokens 32 --time-pressure 8 \\
+        --seed 0 --no-render \\
+        --log-path logs/observer_qwen8b_seed0.json
 
 The pygame Freeway window is on by default and opens before model warmup,
 so the board is visible while Ollama loads. Pass `--no-render` for a
@@ -58,6 +62,13 @@ unless `--thinking off` is set. Thinking on uses `--reasoning-tokens`
 (default 8192). Thinking off asks for the letter only and defaults that
 ceiling to 16 tokens. The per-decision wait is 1800 seconds and the
 context window for that actor is 16384 tokens.
+
+`--observer` asks `qwen3:8b` for a trace, then reveals it under
+`--time-pressure`. The revealed text is the model's thinking field
+followed by its content, split on whitespace. The default actor is
+System One. `--qwen-actor` makes `qwen3:8b` choose the letter from that
+revealed prefix and the live state, with thinking off, so the move does
+not add reasoning beyond the revealed tokens.
 
 `TOKENIZATION_METHOD` is the named approximation (`whitespace`) used
 because model tokenization is unavailable offline; record this name in
@@ -455,7 +466,8 @@ def build_arg_parser():
         dest="experiment",
         action="store_const",
         const="observer",
-        help="Reveal the observer trace, thinking included, then the live state.",
+        help="Reveal the observer trace, thinking included, then the live state. "
+             "Add --qwen-actor to let qwen3:8b choose the move from that trace.",
     )
     experiment.add_argument(
         "--generic",
@@ -509,6 +521,15 @@ def build_arg_parser():
              f"Default with thinking off: {DIRECT_ACTOR_MAX_TOKENS}. "
              "Unused for other modes.",
     )
+    parser.add_argument(
+        "--qwen-actor",
+        action="store_true",
+        dest="qwen_actor",
+        help="With --observer, qwen3:8b chooses U, D, or S from the revealed "
+             "reasoning and the live state. That choice does not think. "
+             "--time-pressure is how many new reasoning tokens are shown "
+             "before each move.",
+    )
     parser.add_argument("--seed", type=int, choices=range(8), default=0)
     parser.add_argument("--model", default=DEFAULT_REASONING_MODEL)
     parser.add_argument(
@@ -558,6 +579,8 @@ def parse_args(argv=None):
             args.reasoning_tokens = REASONING_ACTOR_MAX_TOKENS
     if args.time_pressure <= 0 or args.observer_tokens <= 0 or args.reasoning_tokens <= 0:
         parser.error("time pressure, observer tokens, and reasoning tokens must be positive")
+    if args.qwen_actor and args.experiment != "observer":
+        parser.error("--qwen-actor is only valid with --observer")
     return args
 
 
@@ -575,6 +598,7 @@ class ExperimentRunner:
         args = self.args
         log_path = self._resolve_log_path()
         reasoning = args.experiment == "reasoning"
+        qwen_actor = bool(getattr(args, "qwen_actor", False))
         no_generation = args.experiment == "state" or args.experiment in FIXED_ADVICE_MODES
         no_pressure = args.experiment == "state" or reasoning
         reasoning_tokens = getattr(args, "reasoning_tokens", REASONING_ACTOR_MAX_TOKENS)
@@ -600,8 +624,9 @@ class ExperimentRunner:
                 "board": args.board,
                 "fallback_action": FALLBACK_ACTION,
                 "actor_thinking": reasoning and args.thinking == "on",
+                "qwen_actor": qwen_actor,
                 "actor_model": (
-                    args.model if reasoning
+                    args.model if reasoning or qwen_actor
                     else getattr(args, "decision_model", DEFAULT_DECISION_MODEL)
                 ),
                 "reasoning_tokens": reasoning_tokens,
@@ -637,7 +662,7 @@ class ExperimentRunner:
         if no_pressure:
             pressure_label += " (unused)"
         decision_model = getattr(args, "decision_model", DEFAULT_DECISION_MODEL)
-        actor_label = args.model if reasoning else decision_model
+        actor_label = args.model if reasoning or qwen_actor else decision_model
         print(
             f"Starting Freeway episode | mode {args.experiment} | "
             f"actor {actor_label} | {x_label} | {pressure_label}",
@@ -754,9 +779,12 @@ class ExperimentRunner:
         # A missing decision model fails before the first logged action.
         # --reasoning does not use System One; Qwen is already the actor.
         decision_model = getattr(self.args, "decision_model", DEFAULT_DECISION_MODEL)
-        skip_decision = self.args.experiment == "reasoning"
+        skip_decision = self.args.experiment == "reasoning" or bool(
+            getattr(self.args, "qwen_actor", False)
+        )
         if skip_decision:
-            print("Decision-model warmup skipped (reasoning actor).", flush=True)
+            who = "reasoning actor" if self.args.experiment == "reasoning" else "Qwen actor"
+            print(f"Decision-model warmup skipped ({who}).", flush=True)
             decision_payload = None
             decision_response = None
             decision_latency = 0.0
@@ -972,12 +1000,22 @@ def model_config_for(args):
 
 
 def create_actor(client, args):
-    """System One actor, or the Qwen actor when the episode is `--reasoning`."""
+    """System One actor, the reasoning actor, or qwen3:8b on an observer trace.
+
+    `--qwen-actor` keeps thinking off. The revealed prefix is the reasoning
+    the move is allowed to use.
+    """
     if args.experiment == "reasoning":
         return ReasoningActorAgent(
             client,
             max_tokens=args.reasoning_tokens,
             thinking=args.thinking == "on",
+        )
+    if getattr(args, "qwen_actor", False):
+        return ReasoningActorAgent(
+            client,
+            max_tokens=DIRECT_ACTOR_MAX_TOKENS,
+            thinking=False,
         )
     return ActorAgent(client)
 
