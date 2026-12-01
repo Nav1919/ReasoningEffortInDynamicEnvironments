@@ -114,7 +114,8 @@ python -m decision_model_experiments.run_experiment_suite \
 `--guidance` makes that model write one response, then reveals it
 `--time-pressure` tokens at a time. The next response is written only
 after those chunks are used. `--thinking off` is that same model with no
-reasoning trace and a one-letter budget. `--observer --qwen-actor` shows that model's own
+reasoning trace. It evaluates each legal action on the current observation,
+then answers `ACTION: U`, `ACTION: D`, or `ACTION: S`. A bold wrapper on that line is accepted. A reply that still does not parse is requested up to 3 more times, and those calls are stored on the step. `--observer --qwen-actor` shows that model's own
 reasoning under `--time-pressure` and lets `qwen3:8b` choose the move
 from the revealed prefix. The suite does not include the reasoning actor
 unless `--experiments reasoning` is set.
@@ -137,9 +138,9 @@ and a side-by-side move distribution for each seed.
   uses the Qwen reasoning model on that same context and returns one move
   per step. The runner waits for it (`--reasoning`). `--guidance` writes
   one response and reveals it in `--time-pressure` token chunks.
-- [Advisor](decision_model_experiments/advisor_agent.py) writes a short final
-  answer about Freeway mechanics and failure modes. The runner shows that
-  answer, not the reasoning trace. [Generic advisor](decision_model_experiments/generic_advisor_agent.py)
+- [Advisor](decision_model_experiments/advisor_agent.py) writes a short
+  forecast of which lanes open and close over the next turns. The runner
+  shows that answer, not the reasoning trace. [Generic advisor](decision_model_experiments/generic_advisor_agent.py)
   returns one fixed advice string and makes no model call.
   [Domain knowledge](decision_model_experiments/domain_knowledge.py) returns
   one fixed knowledge-work framing of that same advice (`--domain`) and
@@ -216,7 +217,7 @@ separately from decision latency. A completed episode is not necessarily a cross
 | `decision_model_experiments/generic_advisor_agent.py` | Fixed Freeway advice string, no model call (`advise(observation) -> str`); `tests/test_generic_advisor_agent.py` |
 | `decision_model_experiments/domain_knowledge.py` | Fixed knowledge-work framing of the same advice, no model call (`advise(observation) -> str`); runner flag `--domain`; `tests/test_domain_knowledge.py` |
 | `decision_model_experiments/actor_agent.py` | System One actor (`act(context) -> U/D/S` via `d1`); strict parse with fallback `S`; does not know the experiment; `tests/test_actor_agent.py` |
-| `decision_model_experiments/reasoning_actor_agent.py` | Qwen actor (`act(context) -> U/D/S` via `call_reasoning_model`, default `qwen3:8b`); one move per step while the runner waits; `--reasoning` thinks, `--thinking off` answers with the letter only; `tests/test_reasoning_actor_agent.py` |
+| `decision_model_experiments/reasoning_actor_agent.py` | Qwen actor (`act(context) -> U/D/S` via `call_reasoning_model`, default `qwen3:8b`); one move per step while the runner waits; `--reasoning` thinks, `--thinking off` evaluates each legal action with no reasoning trace and ends on `ACTION:`; `tests/test_reasoning_actor_agent.py` |
 | `decision_model_experiments/experiment_runner.py` | Discrete Freeway episode runner: CLI (`--state`, `--advisor`, `--observer`, `--generic`, `--domain`, `--reasoning`), sprite-free pygame window (default on; `--no-render` to disable), token-reveal loop, and one JSON log per episode; `python -m decision_model_experiments.experiment_runner --help`; `tests/test_experiment_runner.py` |
 | `decision_model_experiments/run_experiment_suite.py` | Matched suite: each agent on the same environment seeds. Episode logs stay in `logs/`; player y, same-seed scores, and per-seed move distributions go to a new results folder. `python -m decision_model_experiments.run_experiment_suite --help`; `tests/test_run_experiment_suite.py` |
 | `evidence/freeway_20261008/` | Compact published records, metadata, source snapshots and summaries; [inventory](evidence/freeway_20261008/README.md) |

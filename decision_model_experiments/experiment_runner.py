@@ -62,10 +62,11 @@ and `--domain`. Time pressure is unused for `--state`.
 U, D, or S. It does not call System One, an advisor, or an observer.
 The observer token budget is unused. Time pressure is unused unless
 `--guidance` is set. Thinking is on unless `--thinking off` is set.
-Thinking on uses `--reasoning-tokens` (default 8192). Thinking off asks
-for the letter only and defaults that ceiling to 16 tokens. The
-per-decision wait is 1800 seconds and the context window for that actor
-is 16384 tokens.
+Thinking on uses `--reasoning-tokens` (default 8192). Thinking off is
+the no-reasoning actor: it evaluates each legal action on the current
+observation and ends with `ACTION: U`, `ACTION: D`, or `ACTION: S`.
+That ceiling defaults to 256 tokens. The per-decision wait is 1800
+seconds and the context window for that actor is 16384 tokens.
 
 `--guidance` is only valid with `--reasoning` and thinking on. `qwen3:8b`
 writes one response, including reasoning, under `--reasoning-tokens`.
@@ -115,6 +116,7 @@ from decision_model_experiments.models import (
 from decision_model_experiments.observer_agent import ObserverAgent
 from decision_model_experiments.reasoning_actor_agent import (
     DIRECT_ACTOR_MAX_TOKENS,
+    EVALUATION_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_NUM_CTX,
     REASONING_ACTOR_TIMEOUT_SECONDS,
@@ -246,6 +248,24 @@ def build_actor_context(experiment, revealed, observation, board="full"):
         f"{format_observation_text(observation, board=board)}"
     )
     return "\n\n".join(parts)
+
+
+def actor_attempt_records(actor):
+    """Evaluation calls for this turn, including replies that did not parse.
+
+    `attempt` starts at 1. `parsed_action` is null when that call was not
+    used. The runner stores this list on the step so a fallback can be
+    compared with the retries that preceded it.
+    """
+    attempts = getattr(actor, "last_attempts", None) or []
+    records = []
+    for index, attempt in enumerate(attempts, start=1):
+        records.append({
+            "attempt": index,
+            "parsed_action": attempt.get("parsed_action"),
+            "result": generation_result_fields(attempt.get("result")),
+        })
+    return records
 
 
 def generation_result_fields(result):
@@ -505,7 +525,9 @@ def build_arg_parser():
         const="reasoning",
         help="qwen3:8b chooses U, D, or S from the live state. The environment "
              "waits for each decision. No advisor, observer, or System One actor. "
-             "Add --thinking off for the same model with no reasoning trace.",
+             "Add --thinking off for the same model with no reasoning trace. "
+             "That actor evaluates each legal action, then answers "
+             "ACTION: U, D, or S.",
     )
     parser.add_argument(
         "--time-pressure",
@@ -542,7 +564,7 @@ def build_arg_parser():
         dest="reasoning_tokens",
         help="Generation ceiling for --reasoning. The model may stop earlier. "
              f"Default with thinking on: {REASONING_ACTOR_MAX_TOKENS}. "
-             f"Default with thinking off: {DIRECT_ACTOR_MAX_TOKENS}. "
+             f"Default with thinking off: {EVALUATION_ACTOR_MAX_TOKENS}. "
              "Unused for other modes.",
     )
     parser.add_argument(
@@ -571,7 +593,9 @@ def build_arg_parser():
              "hidden trace; off asks for the answer directly. Unused for "
              "--state, --generic, and --domain. The System One actor never "
              "sees the advisor's trace and does not think. For --reasoning, "
-             "off runs qwen3:8b with no reasoning trace and a one-letter budget.",
+             "off runs qwen3:8b with no reasoning trace. It evaluates each "
+             "legal action on the current observation, then answers "
+             "ACTION: U, D, or S.",
     )
     parser.add_argument("--board", choices=["full", "structured"], default="full")
     parser.add_argument(
@@ -595,10 +619,10 @@ def parse_args(argv=None):
     if args.log_path and Path(args.log_path).exists():
         parser.error("log path already exists; choose a new filename")
     if args.reasoning_tokens is None:
-        # Thinking off is one letter. Leave an explicit --reasoning-tokens
-        # value alone, including a long ceiling on a direct run.
+        # Thinking off writes the action evaluation, not one letter.
+        # Leave an explicit --reasoning-tokens value alone.
         if args.experiment == "reasoning" and args.thinking == "off":
-            args.reasoning_tokens = DIRECT_ACTOR_MAX_TOKENS
+            args.reasoning_tokens = EVALUATION_ACTOR_MAX_TOKENS
         else:
             args.reasoning_tokens = REASONING_ACTOR_MAX_TOKENS
     if args.time_pressure <= 0 or args.observer_tokens <= 0 or args.reasoning_tokens <= 0:
@@ -661,6 +685,9 @@ class ExperimentRunner:
                 "board": args.board,
                 "fallback_action": FALLBACK_ACTION,
                 "actor_thinking": reasoning and not guidance and args.thinking == "on",
+                "actor_evaluates_actions": (
+                    reasoning and not guidance and args.thinking == "off"
+                ),
                 "qwen_actor": qwen_actor,
                 "actor_model": (
                     args.model if reasoning or qwen_actor
@@ -977,6 +1004,7 @@ class ExperimentRunner:
     ):
         action = self.actor.act(context, current_y=_current_player_y(observation))
         source = self.actor.last_action_source or "fallback"
+        attempts = actor_attempt_records(self.actor)
         before = copy.deepcopy(observation)
         observation_after, done, score, collided = env.step(action)
         collisions += int(collided)
@@ -994,12 +1022,18 @@ class ExperimentRunner:
             "observation_before": before,
             "observation_after": copy.deepcopy(observation_after),
             "actor_result": generation_result_fields(self.actor.last_result),
+            "actor_attempts": attempts,
         })
+        # Retries are the calls after the first. The evaluation actor is the
+        # path that records them; other actors leave the list empty.
+        retry_note = ""
+        if attempts:
+            retry_note = f" | retries {len(attempts) - 1}"
         print(
             f"Turn {env.game_turn:3d} | {action} | {source} | "
             f"{format_move_probabilities(self.actor.last_result)} | "
             f"revealed {revealed_token_count} | "
-            f"Score {score} | Collision {collided}",
+            f"Score {score} | Collision {collided}{retry_note}",
             flush=True,
         )
         self._draw_env(env)
@@ -1054,10 +1088,14 @@ def create_actor(client, args):
                 max_tokens=DIRECT_ACTOR_MAX_TOKENS,
                 thinking=False,
             )
+        # Thinking off is the no-reasoning actor. It evaluates each legal
+        # action on this observation. Guidance keeps the letter-only call
+        # because the revealed trace is already the reasoning.
         return ReasoningActorAgent(
             client,
             max_tokens=args.reasoning_tokens,
             thinking=args.thinking == "on",
+            evaluate_actions=args.thinking == "off",
         )
     if getattr(args, "qwen_actor", False):
         return ReasoningActorAgent(
