@@ -15,24 +15,32 @@ Call: `ReasoningActorAgent(client).act(context, current_y) -> "U"|"D"|"S"`
 `actor.last_action_source` is `"actor"` on a parsed letter, otherwise `"fallback"`.
 
 The call uses `call_reasoning_model` (Ollama chat). Thinking is on by
-default. The final answer must be exactly U, D, or S. A failed or
-unparsable reply falls back to S and stays on `last_result`.
+default. `--thinking off` asks the same `qwen3:8b` model for the letter
+only, with no thinking trace. The final answer must be exactly U, D, or
+S. A failed or unparsable reply falls back to S and stays on `last_result`.
 
 Ceilings, applied by the runner only for `--reasoning` and written into
 that episode log:
-- `REASONING_ACTOR_MAX_TOKENS` (8192) is the generation ceiling. The model
-  may stop earlier. Override with `--reasoning-tokens`.
+- `REASONING_ACTOR_MAX_TOKENS` (8192) is the generation ceiling when
+  thinking is on. The model may stop earlier. Override with
+  `--reasoning-tokens`.
+- `DIRECT_ACTOR_MAX_TOKENS` (16) is the default ceiling when thinking is
+  off. The reply is one letter.
 - `REASONING_ACTOR_NUM_CTX` (16384) is the context window for this agent.
 - `REASONING_ACTOR_TIMEOUT_SECONDS` (1800) is the wait for one decision.
 If thinking uses the whole generation ceiling and the final answer is
 empty, one follow-up call with thinking off asks for the letter. That
-follow-up is still the same observation.
+follow-up is still the same observation. A run that started with thinking
+off does not make that second call.
 
-Run from the repository root, with Ollama serving the configured model:
+Run from the repository root, with Ollama serving `qwen3:8b`:
 
     python -m decision_model_experiments.experiment_runner \\
         --reasoning --seed 0 --no-render \\
         --log-path logs/reasoning_actor_seed0.json
+    python -m decision_model_experiments.experiment_runner \\
+        --reasoning --thinking off --seed 0 --no-render \\
+        --log-path logs/qwen8b_direct_seed0.json
 
 Tests: `python -m unittest tests.test_reasoning_actor_agent -v`
 They stub the client and do not call Ollama.
@@ -54,20 +62,31 @@ REASONING_ACTOR_NUM_CTX = 16384
 # One decision. A local 14B think can outlast the shared 180s client timeout.
 REASONING_ACTOR_TIMEOUT_SECONDS = 1800
 # The follow-up asks for a single letter, so it does not get the thinking budget.
+# A thinking-off run uses the same size: the whole reply is that letter.
 ANSWER_MAX_TOKENS = 16
+DIRECT_ACTOR_MAX_TOKENS = ANSWER_MAX_TOKENS
 
 
-def build_reasoning_actor_prompt(context, current_y, goal_y=FREEWAY_GOAL_Y):
+def build_reasoning_actor_prompt(context, current_y, goal_y=FREEWAY_GOAL_Y, thinking=True):
     # Same board reading as the System One actor. These sentences only change
     # the reply: the game waits, and the chat content is parsed as one letter.
+    # Thinking off must not ask for a trace, or Qwen writes that trace into
+    # the answer and the letter parse fails.
     base = build_actor_prompt(context, current_y, goal_y=goal_y)
-    return (
-        f"{base}\n\n"
-        "The game waits for this decision. Reason until the next move is clear.\n"
-        "Put that reasoning in the thinking trace.\n"
-        "The final answer must be exactly one letter: U, D, or S.\n"
-        "Do not add any other word or punctuation to the final answer."
-    )
+    if thinking:
+        closing = (
+            "The game waits for this decision. Reason until the next move is clear.\n"
+            "Put that reasoning in the thinking trace.\n"
+            "The final answer must be exactly one letter: U, D, or S.\n"
+            "Do not add any other word or punctuation to the final answer."
+        )
+    else:
+        closing = (
+            "The game waits for this decision.\n"
+            "Do not explain the choice.\n"
+            "Reply with exactly one letter: U, D, or S."
+        )
+    return f"{base}\n\n{closing}"
 
 
 def _add_counts(left, right):
@@ -121,7 +140,9 @@ class ReasoningActorAgent:
 
     def act(self, context: str, current_y: int, goal_y: int = FREEWAY_GOAL_Y) -> str:
         """Ask Qwen for one action. Fall back to S if the reply is not a letter."""
-        prompt = build_reasoning_actor_prompt(context, current_y, goal_y=goal_y)
+        prompt = build_reasoning_actor_prompt(
+            context, current_y, goal_y=goal_y, thinking=self.thinking,
+        )
         self.last_result = self.client.call_reasoning_model(
             prompt, max_tokens=self.max_tokens, think=self.thinking,
         )

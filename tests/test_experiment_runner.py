@@ -39,6 +39,7 @@ from decision_model_experiments.experiment_runner import (
 )
 from decision_model_experiments.models import GenerationResult, ModelClient, ModelConfig
 from decision_model_experiments.reasoning_actor_agent import (
+    DIRECT_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_NUM_CTX,
     REASONING_ACTOR_TIMEOUT_SECONDS,
@@ -466,15 +467,25 @@ class ParseArgsTests(unittest.TestCase):
         config = model_config_for(args)
         actor = create_actor(ModelClient(config, post_json_fn=lambda endpoint, payload: {}), args)
         self.assertIsInstance(actor, ReasoningActorAgent)
-        self.assertEqual(actor.max_tokens, REASONING_ACTOR_MAX_TOKENS)
+        self.assertEqual(args.model, "qwen3:8b")
+        self.assertEqual(actor.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
         self.assertFalse(actor.thinking)
         self.assertEqual(config.num_ctx, REASONING_ACTOR_NUM_CTX)
         self.assertEqual(config.timeout_seconds, REASONING_ACTOR_TIMEOUT_SECONDS)
+        explicit = parse_args([
+            "--reasoning", "--thinking", "off", "--reasoning-tokens", "64", "--no-render",
+        ])
+        explicit_actor = create_actor(
+            ModelClient(model_config_for(explicit), post_json_fn=lambda endpoint, payload: {}),
+            explicit,
+        )
+        self.assertEqual(explicit_actor.max_tokens, 64)
         state_args = parse_args(["--state", "--no-render"])
         state_config = model_config_for(state_args)
         self.assertIsInstance(create_actor(ModelClient(state_config), state_args), ActorAgent)
         self.assertEqual(state_config.num_ctx, 4096)
         self.assertEqual(state_config.timeout_seconds, 180)
+        self.assertEqual(state_args.reasoning_tokens, REASONING_ACTOR_MAX_TOKENS)
 
 
 class ExperimentRunnerLoopTests(unittest.TestCase):

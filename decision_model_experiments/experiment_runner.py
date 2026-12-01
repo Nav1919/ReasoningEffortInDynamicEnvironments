@@ -24,6 +24,9 @@ Usage from the repository root (no Ollama in offline tests):
     python -m decision_model_experiments.experiment_runner \\
         --reasoning --seed 0 --no-render \\
         --log-path logs/reasoning_actor_seed0.json
+    python -m decision_model_experiments.experiment_runner \\
+        --reasoning --thinking off --seed 0 --no-render \\
+        --log-path logs/qwen8b_direct_seed0.json
 
 The pygame Freeway window is on by default and opens before model warmup,
 so the board is visible while Ollama loads. Pass `--no-render` for a
@@ -48,12 +51,13 @@ token count, so a short or empty reply does not invent extra steps.
 Generation budget and thinking are unused for `--state`, `--generic`,
 and `--domain`. Time pressure is unused for `--state`.
 
-`--reasoning` gives that same live state to the Qwen reasoning model and
-waits for one U, D, or S. It does not call System One, an advisor, or an
-observer. Time pressure and the observer token budget are unused. The
-generation ceiling is `--reasoning-tokens` (default 8192); the model may
-stop earlier. The per-decision wait is 1800 seconds and the context
-window for that actor is 16384 tokens.
+`--reasoning` gives that same live state to `qwen3:8b` and waits for one
+U, D, or S. It does not call System One, an advisor, or an observer.
+Time pressure and the observer token budget are unused. Thinking is on
+unless `--thinking off` is set. Thinking on uses `--reasoning-tokens`
+(default 8192). Thinking off asks for the letter only and defaults that
+ceiling to 16 tokens. The per-decision wait is 1800 seconds and the
+context window for that actor is 16384 tokens.
 
 `TOKENIZATION_METHOD` is the named approximation (`whitespace`) used
 because model tokenization is unavailable offline; record this name in
@@ -86,6 +90,7 @@ from decision_model_experiments.models import (
 )
 from decision_model_experiments.observer_agent import ObserverAgent
 from decision_model_experiments.reasoning_actor_agent import (
+    DIRECT_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_NUM_CTX,
     REASONING_ACTOR_TIMEOUT_SECONDS,
@@ -472,8 +477,9 @@ def build_arg_parser():
         dest="experiment",
         action="store_const",
         const="reasoning",
-        help="Qwen chooses U, D, or S from the live state. The environment "
-             "waits for each decision. No advisor, observer, or System One actor.",
+        help="qwen3:8b chooses U, D, or S from the live state. The environment "
+             "waits for each decision. No advisor, observer, or System One actor. "
+             "Add --thinking off for the same model with no reasoning trace.",
     )
     parser.add_argument(
         "--time-pressure",
@@ -496,10 +502,12 @@ def build_arg_parser():
     parser.add_argument(
         "--reasoning-tokens",
         type=int,
-        default=REASONING_ACTOR_MAX_TOKENS,
+        default=None,
         dest="reasoning_tokens",
         help="Generation ceiling for --reasoning. The model may stop earlier. "
-             f"Default: {REASONING_ACTOR_MAX_TOKENS}. Unused for other modes.",
+             f"Default with thinking on: {REASONING_ACTOR_MAX_TOKENS}. "
+             f"Default with thinking off: {DIRECT_ACTOR_MAX_TOKENS}. "
+             "Unused for other modes.",
     )
     parser.add_argument("--seed", type=int, choices=range(8), default=0)
     parser.add_argument("--model", default=DEFAULT_REASONING_MODEL)
@@ -517,8 +525,8 @@ def build_arg_parser():
         help="Advisor, observer, or reasoning-actor thinking. On keeps a "
              "hidden trace; off asks for the answer directly. Unused for "
              "--state, --generic, and --domain. The System One actor never "
-             "sees the advisor's trace and does not think. --reasoning uses "
-             "this switch for the actor.",
+             "sees the advisor's trace and does not think. For --reasoning, "
+             "off runs qwen3:8b with no reasoning trace and a one-letter budget.",
     )
     parser.add_argument("--board", choices=["full", "structured"], default="full")
     parser.add_argument(
@@ -541,6 +549,13 @@ def parse_args(argv=None):
     args = parser.parse_args(argv)
     if args.log_path and Path(args.log_path).exists():
         parser.error("log path already exists; choose a new filename")
+    if args.reasoning_tokens is None:
+        # Thinking off is one letter. Leave an explicit --reasoning-tokens
+        # value alone, including a long ceiling on a direct run.
+        if args.experiment == "reasoning" and args.thinking == "off":
+            args.reasoning_tokens = DIRECT_ACTOR_MAX_TOKENS
+        else:
+            args.reasoning_tokens = REASONING_ACTOR_MAX_TOKENS
     if args.time_pressure <= 0 or args.observer_tokens <= 0 or args.reasoning_tokens <= 0:
         parser.error("time pressure, observer tokens, and reasoning tokens must be positive")
     return args
@@ -613,7 +628,7 @@ class ExperimentRunner:
         unused_reasoning = ""
         unused_reasoning_tokens = 0
         if reasoning:
-            x_label = f"reasoning_tokens={reasoning_tokens}"
+            x_label = f"thinking {args.thinking} | reasoning_tokens={reasoning_tokens}"
         else:
             x_label = f"x={args.observer_tokens}"
             if no_generation:

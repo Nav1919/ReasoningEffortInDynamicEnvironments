@@ -10,6 +10,7 @@ from decision_model_experiments.models import (
 )
 from decision_model_experiments.reasoning_actor_agent import (
     ANSWER_MAX_TOKENS,
+    DIRECT_ACTOR_MAX_TOKENS,
     FALLBACK_ACTION,
     REASONING_ACTOR_MAX_TOKENS,
     ReasoningActorAgent,
@@ -49,6 +50,15 @@ class ReasoningActorPromptTests(unittest.TestCase):
         self.assertNotIn("Write reasoning only", prompt)
         self.assertNotIn("do not choose an action letter", prompt)
         self.assertLess(prompt.index(SAMPLE_CONTEXT), prompt.index("The game waits"))
+
+    def test_thinking_off_asks_for_the_letter_only(self):
+        prompt = build_reasoning_actor_prompt(SAMPLE_CONTEXT, current_y=0, thinking=False)
+        self.assertIn(SAMPLE_CONTEXT, prompt)
+        self.assertIn("The game waits for this decision.", prompt)
+        self.assertIn("Reply with exactly one letter: U, D, or S.", prompt)
+        self.assertIn("Do not explain the choice.", prompt)
+        self.assertNotIn("thinking trace", prompt)
+        self.assertNotIn("Reason until the next move is clear", prompt)
 
     def test_prompt_restates_the_live_row(self):
         instructions = build_reasoning_actor_prompt("lane 1 is empty", current_y=4)
@@ -162,9 +172,14 @@ class ReasoningActorActTests(unittest.TestCase):
             calls.append(payload["think"])
             return _chat("", done_reason="stop")
 
-        actor = _actor(fake_post, thinking=False, max_tokens=32)
+        actor = _actor(fake_post, thinking=False, max_tokens=DIRECT_ACTOR_MAX_TOKENS)
         self.assertEqual(actor.act(SAMPLE_CONTEXT, current_y=0), FALLBACK_ACTION)
         self.assertEqual(calls, [False])
+        prompt = actor.last_result.prompt
+        self.assertIn("Reply with exactly one letter: U, D, or S.", prompt)
+        self.assertNotIn("thinking trace", prompt)
+        self.assertEqual(actor.last_result.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
+        self.assertFalse(actor.last_result.think)
 
     def test_failed_request_is_kept_and_not_retried(self):
         calls = []
