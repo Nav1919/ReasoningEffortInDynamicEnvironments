@@ -21,6 +21,16 @@ Usage from the repository root (no Ollama in offline tests):
         --generic --time-pressure 8 --log-path logs/generic_episode.json
     python -m decision_model_experiments.experiment_runner \\
         --domain --time-pressure 8 --log-path logs/domain_episode.json
+    python -m decision_model_experiments.experiment_runner \\
+        --reasoning --seed 0 --no-render \\
+        --log-path logs/reasoning_actor_seed0.json
+    python -m decision_model_experiments.experiment_runner \\
+        --reasoning --thinking off --seed 0 --no-render \\
+        --log-path logs/qwen8b_direct_seed0.json
+    python -m decision_model_experiments.experiment_runner \\
+        --observer --qwen-actor --observer-tokens 32 --time-pressure 8 \\
+        --seed 0 --no-render \\
+        --log-path logs/observer_qwen8b_seed0.json
 
 The pygame Freeway window is on by default and opens before model warmup,
 so the board is visible while Ollama loads. Pass `--no-render` for a
@@ -29,7 +39,8 @@ RealtimeGym wheel has no sprite assets, so the window is drawn from
 `env.pos` / `env.cars` rather than `FreewayRender`.
 
 Inputs: CLI settings, an optional local Ollama advisor or observer, the
-System One actor (`/v1/systemone`), and live Freeway observations.
+System One actor (`/v1/systemone`) or the Qwen reasoning actor, and live
+Freeway observations.
 Output: one JSON file per episode (`logs/decision_model_*.json` by default).
 `--log-path` refuses to overwrite an existing file.
 
@@ -43,6 +54,21 @@ that text has been fully revealed. The inner-loop length uses the actual
 token count, so a short or empty reply does not invent extra steps.
 Generation budget and thinking are unused for `--state`, `--generic`,
 and `--domain`. Time pressure is unused for `--state`.
+
+`--reasoning` gives that same live state to `qwen3:8b` and waits for one
+U, D, or S. It does not call System One, an advisor, or an observer.
+Time pressure and the observer token budget are unused. Thinking is on
+unless `--thinking off` is set. Thinking on uses `--reasoning-tokens`
+(default 8192). Thinking off asks for the letter only and defaults that
+ceiling to 16 tokens. The per-decision wait is 1800 seconds and the
+context window for that actor is 16384 tokens.
+
+`--observer` asks `qwen3:8b` for a trace, then reveals it under
+`--time-pressure`. The revealed text is the model's thinking field
+followed by its content, split on whitespace. The default actor is
+System One. `--qwen-actor` makes `qwen3:8b` choose the letter from that
+revealed prefix and the live state, with thinking off, so the move does
+not add reasoning beyond the revealed tokens.
 
 `TOKENIZATION_METHOD` is the named approximation (`whitespace`) used
 because model tokenization is unavailable offline; record this name in
@@ -74,6 +100,13 @@ from decision_model_experiments.models import (
     systemone_choice_payload,
 )
 from decision_model_experiments.observer_agent import ObserverAgent
+from decision_model_experiments.reasoning_actor_agent import (
+    DIRECT_ACTOR_MAX_TOKENS,
+    REASONING_ACTOR_MAX_TOKENS,
+    REASONING_ACTOR_NUM_CTX,
+    REASONING_ACTOR_TIMEOUT_SECONDS,
+    ReasoningActorAgent,
+)
 
 
 # Named approximation, not Qwen/Ollama tokens. Model tokenization would
@@ -141,7 +174,9 @@ def revealed_reasoning_prefixes(trace, time_pressure, method=TOKENIZATION_METHOD
 # Do not add a frozen-snapshot argument; the second model's original view
 # stays out of actor context unless the caller passes that same dict.
 OBSERVATION_FRESHNESS = "live"
-EXPERIMENT_MODES = ("state", "advisor", "observer", "generic", "domain")
+EXPERIMENT_MODES = (
+    "state", "advisor", "observer", "generic", "domain", "reasoning",
+)
 # Revealed text in these modes is labeled Advice. The actor still does not
 # learn which mode produced it.
 ADVICE_CONTEXT_MODES = ("advisor", "generic", "domain")
@@ -179,7 +214,8 @@ def build_actor_context(experiment, revealed, observation, board="full"):
     The actor does not know the experiment. Every mode includes the live
     observation. `advisor`, `generic`, and `domain` add the revealed advice
     prefix. `observer` adds the revealed observer trace. `state` adds nothing
-    else, and a revealed prefix passed into that mode stays out of the context.
+    else. `reasoning` is also the live observation only: the Qwen actor
+    thinks inside `act`, and a revealed prefix stays out of the context.
     """
     if experiment not in EXPERIMENT_MODES:
         raise ValueError(
@@ -405,7 +441,8 @@ def build_arg_parser():
         description=(
             "Run one Freeway episode. The actor always sees the live state. "
             "Optionally reveal advisor advice, an observer trace, fixed game "
-            "advice, or a knowledge-work framing of the same advice."
+            "advice, or a knowledge-work framing of the same advice. "
+            "--reasoning lets the Qwen model choose the move itself."
         ),
     )
     experiment = parser.add_mutually_exclusive_group(required=True)
@@ -429,7 +466,8 @@ def build_arg_parser():
         dest="experiment",
         action="store_const",
         const="observer",
-        help="Reveal the observer trace, thinking included, then the live state.",
+        help="Reveal the observer trace, thinking included, then the live state. "
+             "Add --qwen-actor to let qwen3:8b choose the move from that trace.",
     )
     experiment.add_argument(
         "--generic",
@@ -446,6 +484,15 @@ def build_arg_parser():
         help="Reveal a fixed knowledge-work framing of Freeway, then the live state. "
              "No second model.",
     )
+    experiment.add_argument(
+        "--reasoning",
+        dest="experiment",
+        action="store_const",
+        const="reasoning",
+        help="qwen3:8b chooses U, D, or S from the live state. The environment "
+             "waits for each decision. No advisor, observer, or System One actor. "
+             "Add --thinking off for the same model with no reasoning trace.",
+    )
     parser.add_argument(
         "--time-pressure",
         type=int,
@@ -461,8 +508,27 @@ def build_arg_parser():
         default=256,
         dest="observer_tokens",
         help="Advisor or observer generation budget x. Unused for --state, "
-             "--generic, and --domain. With thinking on, this budget is spent "
-             "on thinking first.",
+             "--generic, --domain, and --reasoning. With thinking on, this "
+             "budget is spent on thinking first.",
+    )
+    parser.add_argument(
+        "--reasoning-tokens",
+        type=int,
+        default=None,
+        dest="reasoning_tokens",
+        help="Generation ceiling for --reasoning. The model may stop earlier. "
+             f"Default with thinking on: {REASONING_ACTOR_MAX_TOKENS}. "
+             f"Default with thinking off: {DIRECT_ACTOR_MAX_TOKENS}. "
+             "Unused for other modes.",
+    )
+    parser.add_argument(
+        "--qwen-actor",
+        action="store_true",
+        dest="qwen_actor",
+        help="With --observer, qwen3:8b chooses U, D, or S from the revealed "
+             "reasoning and the live state. That choice does not think. "
+             "--time-pressure is how many new reasoning tokens are shown "
+             "before each move.",
     )
     parser.add_argument("--seed", type=int, choices=range(8), default=0)
     parser.add_argument("--model", default=DEFAULT_REASONING_MODEL)
@@ -477,10 +543,11 @@ def build_arg_parser():
         "--thinking",
         choices=["off", "on"],
         default="on",
-        help="Advisor or observer reasoning. On keeps a hidden trace; off asks "
-             "for the answer directly. Unused for --state, --generic, and "
-             "--domain. The actor never sees the advisor's trace. Actor thinking "
-             "stays off.",
+        help="Advisor, observer, or reasoning-actor thinking. On keeps a "
+             "hidden trace; off asks for the answer directly. Unused for "
+             "--state, --generic, and --domain. The System One actor never "
+             "sees the advisor's trace and does not think. For --reasoning, "
+             "off runs qwen3:8b with no reasoning trace and a one-letter budget.",
     )
     parser.add_argument("--board", choices=["full", "structured"], default="full")
     parser.add_argument(
@@ -503,8 +570,17 @@ def parse_args(argv=None):
     args = parser.parse_args(argv)
     if args.log_path and Path(args.log_path).exists():
         parser.error("log path already exists; choose a new filename")
-    if args.time_pressure <= 0 or args.observer_tokens <= 0:
-        parser.error("time pressure and observer tokens must be positive")
+    if args.reasoning_tokens is None:
+        # Thinking off is one letter. Leave an explicit --reasoning-tokens
+        # value alone, including a long ceiling on a direct run.
+        if args.experiment == "reasoning" and args.thinking == "off":
+            args.reasoning_tokens = DIRECT_ACTOR_MAX_TOKENS
+        else:
+            args.reasoning_tokens = REASONING_ACTOR_MAX_TOKENS
+    if args.time_pressure <= 0 or args.observer_tokens <= 0 or args.reasoning_tokens <= 0:
+        parser.error("time pressure, observer tokens, and reasoning tokens must be positive")
+    if args.qwen_actor and args.experiment != "observer":
+        parser.error("--qwen-actor is only valid with --observer")
     return args
 
 
@@ -521,8 +597,11 @@ class ExperimentRunner:
     def run(self):
         args = self.args
         log_path = self._resolve_log_path()
+        reasoning = args.experiment == "reasoning"
+        qwen_actor = bool(getattr(args, "qwen_actor", False))
         no_generation = args.experiment == "state" or args.experiment in FIXED_ADVICE_MODES
-        no_pressure = args.experiment == "state"
+        no_pressure = args.experiment == "state" or reasoning
+        reasoning_tokens = getattr(args, "reasoning_tokens", REASONING_ACTOR_MAX_TOKENS)
         episode = {
             "environment": "Freeway-v0",
             "requested_seed": args.seed,
@@ -538,13 +617,24 @@ class ExperimentRunner:
                 "context_mode": args.experiment,
                 "observation_freshness": OBSERVATION_FRESHNESS,
                 "tokenization_method": TOKENIZATION_METHOD,
-                "observer_tokens_unused": no_generation,
+                "observer_tokens_unused": no_generation or reasoning,
                 "time_pressure_unused": no_pressure,
                 "thinking": args.thinking,
                 "thinking_unused": no_generation,
                 "board": args.board,
                 "fallback_action": FALLBACK_ACTION,
-                "actor_thinking": False,
+                "actor_thinking": reasoning and args.thinking == "on",
+                "qwen_actor": qwen_actor,
+                "actor_model": (
+                    args.model if reasoning or qwen_actor
+                    else getattr(args, "decision_model", DEFAULT_DECISION_MODEL)
+                ),
+                "reasoning_tokens": reasoning_tokens,
+                "reasoning_tokens_unused": not reasoning,
+                "actor_num_ctx": REASONING_ACTOR_NUM_CTX if reasoning else None,
+                "actor_timeout_seconds": (
+                    REASONING_ACTOR_TIMEOUT_SECONDS if reasoning else None
+                ),
                 "render": bool(getattr(args, "render", False)),
                 "log_path": str(log_path),
             },
@@ -562,16 +652,20 @@ class ExperimentRunner:
         self._window = None
         unused_reasoning = ""
         unused_reasoning_tokens = 0
-        x_label = f"x={args.observer_tokens}"
+        if reasoning:
+            x_label = f"thinking {args.thinking} | reasoning_tokens={reasoning_tokens}"
+        else:
+            x_label = f"x={args.observer_tokens}"
+            if no_generation:
+                x_label += " (unused)"
         pressure_label = f"time_pressure={args.time_pressure}"
-        if no_generation:
-            x_label += " (unused)"
         if no_pressure:
             pressure_label += " (unused)"
         decision_model = getattr(args, "decision_model", DEFAULT_DECISION_MODEL)
+        actor_label = args.model if reasoning or qwen_actor else decision_model
         print(
             f"Starting Freeway episode | mode {args.experiment} | "
-            f"actor {decision_model} | {x_label} | {pressure_label}",
+            f"actor {actor_label} | {x_label} | {pressure_label}",
             flush=True,
         )
         try:
@@ -592,7 +686,7 @@ class ExperimentRunner:
             self._draw_env(env)
             episode["warmup"] = self._warmup()
             self._draw_env(env)
-            if args.experiment == "state":
+            if args.experiment in ("state", "reasoning"):
                 collisions, done = self._run_state_loop(
                     env, episode, observation, done,
                 )
@@ -678,18 +772,33 @@ class ExperimentRunner:
                 error = f"{type(exception).__name__}: {exception}"
             chat_latency = time.perf_counter() - started
             print(f"{self.args.experiment} model ready in {chat_latency:.1f}s.", flush=True)
+            # The reasoning actor is this chat model. A failed load must not
+            # become a logged episode of fallback stays.
+            if self.args.experiment == "reasoning" and error is not None:
+                raise RuntimeError(error)
         # A missing decision model fails before the first logged action.
+        # --reasoning does not use System One; Qwen is already the actor.
         decision_model = getattr(self.args, "decision_model", DEFAULT_DECISION_MODEL)
-        print(f"Loading decision model {decision_model}...", flush=True)
-        decision_payload = systemone_choice_payload(
-            decision_model,
-            "Warmup.",
-            ("U", "D", "S"),
+        skip_decision = self.args.experiment == "reasoning" or bool(
+            getattr(self.args, "qwen_actor", False)
         )
-        decision_started = time.perf_counter()
-        decision_response = post_json("systemone", decision_payload)
-        decision_latency = time.perf_counter() - decision_started
-        print(f"Decision model ready in {decision_latency:.1f}s.", flush=True)
+        if skip_decision:
+            who = "reasoning actor" if self.args.experiment == "reasoning" else "Qwen actor"
+            print(f"Decision-model warmup skipped ({who}).", flush=True)
+            decision_payload = None
+            decision_response = None
+            decision_latency = 0.0
+        else:
+            print(f"Loading decision model {decision_model}...", flush=True)
+            decision_payload = systemone_choice_payload(
+                decision_model,
+                "Warmup.",
+                ("U", "D", "S"),
+            )
+            decision_started = time.perf_counter()
+            decision_response = post_json("systemone", decision_payload)
+            decision_latency = time.perf_counter() - decision_started
+            print(f"Decision model ready in {decision_latency:.1f}s.", flush=True)
         return {
             "request": payload,
             "response": response,
@@ -701,6 +810,7 @@ class ExperimentRunner:
                 "response": decision_response,
                 "error": None,
                 "latency_seconds": decision_latency,
+                "skipped": skip_decision,
             },
         }
 
@@ -723,11 +833,13 @@ class ExperimentRunner:
         return self.advisor.advise(observation), self.advisor.last_result
 
     def _run_state_loop(self, env, episode, observation, done):
-        # Reactive baseline: never think, never reveal, one action per state.
+        # One action per live state, with no token reveal and no second model.
+        # --state uses the System One actor. --reasoning uses the Qwen actor,
+        # which may think inside act while the environment waits.
         collisions = 0
         while not done:
             context = build_actor_context(
-                "state", "", observation, board=self.args.board,
+                self.args.experiment, "", observation, board=self.args.board,
             )
             observation, done, collisions = self._act_and_step(
                 env,
@@ -870,15 +982,47 @@ class ExperimentRunner:
         self._window = None
 
 
+def model_config_for(args):
+    """Connection settings for one episode.
+
+    Other modes keep the shared context window and timeout. `--reasoning`
+    widens both so one Qwen decision can finish.
+    """
+    kwargs = {
+        "reasoning_model": args.model,
+        "decision_model": args.decision_model,
+        "seed": args.model_seed,
+    }
+    if args.experiment == "reasoning":
+        kwargs["num_ctx"] = REASONING_ACTOR_NUM_CTX
+        kwargs["timeout_seconds"] = REASONING_ACTOR_TIMEOUT_SECONDS
+    return ModelConfig(**kwargs)
+
+
+def create_actor(client, args):
+    """System One actor, the reasoning actor, or qwen3:8b on an observer trace.
+
+    `--qwen-actor` keeps thinking off. The revealed prefix is the reasoning
+    the move is allowed to use.
+    """
+    if args.experiment == "reasoning":
+        return ReasoningActorAgent(
+            client,
+            max_tokens=args.reasoning_tokens,
+            thinking=args.thinking == "on",
+        )
+    if getattr(args, "qwen_actor", False):
+        return ReasoningActorAgent(
+            client,
+            max_tokens=DIRECT_ACTOR_MAX_TOKENS,
+            thinking=False,
+        )
+    return ActorAgent(client)
+
+
 def main(argv=None):
     args = parse_args(argv)
-    client = ModelClient(
-        ModelConfig(
-            reasoning_model=args.model,
-            decision_model=args.decision_model,
-            seed=args.model_seed,
-        ),
-    )
+    client = ModelClient(model_config_for(args))
     thinking = args.thinking == "on"
     observer = None
     advisor = None
@@ -900,7 +1044,7 @@ def main(argv=None):
         advisor = GenericAdvisorAgent()
     elif args.experiment == "domain":
         advisor = DomainKnowledgeAgent()
-    actor = ActorAgent(client)
+    actor = create_actor(client, args)
     return ExperimentRunner(observer, actor, args, advisor=advisor).run()
 
 
