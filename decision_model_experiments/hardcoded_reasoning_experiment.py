@@ -430,6 +430,13 @@ def build_arg_parser():
     )
     parser.add_argument("--traces", type=Path, default=DEFAULT_TRACES)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument(
+        "--pressures",
+        type=int,
+        nargs="+",
+        default=None,
+        help="Run only these time pressures, still in high-to-low order.",
+    )
     parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--model-seed", type=int, default=0, dest="model_seed")
     return parser
@@ -438,6 +445,16 @@ def build_arg_parser():
 def main(argv=None):
     args = build_arg_parser().parse_args(argv)
     document = load_trace_document(args.traces)
+    if args.pressures:
+        selected = [p for p in document["time_pressures_descending"] if p in args.pressures]
+        missing = sorted(set(args.pressures) - set(selected))
+        if missing:
+            raise SystemExit(f"unknown time pressure: {missing}")
+        document["time_pressures_descending"] = selected
+        document["by_time_pressure"] = {
+            str(pressure): document["by_time_pressure"][str(pressure)]
+            for pressure in selected
+        }
     client = ModelClient(ModelConfig(
         reasoning_model=args.model,
         seed=args.model_seed,

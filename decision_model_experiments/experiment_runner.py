@@ -25,6 +25,9 @@ Usage from the repository root (no Ollama in offline tests):
         --reasoning --seed 0 --no-render \\
         --log-path logs/reasoning_actor_seed0.json
     python -m decision_model_experiments.experiment_runner \\
+        --reasoning --guidance --time-pressure 32 --seed 0 --no-render \\
+        --log-path logs/reasoning_guidance_seed0.json
+    python -m decision_model_experiments.experiment_runner \\
         --reasoning --thinking off --seed 0 --no-render \\
         --log-path logs/qwen8b_direct_seed0.json
     python -m decision_model_experiments.experiment_runner \\
@@ -57,11 +60,21 @@ and `--domain`. Time pressure is unused for `--state`.
 
 `--reasoning` gives that same live state to `qwen3:8b` and waits for one
 U, D, or S. It does not call System One, an advisor, or an observer.
-Time pressure and the observer token budget are unused. Thinking is on
-unless `--thinking off` is set. Thinking on uses `--reasoning-tokens`
-(default 8192). Thinking off asks for the letter only and defaults that
-ceiling to 16 tokens. The per-decision wait is 1800 seconds and the
-context window for that actor is 16384 tokens.
+The observer token budget is unused. Time pressure is unused unless
+`--guidance` is set. Thinking is on unless `--thinking off` is set.
+Thinking on uses `--reasoning-tokens` (default 8192). Thinking off asks
+for the letter only and defaults that ceiling to 16 tokens. The
+per-decision wait is 1800 seconds and the context window for that actor
+is 16384 tokens.
+
+`--guidance` is only valid with `--reasoning` and thinking on. `qwen3:8b`
+writes one response, including reasoning, under `--reasoning-tokens`.
+The prompt says that response is revealed `--time-pressure` tokens at a
+time. The runner splits the saved response into those chunks and steps
+the environment once per chunk. It does not write a new response after
+every state change. Each chunk is given to the same model with thinking
+off, which returns U, D, or S. The instructed chunk size cannot exceed
+the generation ceiling.
 
 `--observer` asks `qwen3:8b` for a trace, then reveals it under
 `--time-pressure`. The revealed text is the model's thinking field
@@ -214,8 +227,9 @@ def build_actor_context(experiment, revealed, observation, board="full"):
     The actor does not know the experiment. Every mode includes the live
     observation. `advisor`, `generic`, and `domain` add the revealed advice
     prefix. `observer` adds the revealed observer trace. `state` adds nothing
-    else. `reasoning` is also the live observation only: the Qwen actor
-    thinks inside `act`, and a revealed prefix stays out of the context.
+    else. `reasoning` without a revealed prefix is the live observation only.
+    `--guidance` reveals a prefix of the one written response, and that
+    prefix is included here. The letter call does not think again.
     """
     if experiment not in EXPERIMENT_MODES:
         raise ValueError(
@@ -223,7 +237,7 @@ def build_actor_context(experiment, revealed, observation, board="full"):
             f"expected one of {EXPERIMENT_MODES}"
         )
     parts = []
-    if experiment == "observer":
+    if experiment == "observer" or (experiment == "reasoning" and str(revealed).strip()):
         parts.append(f"{REVEALED_REASONING_LABEL}\n{revealed}")
     elif experiment in ADVICE_CONTEXT_MODES:
         parts.append(f"{ADVICE_LABEL}\n{revealed}")
@@ -498,8 +512,18 @@ def build_arg_parser():
         type=int,
         default=8,
         help="New advice or reasoning tokens revealed per environment step. "
-             "Unused for --state. The second model is called again after the "
-             "current text has been fully revealed.",
+             "Unused for --state, and unused for --reasoning unless --guidance "
+             "is set. With --guidance, one qwen3:8b response is split into "
+             "chunks of this size. The next response is written only after "
+             "the current one has been fully revealed.",
+    )
+    parser.add_argument(
+        "--guidance",
+        action="store_true",
+        help="With --reasoning and thinking on, qwen3:8b writes one response "
+             "and the runner reveals it --time-pressure tokens at a time. "
+             "The prompt states that chunk size. The generation ceiling stays "
+             "--reasoning-tokens.",
     )
     parser.add_argument(
         "--observer-tokens",
@@ -581,6 +605,16 @@ def parse_args(argv=None):
         parser.error("time pressure, observer tokens, and reasoning tokens must be positive")
     if args.qwen_actor and args.experiment != "observer":
         parser.error("--qwen-actor is only valid with --observer")
+    if args.guidance and args.experiment != "reasoning":
+        parser.error("--guidance is only valid with --reasoning")
+    if args.guidance and args.thinking != "on":
+        parser.error(
+            "--guidance requires thinking on, because the token count includes reasoning"
+        )
+    if args.guidance and args.time_pressure > args.reasoning_tokens:
+        parser.error(
+            "--time-pressure token guidance cannot exceed --reasoning-tokens"
+        )
     return args
 
 
@@ -599,8 +633,9 @@ class ExperimentRunner:
         log_path = self._resolve_log_path()
         reasoning = args.experiment == "reasoning"
         qwen_actor = bool(getattr(args, "qwen_actor", False))
+        guidance = reasoning and bool(getattr(args, "guidance", False))
         no_generation = args.experiment == "state" or args.experiment in FIXED_ADVICE_MODES
-        no_pressure = args.experiment == "state" or reasoning
+        no_pressure = args.experiment == "state" or (reasoning and not guidance)
         reasoning_tokens = getattr(args, "reasoning_tokens", REASONING_ACTOR_MAX_TOKENS)
         episode = {
             "environment": "Freeway-v0",
@@ -613,6 +648,8 @@ class ExperimentRunner:
                 "model_seed": args.model_seed,
                 "observer_tokens": args.observer_tokens,
                 "time_pressure": args.time_pressure,
+                "guidance": guidance,
+                "token_guidance": args.time_pressure if guidance else None,
                 "experiment": args.experiment,
                 "context_mode": args.experiment,
                 "observation_freshness": OBSERVATION_FRESHNESS,
@@ -623,7 +660,7 @@ class ExperimentRunner:
                 "thinking_unused": no_generation,
                 "board": args.board,
                 "fallback_action": FALLBACK_ACTION,
-                "actor_thinking": reasoning and args.thinking == "on",
+                "actor_thinking": reasoning and not guidance and args.thinking == "on",
                 "qwen_actor": qwen_actor,
                 "actor_model": (
                     args.model if reasoning or qwen_actor
@@ -686,7 +723,7 @@ class ExperimentRunner:
             self._draw_env(env)
             episode["warmup"] = self._warmup()
             self._draw_env(env)
-            if args.experiment in ("state", "reasoning"):
+            if args.experiment == "state" or (reasoning and not guidance):
                 collisions, done = self._run_state_loop(
                     env, episode, observation, done,
                 )
@@ -824,9 +861,11 @@ class ExperimentRunner:
         The advisor return value is the final answer. Its thinking trace stays
         on `last_result` and is not part of the text revealed to the actor.
         """
-        if self.args.experiment == "observer":
+        if self.args.experiment in ("observer", "reasoning"):
             if self.observer is None:
-                raise RuntimeError("observer experiment requires an ObserverAgent")
+                raise RuntimeError(
+                    f"{self.args.experiment} experiment requires a reasoning writer"
+                )
             return self.observer.think(observation), self.observer.last_result
         if self.advisor is None:
             raise RuntimeError(f"{self.args.experiment} experiment requires an advisor")
@@ -891,6 +930,7 @@ class ExperimentRunner:
             if not prefixes:
                 empty_reason = {
                     "observer": "empty observer trace produced no reveal steps",
+                    "reasoning": "empty reasoning trace produced no reveal steps",
                     "advisor": "empty advisor output produced no reveal steps",
                     "generic": "empty generic advice produced no reveal steps",
                     "domain": "empty domain advice produced no reveal steps",
@@ -1006,6 +1046,14 @@ def create_actor(client, args):
     the move is allowed to use.
     """
     if args.experiment == "reasoning":
+        # Guided runs write the trace once, then choose each letter from the
+        # revealed chunk. That letter call must not think again.
+        if getattr(args, "guidance", False):
+            return ReasoningActorAgent(
+                client,
+                max_tokens=DIRECT_ACTOR_MAX_TOKENS,
+                thinking=False,
+            )
         return ReasoningActorAgent(
             client,
             max_tokens=args.reasoning_tokens,
@@ -1020,11 +1068,24 @@ def create_actor(client, args):
     return ActorAgent(client)
 
 
+def create_reasoning_writer(client, args):
+    """The one qwen3:8b call whose response `--guidance` reveals in chunks."""
+    if args.experiment != "reasoning" or not getattr(args, "guidance", False):
+        return None
+    return ReasoningActorAgent(
+        client,
+        max_tokens=args.reasoning_tokens,
+        thinking=True,
+        token_guidance=args.time_pressure,
+        board=args.board,
+    )
+
+
 def main(argv=None):
     args = parse_args(argv)
     client = ModelClient(model_config_for(args))
     thinking = args.thinking == "on"
-    observer = None
+    observer = create_reasoning_writer(client, args)
     advisor = None
     if args.experiment == "observer":
         observer = ObserverAgent(

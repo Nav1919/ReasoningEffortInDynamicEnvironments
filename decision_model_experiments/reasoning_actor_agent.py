@@ -19,6 +19,15 @@ default. `--thinking off` asks the same `qwen3:8b` model for the letter
 only, with no thinking trace. The final answer must be exactly U, D, or
 S. A failed or unparsable reply falls back to S and stays on `last_result`.
 
+`token_guidance` is optional and is only used by `think`. When the runner
+is started with `--reasoning --guidance`, it passes `--time-pressure`
+here. `think` writes one response, including reasoning, under the
+generation ceiling. The runner then reveals that response
+`--time-pressure` tokens at a time and does not ask for another response
+until those chunks are used. The per-step letter is a separate
+thinking-off `act` call. The chunk size is an instruction in the prompt,
+not a second generation after every state change.
+
 Ceilings, applied by the runner only for `--reasoning` and written into
 that episode log:
 - `REASONING_ACTOR_MAX_TOKENS` (8192) is the generation ceiling when
@@ -46,12 +55,16 @@ Tests: `python -m unittest tests.test_reasoning_actor_agent -v`
 They stub the client and do not call Ollama.
 """
 
+import copy
+import json
+
 from decision_model_experiments.actor_agent import (
     FALLBACK_ACTION,
     FREEWAY_GOAL_Y,
     build_actor_prompt,
 )
 from decision_model_experiments.models import GenerationResult, parse_action
+from decision_model_experiments.observer_agent import convert_scalar, reasoning_trace
 
 
 # A ceiling, not a reveal budget. The model may stop as soon as the letter
@@ -67,15 +80,87 @@ ANSWER_MAX_TOKENS = 16
 DIRECT_ACTOR_MAX_TOKENS = ANSWER_MAX_TOKENS
 
 
-def build_reasoning_actor_prompt(context, current_y, goal_y=FREEWAY_GOAL_Y, thinking=True):
+def _validated_token_guidance(token_guidance, thinking):
+    """Return the instructed length, or None when guidance is off.
+
+    The count includes the thinking trace, so a letter-only call cannot
+    carry it. Zero and negative lengths are not a budget.
+    """
+    if token_guidance is None:
+        return None
+    count = int(token_guidance)
+    if count <= 0:
+        raise ValueError("token_guidance must be a positive token count")
+    if not thinking:
+        raise ValueError(
+            "token_guidance requires thinking, because the count includes reasoning"
+        )
+    return count
+
+
+def _live_context(observation, board="full"):
+    """The same live-state context the runner gives an unguided reasoning act."""
+    if isinstance(observation, str):
+        text = observation
+    else:
+        snapshot = copy.deepcopy(observation)
+        if board == "structured" and isinstance(snapshot, dict):
+            snapshot.pop("state_string", None)
+        text = json.dumps(snapshot, default=convert_scalar)
+    return f"Observation:\n{text}"
+
+
+def _player_y(observation):
+    if not isinstance(observation, dict):
+        raise ValueError("reasoning trace needs an observation dict with state.player_states")
+    state = observation.get("state")
+    if not isinstance(state, dict) or "player_states" not in state:
+        raise ValueError("reasoning trace needs state.player_states")
+    value = state["player_states"]
+    if hasattr(value, "item"):
+        value = value.item()
+    return int(value)
+
+
+def build_reasoning_actor_prompt(
+    context,
+    current_y,
+    goal_y=FREEWAY_GOAL_Y,
+    thinking=True,
+    token_guidance=None,
+    response_tokens=None,
+):
     # Same board reading as the System One actor. These sentences only change
     # the reply: the game waits, and the chat content is parsed as one letter.
     # Thinking off must not ask for a trace, or Qwen writes that trace into
     # the answer and the letter parse fails.
+    # Token guidance is the one-response path. The runner reveals that
+    # response in chunks of `token_guidance` and does not call again until
+    # the chunks are spent. `response_tokens` is the length of that whole
+    # response, including reasoning.
     base = build_actor_prompt(context, current_y, goal_y=goal_y)
+    count = _validated_token_guidance(token_guidance, thinking)
     if thinking:
+        if count is None:
+            opening = "The game waits for this decision. Reason until the next move is clear.\n"
+        else:
+            if response_tokens is None:
+                raise ValueError("response_tokens is required when token guidance is set")
+            budget = int(response_tokens)
+            if budget <= 0:
+                raise ValueError("response_tokens must be a positive token count")
+            if count > budget:
+                raise ValueError("token_guidance cannot exceed response_tokens")
+            opening = (
+                f"The token budget is {budget} tokens, including reasoning.\n"
+                f"This response is written once and revealed {count} tokens at a time.\n"
+                "The world changes between those chunks, so another response is not "
+                "written after every state change.\n"
+                "Put the reasoning that should be used first at the beginning of "
+                "the thinking trace.\n"
+            )
         closing = (
-            "The game waits for this decision. Reason until the next move is clear.\n"
+            f"{opening}"
             "Put that reasoning in the thinking trace.\n"
             "The final answer must be exactly one letter: U, D, or S.\n"
             "Do not add any other word or punctuation to the final answer."
@@ -128,22 +213,55 @@ class ReasoningActorAgent:
         max_tokens=REASONING_ACTOR_MAX_TOKENS,
         thinking=True,
         fallback_action=FALLBACK_ACTION,
+        token_guidance=None,
+        board="full",
     ):
         if fallback_action not in {"U", "D", "S"}:
             raise ValueError("fallback_action must be U, D, or S")
         if max_tokens <= 0:
             raise ValueError("max_tokens must be a positive token count")
+        # Validate before the first act, including the thinking requirement.
+        self.token_guidance = _validated_token_guidance(token_guidance, thinking)
         self.client = client
         self.max_tokens = max_tokens
         self.thinking = thinking
+        self.board = board
         self.fallback_action = fallback_action
         self.last_result = None
         self.last_action_source = None
 
-    def act(self, context: str, current_y: int, goal_y: int = FREEWAY_GOAL_Y) -> str:
-        """Ask Qwen for one action. Fall back to S if the reply is not a letter."""
+    def think(self, observation) -> str:
+        """Write one response. The runner reveals it in time-pressure chunks.
+
+        This does not choose the move for later states. Each revealed chunk
+        is given to a thinking-off `act` call.
+        """
+        if self.token_guidance is None:
+            raise RuntimeError("think() requires token guidance")
+        context = _live_context(observation, board=self.board)
         prompt = build_reasoning_actor_prompt(
-            context, current_y, goal_y=goal_y, thinking=self.thinking,
+            context,
+            _player_y(observation),
+            thinking=True,
+            token_guidance=self.token_guidance,
+            response_tokens=self.max_tokens,
+        )
+        self.last_result = self.client.call_reasoning_model(
+            prompt, max_tokens=self.max_tokens, think=True,
+        )
+        return reasoning_trace(self.last_result)
+
+    def act(self, context: str, current_y: int, goal_y: int = FREEWAY_GOAL_Y) -> str:
+        """Ask Qwen for one action. Fall back to S if the reply is not a letter.
+
+        A guided run does not call this to write the trace. The letter call
+        sees only the chunk already revealed.
+        """
+        prompt = build_reasoning_actor_prompt(
+            context,
+            current_y,
+            goal_y=goal_y,
+            thinking=self.thinking,
         )
         self.last_result = self.client.call_reasoning_model(
             prompt, max_tokens=self.max_tokens, think=self.thinking,

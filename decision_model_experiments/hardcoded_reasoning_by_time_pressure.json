@@ -280,7 +280,7 @@
         "player_y": 3,
         "expected_action": "D",
         "token_count": 128,
-        "reasoning": "The player is at x=0 and the goal is y=9. The player moves first, then the cars move. A hit is a span that covers x=0 in the player's lane. Below y=9, moving up gains a lane if open, and down steps off a hit. Do not wait out the episode. The player is at y=3, so U would enter lane 4. Head -12, speed 12, length 11, advances to head 0 and covers x=0. Head 24 advances to 36 and head 60 advances to 72, both away from x=0. D steps back to y=2, out of that car. S would wait below y=9 until the episode ends. The cars and spans named above are the whole collision check for this single lane at this one very step."
+        "reasoning": "The player is at y=3 and x=0, goal y=9. The lane above is lane 4, and it is not open. The car at head -12 moves right at speed 12 with length 11. The new head is 0 and the tail is -11, so span -11 through 0 covers the player. Moving up into that span is a hit. Heads 24 and 60 finish at 36 and 72 and leave x=0. Stepping back to y=2 leaves that covering span in lane 4. Staying at y=3 avoids the span, but waiting below y=9 until the episode ends loses. Up gains a lane only when the lane above is open. Here that lane is blocked by the head that lands on x=0. The cars move second. Hits cover x=0 now."
       },
       {
         "turn": 5,
@@ -308,7 +308,7 @@
         "player_y": 5,
         "expected_action": "S",
         "token_count": 128,
-        "reasoning": "The player is at x=0 and the goal is y=9. The player moves first, then the cars move. A hit is a span that covers x=0 in the player's lane. Below y=9, moving up gains a lane if open, and down steps off a hit. Do not wait out the episode. The player is at y=5. up enters lane 6, where head 4, speed 4, length 11, finishes at head 8 with span -3 through 8, covering x=0. D enters lane 4, where head -12, speed 12, length 11, finishes at head 0 with span -11 through 0, covering x=0. S stays in lane 5, where head -36, speed 4, length 11, finishes at head -32 with span -43 through -32, missing x=0. The spans above were checked."
+        "reasoning": "The player is at y=5 and x=0. The goal is y=9. Cars move after the player. A span covering x=0 in the occupied lane is a hit. Moving up enters lane 6. Head 4, speed 4, length 11, finishes at 8 with span -3 through 8, covering x=0. Moving up hits. Moving down enters lane 4. Head -12, speed 12, length 11, finishes at 0 with span -11 through 0, covering x=0. Moving down hits. The current lane 5 car, head -36, speed 4, length 11, finishes at -32 with span -43 through -32, missing x=0. The current lane stays clear. Changing lanes collides in both directions. Staying is the only move that does not hit. Other cars in lane 6 and lane 4 finish clear of x=0."
       },
       {
         "turn": 9,
@@ -322,7 +322,7 @@
         "player_y": 6,
         "expected_action": "D",
         "token_count": 128,
-        "reasoning": "The player is at x=0 and the goal is y=9. The player moves first, then the cars move. A hit is a span that covers x=0 in the player's lane. Below y=9, moving up gains a lane if open, and down steps off a hit. Do not wait out the episode. The player is at y=6, so U would enter lane 7. Head -12, speed 12, length 11, finishes at head 0 with span -11 through 0, covering x=0. Head 36 in lane 7 moves away. Lane 6 head -28 finishes on span -35 through -24, so staying does not collide this step, but waiting below y=9 loses. D steps back. The cars and spans named above are the whole collision check for this single lane this step."
+        "reasoning": "The player is at y=6 and x=0, goal y=9. The lane above is lane 7, and it is not open. The car at head -12 moves right at speed 12 with length 11. The new head is 0 and the tail is -11, so span -11 through 0 covers the player. Moving up into that span is a hit. The other lane 7 head, 36, moves away from x=0. Stepping back to y=5 leaves that covering span in lane 7. Staying in lane 6 misses x=0 this step: head -28 finishes at -24, span -35 through -24. Staying avoids the span, but waiting below y=9 until the episode ends loses. Up gains a lane only when the lane above is open. Here that lane is blocked this step."
       },
       {
         "turn": 11,
@@ -380,7 +380,7 @@
         "player_y": 3,
         "expected_action": "D",
         "token_count": 64,
-        "reasoning": "The player at y=3 cannot move up into lane 4. Head -12, speed 12, length 11, finishes at head 0 and covers x=0. Heads 24 and 60 move away. S would wait out the loss below goal y=9. Heads 24 and 60 finish at 36 and 72, so they are not the blocker. The cars and spans above are the check on this step."
+        "reasoning": "The player is at y=3. Lane 4 above is not open. Head -12, speed 12, length 11, finishes at 0. Span -11 through 0 covers x=0. Moving up into that span is a hit. Heads 24 and 60 finish at 36 and 72 this step. Stepping back to y=2 leaves that span in lane 4. Staying avoids the hit, but waiting below y=9 loses."
       },
       {
         "turn": 5,
@@ -408,7 +408,7 @@
         "player_y": 5,
         "expected_action": "S",
         "token_count": 64,
-        "reasoning": "At y=5, U meets lane 6 head 4, speed 4, span -3 to 8, which covers x=0. D meets lane 4 head -12, span -11 to 0, which covers x=0. S meets lane 5 head -36, span -43 to -32, which misses x=0. Lane 6 span -3 through 8 and lane 4 span -11 through 0 are the two hits. Those spans were checked."
+        "reasoning": "Moving up enters lane 6. Head 4 speed 4 finishes at 8, span -3 through 8, covering x=0. Moving up hits. Moving down enters lane 4. Head -12 speed 12 finishes at 0, span -11 through 0, covering x=0. Moving down hits. Lane 5 head -36 finishes at -32, span -43 through -32, missing x=0. Staying is the only move that does not hit."
       },
       {
         "turn": 9,
@@ -422,7 +422,7 @@
         "player_y": 6,
         "expected_action": "D",
         "token_count": 64,
-        "reasoning": "The player at y=6 cannot move up. Lane 7 head -12, speed 12, length 11, finishes at 0 and covers x=0. Staying in lane 6 misses x=0 this step, but waiting below y=9 loses the episode anyway. Lane 7 span -11 through 0 is the hit that blocks moving up. The cars and spans named above are the whole lane check on this step."
+        "reasoning": "The player is at y=6. Lane 7 above is not open. Head -12 speed 12 length 11 finishes at 0, tail -11. Span -11 through 0 covers the player. Moving up into that span is a hit. Stepping back to y=5 leaves that span in lane 7. Staying avoids the span, but waiting below y=9 loses. Here that lane is blocked on this step."
       },
       {
         "turn": 11,
@@ -480,7 +480,7 @@
         "player_y": 3,
         "expected_action": "D",
         "token_count": 32,
-        "reasoning": "Player at y=3 cannot move up into lane 4. Head -12 speed 12 length 11 becomes 0 and covers x=0. The other lane 4 cars move farther away from the player here."
+        "reasoning": "Moving up from y=3 is a hit. Lane 4 is not open: head -12 finishes at 0 and covers x=0. Stepping back to y=2 leaves that span. Waiting below y=9 loses here."
       },
       {
         "turn": 5,
@@ -508,7 +508,7 @@
         "player_y": 5,
         "expected_action": "S",
         "token_count": 32,
-        "reasoning": "At y=5, moving up meets lane 6 head 4, span -3 to 8 covers x=0. Moving down meets lane 4 head -12 and span -11 to 0 covers x=0. Lane 5 misses."
+        "reasoning": "Staying is the only move that does not hit. Moving up hits: span -3 through 8 covers x=0. Moving down hits: span -11 through 0 covers x=0. Lane 5 still misses x=0."
       },
       {
         "turn": 9,
@@ -522,7 +522,7 @@
         "player_y": 6,
         "expected_action": "D",
         "token_count": 32,
-        "reasoning": "Player at y=6 cannot move up. Lane 7 head -12 speed 12 length 11 becomes 0 and covers x=0. Waiting below y=9 in lane 6 would lose well before the episode ends."
+        "reasoning": "Moving up from y=6 is a hit. Lane 7 is not open: head -12 finishes at 0 and covers x=0. Stepping back to y=5 leaves that span. Waiting below y=9 loses here."
       },
       {
         "turn": 11,
@@ -580,7 +580,7 @@
         "player_y": 3,
         "expected_action": "D",
         "token_count": 16,
-        "reasoning": "A move up from y=3 hits because the lane 4 head -12 lands squarely on x=0."
+        "reasoning": "Lane 4 above y=3 is not open. Moving up into head -12 span hits the player."
       },
       {
         "turn": 5,
@@ -608,7 +608,7 @@
         "player_y": 5,
         "expected_action": "S",
         "token_count": 16,
-        "reasoning": "At y=5, moving up and moving down both cover x=0, but lane 5 itself does not."
+        "reasoning": "Moving up hits and moving down hits. The current lane at y=5 stays fully clear now."
       },
       {
         "turn": 9,
@@ -622,7 +622,7 @@
         "player_y": 6,
         "expected_action": "D",
         "token_count": 16,
-        "reasoning": "From y=6, moving up hits because the lane 7 head -12 lands on and covers x=0."
+        "reasoning": "Lane 7 above y=6 is not open. Moving up into head -12 span hits the player."
       },
       {
         "turn": 11,
@@ -680,7 +680,7 @@
         "player_y": 3,
         "expected_action": "D",
         "token_count": 8,
-        "reasoning": "Lane 4 head reaches x=0, covering the player."
+        "reasoning": "Moving up hits. The lane above is blocked."
       },
       {
         "turn": 5,
@@ -708,7 +708,7 @@
         "player_y": 5,
         "expected_action": "S",
         "token_count": 8,
-        "reasoning": "Up and down both cover x=0 this step."
+        "reasoning": "Up and down hit. Staying does not hit."
       },
       {
         "turn": 9,
@@ -722,7 +722,7 @@
         "player_y": 6,
         "expected_action": "D",
         "token_count": 8,
-        "reasoning": "Lane 7 head reaches x=0, covering the player."
+        "reasoning": "Moving up hits. The lane above is blocked."
       },
       {
         "turn": 11,

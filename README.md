@@ -97,6 +97,9 @@ python -m decision_model_experiments.experiment_runner \
 python -m decision_model_experiments.experiment_runner \
     --reasoning --seed 0 --no-render --log-path logs/reasoning_actor_seed0.json
 python -m decision_model_experiments.experiment_runner \
+    --reasoning --guidance --time-pressure 32 --seed 0 --no-render \
+    --log-path logs/reasoning_guidance_seed0.json
+python -m decision_model_experiments.experiment_runner \
     --reasoning --thinking off --seed 0 --no-render \
     --log-path logs/qwen8b_direct_seed0.json
 python -m decision_model_experiments.experiment_runner \
@@ -108,8 +111,10 @@ python -m decision_model_experiments.run_experiment_suite \
 ```
 
 `--reasoning` is `qwen3:8b` alone. The environment waits for each move.
-`--thinking off` is that same model with no reasoning trace and a
-one-letter budget. `--observer --qwen-actor` shows that model's own
+`--guidance` makes that model write one response, then reveals it
+`--time-pressure` tokens at a time. The next response is written only
+after those chunks are used. `--thinking off` is that same model with no
+reasoning trace and a one-letter budget. `--observer --qwen-actor` shows that model's own
 reasoning under `--time-pressure` and lets `qwen3:8b` choose the move
 from the revealed prefix. The suite does not include the reasoning actor
 unless `--experiments reasoning` is set.
@@ -130,7 +135,8 @@ and a side-by-side move distribution for each seed.
   from the runner-built context with the System One model.
   [Reasoning actor](decision_model_experiments/reasoning_actor_agent.py)
   uses the Qwen reasoning model on that same context and returns one move
-  per step. The runner waits for it (`--reasoning`).
+  per step. The runner waits for it (`--reasoning`). `--guidance` writes
+  one response and reveals it in `--time-pressure` token chunks.
 - [Advisor](decision_model_experiments/advisor_agent.py) writes a short final
   answer about Freeway mechanics and failure modes. The runner shows that
   answer, not the reasoning trace. [Generic advisor](decision_model_experiments/generic_advisor_agent.py)

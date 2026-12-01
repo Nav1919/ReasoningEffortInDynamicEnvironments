@@ -49,7 +49,24 @@ class ReasoningActorPromptTests(unittest.TestCase):
         self.assertNotIn("context_mode", prompt)
         self.assertNotIn("Write reasoning only", prompt)
         self.assertNotIn("do not choose an action letter", prompt)
+        self.assertNotIn("tokens in total", prompt)
         self.assertLess(prompt.index(SAMPLE_CONTEXT), prompt.index("The game waits"))
+
+    def test_guidance_describes_one_response_revealed_in_chunks(self):
+        prompt = build_reasoning_actor_prompt(
+            SAMPLE_CONTEXT, current_y=0, token_guidance=32, response_tokens=256,
+        )
+        self.assertIn(SAMPLE_CONTEXT, prompt)
+        self.assertIn("The token budget is 256 tokens, including reasoning.", prompt)
+        self.assertIn(
+            "This response is written once and revealed 32 tokens at a time.",
+            prompt,
+        )
+        self.assertIn("another response is not written after every state change", prompt)
+        self.assertIn("Put that reasoning in the thinking trace.", prompt)
+        self.assertNotIn("Reason until the next move is clear", prompt)
+        self.assertNotIn("The game waits for this decision", prompt)
+        self.assertLess(prompt.index(SAMPLE_CONTEXT), prompt.index("revealed 32 tokens"))
 
     def test_thinking_off_asks_for_the_letter_only(self):
         prompt = build_reasoning_actor_prompt(SAMPLE_CONTEXT, current_y=0, thinking=False)
@@ -107,11 +124,31 @@ class ReasoningActorActTests(unittest.TestCase):
         self.assertEqual(payload["options"]["num_predict"], REASONING_ACTOR_MAX_TOKENS)
         self.assertIn(SAMPLE_CONTEXT, payload["messages"][0]["content"])
         self.assertIn("The game waits for this decision", payload["messages"][0]["content"])
+        self.assertNotIn("tokens in total", payload["messages"][0]["content"])
         self.assertIsInstance(actor.last_result, GenerationResult)
         self.assertEqual(actor.last_result.content, "U")
         self.assertEqual(actor.last_result.thinking, "lane above is open")
         self.assertTrue(actor.last_result.think)
         self.assertIsNone(actor.last_result.error)
+
+    def test_think_writes_one_trace_and_names_the_chunk_size(self):
+        captured = {}
+
+        def fake_post(endpoint, payload):
+            captured["payload"] = payload
+            return _chat("U", thinking="lane above stays open after the cars move", eval_count=40)
+
+        actor = _actor(fake_post, max_tokens=256, token_guidance=32)
+        observation = {"state": {"player_states": 0}, "state_string": "BOARD"}
+        trace = actor.think(observation)
+        content = captured["payload"]["messages"][0]["content"]
+        self.assertIn("lane above stays open after the cars move", trace)
+        self.assertIn("The token budget is 256 tokens, including reasoning.", content)
+        self.assertIn("revealed 32 tokens at a time", content)
+        self.assertIn("BOARD", content)
+        self.assertEqual(captured["payload"]["options"]["num_predict"], 256)
+        self.assertTrue(captured["payload"]["think"])
+        self.assertEqual(actor.token_guidance, 32)
 
     def test_prose_is_a_failure_plus_fallback_s_without_a_second_call(self):
         calls = []
@@ -210,6 +247,24 @@ class ReasoningActorActTests(unittest.TestCase):
             ReasoningActorAgent(client, fallback_action="X")
         with self.assertRaises(ValueError):
             ReasoningActorAgent(client, max_tokens=0)
+        with self.assertRaises(ValueError):
+            ReasoningActorAgent(client, token_guidance=0)
+        with self.assertRaises(ValueError):
+            ReasoningActorAgent(client, thinking=False, token_guidance=8)
+        with self.assertRaises(ValueError):
+            build_reasoning_actor_prompt(SAMPLE_CONTEXT, current_y=0, token_guidance=0)
+        with self.assertRaises(ValueError):
+            build_reasoning_actor_prompt(
+                SAMPLE_CONTEXT, current_y=0, thinking=False, token_guidance=8,
+            )
+        with self.assertRaises(ValueError):
+            build_reasoning_actor_prompt(
+                SAMPLE_CONTEXT, current_y=0, token_guidance=64, response_tokens=32,
+            )
+        with self.assertRaises(RuntimeError):
+            ReasoningActorAgent(
+                client, max_tokens=32,
+            ).think({"state": {"player_states": 0}})
 
 
 if __name__ == "__main__":
