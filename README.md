@@ -125,6 +125,14 @@ and a side-by-side move distribution for each seed.
 
 ### How to Navigate this Repo
 
+- [Frozen efficient-reasoning baselines](train_efficient_reasoning/README.md):
+  [actor](train_efficient_reasoning/actor.py) and
+  [advisor](train_efficient_reasoning/advisor.py) expose model-selectable classes
+  with fixed 266-run-derived prompts. [Single runner](train_efficient_reasoning/run_single_experiment.py)
+  writes replay-compatible trajectories; [batch runner](train_efficient_reasoning/run_baselines.py)
+  sweeps nine cutoffs over five maps with at most two games; [plots](train_efficient_reasoning/create_plots.py)
+  rebuild PNG/SVG figures offline. [Tests](train_efficient_reasoning/tests/test_baselines.py)
+  use synthetic model responses and real simulator replay.
 - [Decision-model replay](decision_model_experiments/replay.py) loads and verifies
   saved episodes; [pygame debugger](decision_model_experiments/replay_gui.py)
   displays the existing Freeway board alongside the saved agent trace.
