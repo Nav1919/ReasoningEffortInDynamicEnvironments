@@ -14,9 +14,9 @@ file against its saved checksum. Deliberately damaged records must fail replay.
 reasoning and instant-model clients and strict action parsing.
 `tests/test_observer_agent.py` stubs that client and checks the observer
 prompt asks for reasoning only.
-`tests/test_advisor_agent.py` checks the advisor prompt asks for reusable
-mechanics advice and that `advise` returns the final answer without the
-reasoning trace. `tests/test_generic_advisor_agent.py` checks the fixed
+`tests/test_advisor_agent.py` checks the advisor prompt asks for a lane
+forecast several turns ahead and that `advise` returns the final answer
+without the reasoning trace. `tests/test_generic_advisor_agent.py` checks the fixed
 advice string.
 `tests/test_actor_agent.py` stubs the same client and checks the actor
 asks for only U/D/S, rejects prose or truncated replies, and falls back to S.

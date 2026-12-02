@@ -1,4 +1,4 @@
-"""Advise a Freeway decision model about mechanics that survive state changes.
+"""Advise a Freeway decision model with a lookahead forecast for this board.
 
 The advisor is not the decision model. It does not choose or execute U / D / S.
 It may reason with thinking on or write the advice directly. The runner shows
@@ -33,9 +33,10 @@ def convert_scalar(value):
 
 
 def build_advisor_prompt(observation, board="full", max_tokens=None):
-    # Same Freeway mechanics as the live runner. The final answer is the only
-    # text the decision model will see, so the advice has to be in that answer
-    # and has to stay usable after the cars move.
+    # The final answer is the only text the decision model will see. It has
+    # to forecast this board, because a restatement of the goal gives the
+    # actor no hazard to act on. Cars move while that answer is read, so the
+    # forecast is counted in turns and the soonest lane comes first.
     if isinstance(observation, str):
         observation_text = observation
     else:
@@ -49,10 +50,10 @@ def build_advisor_prompt(observation, board="full", max_tokens=None):
             f"The token budget is {int(max_tokens)} tokens, shared by any "
             "hidden reasoning and the final answer. "
         )
-    return f"""The ultimate goal is to reach y=9 by making forward progress. The player starts at y=0. Staying at the start until turn 100 loses.
-Balance that progress against avoiding cars. Avoiding a car keeps lanes already gained. It does not replace reaching y=9. Move forward when the lane above will be clear after the cars move. Stay only when moving forward would be hit and the current lane will stay clear. Step back only when the current lane will be hit and the lane behind will stay clear.
-You advise the decision model. You do not choose an action letter. The decision model sees only your final answer, never a reasoning trace, and it reads that answer from the first word while cars keep moving.
-Use this observation to plan several turns ahead. Then write concise advice about the mechanics and dynamics that still apply after the state changes. Do not name a next step for this snapshot, because the cars move while the answer is read. Do state the rule for making forward progress on later states.
+    return f"""You advise the decision model about this Freeway board. You do not choose an action letter. The decision model sees only your final answer, never a reasoning trace, and it reads that answer from the first word while the cars keep moving.
+Read this observation and think several turns ahead. For the player's current lane and the lanes above it, use each car's lane, direction, speed, length, and wrap to say when its body will cover x=0 and when that lane will be clear. Count those turns from this snapshot. Put the soonest hazard first, then the next lane up.
+Name the lane, direction, speed, and the number of turns until the crossing point is blocked or clear. A forecast may say that a lane stays blocked, opens after a number of turns, or that a car far from x=0 will wrap onto it.
+Do not restate the goal, the scoring rule, or a general list of failure modes. Do not output U, D, or S as a chosen action. The decision model chooses the letter from your forecast and the live board.
 How to read the observation JSON:
 The object has state_string, game_turn, and state.
 state.player_states is the player's y. 0 is the start below the road, 1 through 8 are the lanes from bottom to top, and 9 is the goal. The player stays at x=0.
@@ -60,23 +61,18 @@ Each car_states entry is [lane_y, head_x, direction, speed, length].
 lane_y is that car's lane. head_x is its front, in units of 1/12 of a board column, not a column of the text drawing. x=0 is the player's crossing point. Positive head_x is to the right of the player. Negative head_x is to the left.
 direction is "right" or "left". Speed is the positive distance moved per turn. length is how far the body extends behind the head.
 For right-moving cars the tail is head_x-length; for left-moving cars it is head_x+length. The body covers the span from the tail to the head. Cars wrap around the board. A car hits the player when that span covers x=0 in the player's lane after the cars move.
-In state_string the first line is y=9 and the last line is y=0; P on the last line is the start. The drawing and the numbers are the same moment. Use the numbers to predict the next move.
+In state_string the first line is y=9 and the last line is y=0; P on the last line is the start. The drawing and the numbers are the same moment. Use the numbers to predict the next several turns.
 game_turn is how many turns have already been played.
 U increases player y by 1; D decreases it by 1; S leaves it unchanged.
 The player moves before cars move and collisions are checked. Reaching y=9 ends the episode before the cars move. Otherwise each car moves by its speed, then a collision is checked. A lane is safe to occupy when no car body will cover x=0 there after the player moves and each car then moves by its speed. A head on x=0 now can leave x=0 after it moves. A head far from x=0 can wrap onto x=0.
-A collision resets the player and traffic to their starting layout, so a hit throws away every lane already gained.
-Score starts at 100 and falls by 1 each turn.
-The episode ends on reaching the goal or after 100 turns.
-Time is limited. {budget}Later sentences are often never seen, and the board they would describe has already changed.
-Each lane's direction, speed, and length stay fixed until a collision. Those are what decide which gaps open, which gaps close, and which cars wrap onto x=0.
-Name the failure modes this traffic makes likely: moving up into a lane a car will enter, staying in a lane a car will occupy, stepping back into a lane that will also be hit, treating a wrapping car as far away, and waiting until turn 100 for a perfect gap. Describe each failure as a way of missing y=9.
-Keep the final answer to a few short sentences the decision model can apply on later states. A sentence may name a lane's direction, speed, and length.
-Write the advice in the final answer. Do not output U, D, or S as a chosen action.
+Each lane's direction, speed, and length stay fixed until a collision. Use those to count how the gaps open and close.
+The player starts at y=0. The episode ends on reaching y=9 or after 100 turns.
+Time is limited. {budget}The first sentences are the ones that get read, so spend them on the forecast for this board. Later sentences are often cut off.
 
 Observation:
 {observation_text}
 
-Start the final answer with the goal and the rule for moving forward. The rest may be cut off."""
+Start the final answer with the soonest lane forecast. The rest may be cut off."""
 
 
 def final_advice(result):
@@ -116,7 +112,7 @@ def answer_after_truncated_reasoning(plan, answer, max_tokens):
 
 
 class AdvisorAgent:
-    """Generate state-durable Freeway advice from one observation."""
+    """Generate a lookahead forecast for one Freeway observation."""
 
     def __init__(self, client, max_tokens, thinking=True, board="full"):
         # `thinking` selects a reasoning call or a direct answer. The actor

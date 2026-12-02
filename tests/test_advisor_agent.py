@@ -24,32 +24,26 @@ def _advisor(post_json_fn, max_tokens=8, **kwargs):
 
 
 class AdvisorPromptTests(unittest.TestCase):
-    def test_prompt_asks_for_advice_that_survives_a_state_change(self):
+    def test_prompt_asks_for_a_lookahead_forecast(self):
         prompt = build_advisor_prompt(SAMPLE_OBSERVATION)
         self.assertIn("BOARD_MARKER", prompt)
         self.assertIn('"player_states": 0', prompt)
         self.assertIn("do not choose an action letter", prompt)
         self.assertIn("only your final answer", prompt)
         self.assertIn("never a reasoning trace", prompt)
-        self.assertIn("after the state changes", prompt)
-        self.assertIn("plan several turns ahead", prompt)
-        self.assertIn(
-            "The ultimate goal is to reach y=9 by making forward progress.",
-            prompt,
-        )
-        self.assertIn("Balance that progress against avoiding cars.", prompt)
-        self.assertIn("It does not replace reaching y=9.", prompt)
+        self.assertIn("think several turns ahead", prompt)
+        self.assertIn("soonest hazard first", prompt)
+        self.assertIn("number of turns until the crossing point is blocked or clear", prompt)
+        self.assertIn("Do not restate the goal", prompt)
+        self.assertIn("Do not output U, D, or S as a chosen action", prompt)
         self.assertIn("How to read the observation JSON", prompt)
         self.assertIn("Positive head_x is to the right of the player", prompt)
         self.assertIn("first line is y=9 and the last line is y=0", prompt)
-        self.assertIn(
-            "Start the final answer with the goal and the rule for moving forward.",
-            prompt,
-        )
-        self.assertNotIn("Start the final answer with those reusable warnings", prompt)
-        self.assertIn("failure modes", prompt)
+        self.assertIn("Start the final answer with the soonest lane forecast.", prompt)
         self.assertIn("Cars wrap around the board", prompt)
-        self.assertIn("Do not name a next step", prompt)
+        self.assertNotIn("Start the final answer with the goal", prompt)
+        self.assertNotIn("Do not name a next step", prompt)
+        self.assertNotIn("Name the failure modes", prompt)
         self.assertNotIn("The token budget is", prompt)
         self.assertNotIn("Choose one action", prompt)
         self.assertNotIn("Return only U, D, or S", prompt)

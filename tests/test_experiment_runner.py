@@ -27,6 +27,7 @@ from decision_model_experiments.experiment_runner import (
     build_actor_context,
     count_reasoning_tokens,
     create_actor,
+    create_reasoning_writer,
     draw_freeway_surface,
     format_move_probabilities,
     join_reasoning_tokens,
@@ -40,6 +41,7 @@ from decision_model_experiments.experiment_runner import (
 from decision_model_experiments.models import GenerationResult, ModelClient, ModelConfig
 from decision_model_experiments.reasoning_actor_agent import (
     DIRECT_ACTOR_MAX_TOKENS,
+    EVALUATION_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_MAX_TOKENS,
     REASONING_ACTOR_NUM_CTX,
     REASONING_ACTOR_TIMEOUT_SECONDS,
@@ -192,15 +194,22 @@ class ActorContextBuilderTests(unittest.TestCase):
         self.assertNotIn(REVEALED_PREFIX, context)
         self.assertNotIn("FROZEN_BOARD", context)
 
-    def test_reasoning_mode_is_live_state_only(self):
-        context = build_actor_context(
-            "reasoning", REVEALED_PREFIX, LIVE_OBSERVATION,
-        )
+    def test_reasoning_without_a_prefix_is_live_state_only(self):
+        context = build_actor_context("reasoning", "", LIVE_OBSERVATION)
         self.assertIn(OBSERVATION_LABEL, context)
         self.assertIn("LIVE_BOARD", context)
         self.assertNotIn(REVEALED_REASONING_LABEL, context)
         self.assertNotIn(ADVICE_LABEL, context)
         self.assertNotIn(REVEALED_PREFIX, context)
+
+    def test_reasoning_prefix_is_included_for_a_guided_chunk(self):
+        context = build_actor_context(
+            "reasoning", REVEALED_PREFIX, LIVE_OBSERVATION,
+        )
+        self.assertIn(REVEALED_REASONING_LABEL, context)
+        self.assertIn(REVEALED_PREFIX, context)
+        self.assertIn("LIVE_BOARD", context)
+        self.assertLess(context.index(REVEALED_PREFIX), context.index("LIVE_BOARD"))
 
     def test_observer_mode_uses_revealed_trace_and_live_observation(self):
         context = build_actor_context("observer", REVEALED_PREFIX, LIVE_OBSERVATION)
@@ -391,14 +400,16 @@ class FakeEnv:
 
 EXPECTED_SETTINGS_KEYS = {
     "model", "decision_model", "seed", "model_seed", "observer_tokens", "time_pressure",
+    "guidance", "token_guidance",
     "experiment", "context_mode", "observation_freshness", "tokenization_method",
     "observer_tokens_unused", "time_pressure_unused", "thinking",
     "thinking_unused", "board", "fallback_action", "actor_thinking",
+    "actor_evaluates_actions",
     "render", "log_path",
 }
 EXPECTED_STEP_KEYS = {
     "turn", "revealed_token_count", "context_mode", "context", "action",
-    "source", "score", "collision", "done",
+    "source", "score", "collision", "done", "actor_attempts",
 }
 EXPECTED_SUMMARY_KEYS = {
     "turns", "collisions", "final_score", "success",
@@ -468,8 +479,10 @@ class ParseArgsTests(unittest.TestCase):
         actor = create_actor(ModelClient(config, post_json_fn=lambda endpoint, payload: {}), args)
         self.assertIsInstance(actor, ReasoningActorAgent)
         self.assertEqual(args.model, "qwen3:8b")
-        self.assertEqual(actor.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
+        self.assertEqual(args.reasoning_tokens, EVALUATION_ACTOR_MAX_TOKENS)
+        self.assertEqual(actor.max_tokens, EVALUATION_ACTOR_MAX_TOKENS)
         self.assertFalse(actor.thinking)
+        self.assertTrue(actor.evaluate_actions)
         self.assertEqual(config.num_ctx, REASONING_ACTOR_NUM_CTX)
         self.assertEqual(config.timeout_seconds, REASONING_ACTOR_TIMEOUT_SECONDS)
         explicit = parse_args([
@@ -480,6 +493,7 @@ class ParseArgsTests(unittest.TestCase):
             explicit,
         )
         self.assertEqual(explicit_actor.max_tokens, 64)
+        self.assertTrue(explicit_actor.evaluate_actions)
         state_args = parse_args(["--state", "--no-render"])
         state_config = model_config_for(state_args)
         self.assertIsInstance(create_actor(ModelClient(state_config), state_args), ActorAgent)
@@ -503,11 +517,57 @@ class ParseArgsTests(unittest.TestCase):
         )
         self.assertIsInstance(actor, ReasoningActorAgent)
         self.assertFalse(actor.thinking)
+        self.assertFalse(actor.evaluate_actions)
         self.assertEqual(actor.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
         with self.assertRaises(SystemExit):
             parse_args(["--state", "--qwen-actor", "--no-render"])
         with self.assertRaises(SystemExit):
             parse_args(["--reasoning", "--qwen-actor", "--no-render"])
+
+    def test_guidance_writes_one_trace_and_chooses_letters_without_thinking(self):
+        args = parse_args([
+            "--reasoning", "--guidance", "--time-pressure", "32", "--no-render",
+        ])
+        self.assertTrue(args.guidance)
+        self.assertEqual(args.time_pressure, 32)
+        self.assertEqual(args.thinking, "on")
+        self.assertEqual(args.reasoning_tokens, REASONING_ACTOR_MAX_TOKENS)
+        client = ModelClient(model_config_for(args), post_json_fn=lambda endpoint, payload: {})
+        writer = create_reasoning_writer(client, args)
+        actor = create_actor(client, args)
+        self.assertIsInstance(writer, ReasoningActorAgent)
+        self.assertTrue(writer.thinking)
+        self.assertEqual(writer.token_guidance, 32)
+        self.assertEqual(writer.max_tokens, REASONING_ACTOR_MAX_TOKENS)
+        self.assertIsInstance(actor, ReasoningActorAgent)
+        self.assertFalse(actor.thinking)
+        self.assertFalse(actor.evaluate_actions)
+        self.assertIsNone(actor.token_guidance)
+        self.assertEqual(actor.max_tokens, DIRECT_ACTOR_MAX_TOKENS)
+        plain = parse_args(["--reasoning", "--no-render"])
+        self.assertFalse(plain.guidance)
+        self.assertIsNone(create_reasoning_writer(
+            ModelClient(model_config_for(plain), post_json_fn=lambda endpoint, payload: {}),
+            plain,
+        ))
+        plain_actor = create_actor(
+            ModelClient(model_config_for(plain), post_json_fn=lambda endpoint, payload: {}),
+            plain,
+        )
+        self.assertTrue(plain_actor.thinking)
+        self.assertFalse(plain_actor.evaluate_actions)
+        self.assertIsNone(plain_actor.token_guidance)
+        with self.assertRaises(SystemExit):
+            parse_args(["--state", "--guidance", "--no-render"])
+        with self.assertRaises(SystemExit):
+            parse_args([
+                "--reasoning", "--guidance", "--thinking", "off", "--no-render",
+            ])
+        with self.assertRaises(SystemExit):
+            parse_args([
+                "--reasoning", "--guidance", "--time-pressure", "64",
+                "--reasoning-tokens", "32", "--no-render",
+            ])
 
 
 class ExperimentRunnerLoopTests(unittest.TestCase):
@@ -581,10 +641,13 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
         self.assertEqual(saved["settings"]["experiment"], "reasoning")
         self.assertEqual(saved["settings"]["context_mode"], "reasoning")
         self.assertTrue(saved["settings"]["actor_thinking"])
+        self.assertFalse(saved["settings"]["actor_evaluates_actions"])
         self.assertEqual(saved["settings"]["actor_model"], saved["settings"]["model"])
         self.assertEqual(saved["settings"]["reasoning_tokens"], 8192)
         self.assertFalse(saved["settings"]["reasoning_tokens_unused"])
         self.assertTrue(saved["settings"]["time_pressure_unused"])
+        self.assertFalse(saved["settings"]["guidance"])
+        self.assertIsNone(saved["settings"]["token_guidance"])
         self.assertTrue(saved["settings"]["observer_tokens_unused"])
         self.assertFalse(saved["settings"]["thinking_unused"])
         self.assertTrue(saved["warmup"]["decision_model"]["skipped"])
@@ -595,6 +658,74 @@ class ExperimentRunnerLoopTests(unittest.TestCase):
         )
         self.assertEqual([step["action"] for step in saved["steps"]], ["U", "U"])
         self.assertEqual([step["context_mode"] for step in saved["steps"]], ["reasoning", "reasoning"])
+        self.assertEqual([step["actor_attempts"] for step in saved["steps"]], [[], []])
+
+    def test_evaluation_retries_are_stored_on_the_step(self):
+        def chat(content):
+            return {
+                "message": {"content": content, "thinking": ""},
+                "done_reason": "stop",
+                "eval_count": 4,
+                "prompt_eval_count": 6,
+            }
+
+        replies = iter([
+            chat("U: clear no\nD: clear no\nS: clear yes"),
+            chat("U: clear yes\n**ACTION: U**"),
+        ])
+
+        def fake_post(endpoint, payload):
+            return next(replies)
+
+        client = ModelClient(ModelConfig(), post_json_fn=fake_post)
+        actor = ReasoningActorAgent(
+            client, thinking=False, evaluate_actions=True, max_tokens=256,
+        )
+        env = FakeEnv([FROZEN_OBSERVATION], done_after=1)
+        _, saved, _, _ = self._run(
+            RaisingObserver(), actor, env,
+            experiment="reasoning", thinking="off", reasoning_tokens=256,
+        )
+        step = saved["steps"][0]
+        self.assertEqual(step["action"], "U")
+        self.assertEqual(step["source"], "actor")
+        self.assertEqual(len(step["actor_attempts"]), 2)
+        self.assertEqual(step["actor_attempts"][0]["attempt"], 1)
+        self.assertIsNone(step["actor_attempts"][0]["parsed_action"])
+        self.assertIn("clear yes", step["actor_attempts"][0]["result"]["content"])
+        self.assertEqual(step["actor_attempts"][1]["attempt"], 2)
+        self.assertEqual(step["actor_attempts"][1]["parsed_action"], "U")
+        self.assertIn("**ACTION: U**", step["actor_attempts"][1]["result"]["content"])
+        self.assertEqual(step["actor_result"]["content"], step["actor_attempts"][1]["result"]["content"])
+
+    def test_guidance_reveals_one_trace_in_time_pressure_chunks(self):
+        observer = StubObserver([TEN_TOKEN_TRACE])
+        actor = RecordingActor("U")
+        env = FakeEnv(
+            [FROZEN_OBSERVATION, LIVE_OBSERVATION],
+            done_after=2,
+        )
+        _, saved, _, _ = self._run(
+            observer, actor, env,
+            experiment="reasoning", guidance=True, time_pressure=3,
+            reasoning_tokens=8192, thinking="on",
+        )
+        self.assertEqual(len(observer.calls), 1)
+        self.assertEqual(len(actor.calls), 2)
+        self.assertEqual(
+            [step["revealed_token_count"] for step in saved["steps"]],
+            [3, 6],
+        )
+        self.assertIn("t1 t2 t3", actor.calls[0])
+        self.assertNotIn("t4", actor.calls[0])
+        self.assertIn("t1 t2 t3 t4 t5 t6", actor.calls[1])
+        self.assertIn("FROZEN_BOARD", actor.calls[0])
+        self.assertIn("LIVE_BOARD", actor.calls[1])
+        self.assertTrue(saved["settings"]["guidance"])
+        self.assertEqual(saved["settings"]["token_guidance"], 3)
+        self.assertFalse(saved["settings"]["time_pressure_unused"])
+        self.assertFalse(saved["settings"]["actor_thinking"])
+        self.assertEqual(saved["summary"]["observer_call_count"], 1)
 
     def test_qwen_actor_sees_the_revealed_reasoning_prefix(self):
         events = []
