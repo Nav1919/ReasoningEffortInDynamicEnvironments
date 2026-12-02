@@ -185,8 +185,10 @@ those three values in a dictionary, with `status` and the saved `episode`.
 
 Callers combine the values. The baseline table and figures score a completed
 episode as `reward = 100 - t`. Incomplete or failed trajectories stay unscored.
-`y_max` and `collisions` stay in the logs and on their own figure panels.
-`final_score` is the simulator's native score, recorded for replay.
+`summary.csv` and `plot_data.json` copy `t`, `turns`, `y_max`, `collisions`, and
+`final_score` from the trajectory summary. `turns` equals `t`. `native_game_score`
+equals `final_score`. Figures read those trajectory logs through `manifest.json`,
+not `summary.csv`. `y_max` and `collisions` stay on their own figure panels.
 
 Figures show per-map values and the mean of completed maps, with sample counts;
 missing/failed cells are gaps rather than zero values. They are descriptive,

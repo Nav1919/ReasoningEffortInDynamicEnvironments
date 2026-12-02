@@ -331,9 +331,16 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(data["planned"],45)
             self.assertEqual(data["completed_by_cutoff"]["8"],1)
             completed_row=next(row for row in data["rows"] if row["status"]=="completed")
-            self.assertEqual(completed_row["reward"], batch.completed_reward(completed_row["turns"]))
+            summary=result["episode"]["summary"]
+            self.assertEqual(completed_row["t"], summary["t"])
+            self.assertEqual(completed_row["turns"], summary["turns"])
+            self.assertEqual(completed_row["y_max"], summary["y_max"])
+            self.assertEqual(completed_row["collisions"], summary["collisions"])
+            self.assertEqual(completed_row["final_score"], summary["final_score"])
+            self.assertEqual(completed_row["native_game_score"], summary["final_score"])
+            self.assertEqual(completed_row["reward"], batch.completed_reward(summary["t"]))
             self.assertEqual(result["y_max"], completed_row["y_max"])
-            self.assertEqual(result["t"], completed_row["turns"])
+            self.assertEqual(result["t"], completed_row["t"])
             self.assertEqual(result["collisions"], completed_row["collisions"])
             corrupt=copy.deepcopy(episode);corrupt["summary"]["y_max"]=999
             single.write_json(path,corrupt)

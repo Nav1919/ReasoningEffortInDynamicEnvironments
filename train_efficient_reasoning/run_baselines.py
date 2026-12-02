@@ -29,9 +29,10 @@ from train_efficient_reasoning.run_single_experiment import (
 
 CUTOFFS = (2048, 1024, 512, 256, 128, 64, 32, 16, 8)
 SEEDS = (0, 1, 2, 3, 4)
-FIELDS = ("seed", "actual_seed", "time_pressure", "status", "turns", "success",
-          "y_max", "collisions", "reward", "native_game_score", "input_tokens",
-          "output_tokens", "request_latency_seconds", "fallback_count", "log_path", "error")
+FIELDS = ("seed", "actual_seed", "time_pressure", "status", "t", "turns", "success",
+          "y_max", "collisions", "reward", "final_score", "native_game_score",
+          "input_tokens", "output_tokens", "request_latency_seconds", "fallback_count",
+          "log_path", "error")
 
 
 def fixed_config(reasoner_model, actor_model):
@@ -96,10 +97,14 @@ def summary_rows(directory, manifest):
             try:
                 episode = read_json(directory / job["log_path"])
                 summary = episode["summary"]
+                if "t" in summary and "turns" in summary and summary["t"] != summary["turns"]:
+                    raise ValueError("Saved t and turns differ")
                 components = outcome(episode)
                 row.update({k: summary.get(k) for k in FIELDS if k in summary and k != "reward"})
-                row.update(actual_seed=episode["real_seed"], native_game_score=summary["final_score"],
-                           turns=components["t"])
+                row.update(actual_seed=episode["real_seed"],
+                           t=components["t"], turns=components["t"],
+                           y_max=components["y_max"], collisions=components["collisions"],
+                           final_score=summary["final_score"], native_game_score=summary["final_score"])
                 # Score only a verified completed episode. Partials stay blank.
                 if job["status"] == "completed" and None not in components.values():
                     row["reward"] = completed_reward(components["t"])

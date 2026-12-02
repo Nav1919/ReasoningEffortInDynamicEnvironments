@@ -2,9 +2,11 @@
 
 CLI: python -m train_efficient_reasoning.create_plots --log-dir RUN_DIR
      --output-dir FIGURE_DIR
-Input: the batch manifest and its JSON/gzip trajectories. Output: a three-panel
-figure of caller-scored reward, y_max, and collisions, plus exact plotting data
-and coverage counts. Reward is 100 − t for completed
+Input: manifest.json and the trajectory JSON logs it names. Those logs are the
+same objects written by run_single_experiment. This does not read summary.csv;
+summary_rows rebuilds the table from the trajectories, so plot rows match that
+CSV. Output: a three-panel figure of caller-scored reward, y_max, and collisions,
+plus exact plotting data and coverage counts. Reward is 100 − t for completed
 episodes only. Replays completed games and rejects mixed settings. Never calls
 a model. Failed or pending jobs are gaps, not zero scores. Tests:
 tests/test_baselines.py.
