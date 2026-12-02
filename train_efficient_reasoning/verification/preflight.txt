@@ -1,0 +1,757 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Started seed=0 time_pressure=2048 active=1
+Started seed=1 time_pressure=2048 active=2
+seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=6 action=U collision=False
+seed=0 tp=8 turn=7 action=U collision=False
+seed=0 tp=8 turn=8 action=U collision=True
+seed=0 tp=8 turn=9 action=U collision=False
+seed=0 tp=8 turn=10 action=U collision=False
+seed=0 tp=8 turn=11 action=U collision=False
+seed=0 tp=8 turn=12 action=U collision=True
+seed=0 tp=8 turn=13 action=U collision=False
+seed=0 tp=8 turn=14 action=U collision=False
+seed=0 tp=8 turn=15 action=U collision=False
+seed=0 tp=8 turn=16 action=U collision=True
+seed=0 tp=8 turn=17 action=U collision=False
+seed=0 tp=8 turn=18 action=U collision=False
+seed=0 tp=8 turn=19 action=U collision=False
+seed=0 tp=8 turn=20 action=U collision=True
+seed=0 tp=8 turn=21 action=U collision=False
+seed=0 tp=8 turn=22 action=U collision=False
+seed=0 tp=8 turn=23 action=U collision=False
+seed=0 tp=8 turn=24 action=U collision=True
+seed=0 tp=8 turn=25 action=U collision=False
+seed=0 tp=8 turn=26 action=U collision=False
+seed=0 tp=8 turn=27 action=U collision=False
+seed=0 tp=8 turn=28 action=U collision=True
+seed=0 tp=8 turn=29 action=U collision=False
+seed=0 tp=8 turn=30 action=U collision=False
+seed=0 tp=8 turn=31 action=U collision=False
+seed=0 tp=8 turn=32 action=U collision=True
+seed=0 tp=8 turn=33 action=U collision=False
+seed=0 tp=8 turn=34 action=U collision=False
+seed=0 tp=8 turn=35 action=U collision=False
+seed=0 tp=8 turn=36 action=U collision=True
+seed=0 tp=8 turn=37 action=U collision=False
+seed=0 tp=8 turn=38 action=U collision=False
+seed=0 tp=8 turn=39 action=U collision=False
+seed=0 tp=8 turn=40 action=U collision=True
+seed=0 tp=8 turn=41 action=U collision=False
+seed=0 tp=8 turn=42 action=U collision=False
+seed=0 tp=8 turn=43 action=U collision=False
+seed=0 tp=8 turn=44 action=U collision=True
+seed=0 tp=8 turn=45 action=U collision=False
+seed=0 tp=8 turn=46 action=U collision=False
+seed=0 tp=8 turn=47 action=U collision=False
+seed=0 tp=8 turn=48 action=U collision=True
+seed=0 tp=8 turn=49 action=U collision=False
+seed=0 tp=8 turn=50 action=U collision=False
+seed=0 tp=8 turn=51 action=U collision=False
+seed=0 tp=8 turn=52 action=U collision=True
+seed=0 tp=8 turn=53 action=U collision=False
+seed=0 tp=8 turn=54 action=U collision=False
+seed=0 tp=8 turn=55 action=U collision=False
+seed=0 tp=8 turn=56 action=U collision=True
+seed=0 tp=8 turn=57 action=U collision=False
+seed=0 tp=8 turn=58 action=U collision=False
+seed=0 tp=8 turn=59 action=U collision=False
+seed=0 tp=8 turn=60 action=U collision=True
+seed=0 tp=8 turn=61 action=U collision=False
+seed=0 tp=8 turn=62 action=U collision=False
+seed=0 tp=8 turn=63 action=U collision=False
+seed=0 tp=8 turn=64 action=U collision=True
+seed=0 tp=8 turn=65 action=U collision=False
+seed=0 tp=8 turn=66 action=U collision=False
+seed=0 tp=8 turn=67 action=U collision=False
+seed=0 tp=8 turn=68 action=U collision=True
+seed=0 tp=8 turn=69 action=U collision=False
+seed=0 tp=8 turn=70 action=U collision=False
+seed=0 tp=8 turn=71 action=U collision=False
+seed=0 tp=8 turn=72 action=U collision=True
+seed=0 tp=8 turn=73 action=U collision=False
+seed=0 tp=8 turn=74 action=U collision=False
+seed=0 tp=8 turn=75 action=U collision=False
+seed=0 tp=8 turn=76 action=U collision=True
+seed=0 tp=8 turn=77 action=U collision=False
+seed=0 tp=8 turn=78 action=U collision=False
+seed=0 tp=8 turn=79 action=U collision=False
+seed=0 tp=8 turn=80 action=U collision=True
+seed=0 tp=8 turn=81 action=U collision=False
+seed=0 tp=8 turn=82 action=U collision=False
+seed=0 tp=8 turn=83 action=U collision=False
+seed=0 tp=8 turn=84 action=U collision=True
+seed=0 tp=8 turn=85 action=U collision=False
+seed=0 tp=8 turn=86 action=U collision=False
+seed=0 tp=8 turn=87 action=U collision=False
+seed=0 tp=8 turn=88 action=U collision=True
+seed=0 tp=8 turn=89 action=U collision=False
+seed=0 tp=8 turn=90 action=U collision=False
+seed=0 tp=8 turn=91 action=U collision=False
+seed=0 tp=8 turn=92 action=U collision=True
+seed=0 tp=8 turn=93 action=U collision=False
+seed=0 tp=8 turn=94 action=U collision=False
+seed=0 tp=8 turn=95 action=U collision=False
+seed=0 tp=8 turn=96 action=U collision=True
+seed=0 tp=8 turn=97 action=U collision=False
+seed=0 tp=8 turn=98 action=U collision=False
+seed=0 tp=8 turn=99 action=U collision=False
+seed=0 tp=8 turn=100 action=U collision=True
+Started seed=0 time_pressure=2048 active=1
+Finished seed=0 time_pressure=2048 status=failed
+Started seed=1 time_pressure=2048 active=1
+Finished seed=1 time_pressure=2048 status=failed
+Started seed=2 time_pressure=2048 active=1
+Finished seed=2 time_pressure=2048 status=failed
+Started seed=3 time_pressure=2048 active=1
+Finished seed=3 time_pressure=2048 status=failed
+Started seed=4 time_pressure=2048 active=1
+Finished seed=4 time_pressure=2048 status=failed
+Started seed=0 time_pressure=1024 active=1
+Finished seed=0 time_pressure=1024 status=failed
+Started seed=1 time_pressure=1024 active=1
+Finished seed=1 time_pressure=1024 status=failed
+Started seed=2 time_pressure=1024 active=1
+Finished seed=2 time_pressure=1024 status=failed
+Started seed=3 time_pressure=1024 active=1
+Finished seed=3 time_pressure=1024 status=failed
+Started seed=4 time_pressure=1024 active=1
+Finished seed=4 time_pressure=1024 status=failed
+Started seed=0 time_pressure=512 active=1
+Finished seed=0 time_pressure=512 status=failed
+Started seed=1 time_pressure=512 active=1
+Finished seed=1 time_pressure=512 status=failed
+Started seed=2 time_pressure=512 active=1
+Finished seed=2 time_pressure=512 status=failed
+Started seed=3 time_pressure=512 active=1
+Finished seed=3 time_pressure=512 status=failed
+Started seed=4 time_pressure=512 active=1
+Finished seed=4 time_pressure=512 status=failed
+Started seed=0 time_pressure=256 active=1
+Finished seed=0 time_pressure=256 status=failed
+Started seed=1 time_pressure=256 active=1
+Finished seed=1 time_pressure=256 status=failed
+Started seed=2 time_pressure=256 active=1
+Finished seed=2 time_pressure=256 status=failed
+Started seed=3 time_pressure=256 active=1
+Finished seed=3 time_pressure=256 status=failed
+Started seed=4 time_pressure=256 active=1
+Finished seed=4 time_pressure=256 status=failed
+Started seed=0 time_pressure=128 active=1
+Finished seed=0 time_pressure=128 status=failed
+Started seed=1 time_pressure=128 active=1
+Finished seed=1 time_pressure=128 status=failed
+Started seed=2 time_pressure=128 active=1
+Finished seed=2 time_pressure=128 status=failed
+Started seed=3 time_pressure=128 active=1
+Finished seed=3 time_pressure=128 status=failed
+Started seed=4 time_pressure=128 active=1
+Finished seed=4 time_pressure=128 status=failed
+Started seed=0 time_pressure=64 active=1
+Finished seed=0 time_pressure=64 status=failed
+Started seed=1 time_pressure=64 active=1
+Finished seed=1 time_pressure=64 status=failed
+Started seed=2 time_pressure=64 active=1
+Finished seed=2 time_pressure=64 status=failed
+Started seed=3 time_pressure=64 active=1
+Finished seed=3 time_pressure=64 status=failed
+Started seed=4 time_pressure=64 active=1
+Finished seed=4 time_pressure=64 status=failed
+Started seed=0 time_pressure=32 active=1
+Finished seed=0 time_pressure=32 status=failed
+Started seed=1 time_pressure=32 active=1
+Finished seed=1 time_pressure=32 status=failed
+Started seed=2 time_pressure=32 active=1
+Finished seed=2 time_pressure=32 status=failed
+Started seed=3 time_pressure=32 active=1
+Finished seed=3 time_pressure=32 status=failed
+Started seed=4 time_pressure=32 active=1
+Finished seed=4 time_pressure=32 status=failed
+Started seed=0 time_pressure=16 active=1
+Finished seed=0 time_pressure=16 status=failed
+Started seed=1 time_pressure=16 active=1
+Finished seed=1 time_pressure=16 status=failed
+Started seed=2 time_pressure=16 active=1
+Finished seed=2 time_pressure=16 status=failed
+Started seed=3 time_pressure=16 active=1
+Finished seed=3 time_pressure=16 status=failed
+Started seed=4 time_pressure=16 active=1
+Finished seed=4 time_pressure=16 status=failed
+Started seed=0 time_pressure=8 active=1
+Finished seed=0 time_pressure=8 status=failed
+Started seed=1 time_pressure=8 active=1
+Finished seed=1 time_pressure=8 status=failed
+Started seed=2 time_pressure=8 active=1
+Finished seed=2 time_pressure=8 status=failed
+Started seed=3 time_pressure=8 active=1
+Finished seed=3 time_pressure=8 status=failed
+Started seed=4 time_pressure=8 active=1
+Finished seed=4 time_pressure=8 status=failed
+Started seed=0 time_pressure=2048 active=1
+Started seed=1 time_pressure=2048 active=2
+Finished seed=0 time_pressure=2048 status=completed
+Finished seed=1 time_pressure=2048 status=completed
+Started seed=2 time_pressure=2048 active=1
+Started seed=3 time_pressure=2048 active=2
+Finished seed=2 time_pressure=2048 status=completed
+Finished seed=3 time_pressure=2048 status=completed
+Started seed=4 time_pressure=2048 active=1
+Finished seed=4 time_pressure=2048 status=completed
+Started seed=0 time_pressure=1024 active=1
+Started seed=1 time_pressure=1024 active=2
+Finished seed=0 time_pressure=1024 status=completed
+Finished seed=1 time_pressure=1024 status=completed
+Started seed=2 time_pressure=1024 active=1
+Started seed=3 time_pressure=1024 active=2
+Finished seed=2 time_pressure=1024 status=completed
+Finished seed=3 time_pressure=1024 status=completed
+Started seed=4 time_pressure=1024 active=1
+Finished seed=4 time_pressure=1024 status=completed
+Started seed=0 time_pressure=512 active=1
+Started seed=1 time_pressure=512 active=2
+Finished seed=0 time_pressure=512 status=completed
+Finished seed=1 time_pressure=512 status=completed
+Started seed=2 time_pressure=512 active=1
+Started seed=3 time_pressure=512 active=2
+Finished seed=2 time_pressure=512 status=completed
+Finished seed=3 time_pressure=512 status=completed
+Started seed=4 time_pressure=512 active=1
+Finished seed=4 time_pressure=512 status=completed
+Started seed=0 time_pressure=256 active=1
+Started seed=1 time_pressure=256 active=2
+Finished seed=0 time_pressure=256 status=completed
+Finished seed=1 time_pressure=256 status=completed
+Started seed=2 time_pressure=256 active=1
+Started seed=3 time_pressure=256 active=2
+Finished seed=2 time_pressure=256 status=completed
+Finished seed=3 time_pressure=256 status=completed
+Started seed=4 time_pressure=256 active=1
+Finished seed=4 time_pressure=256 status=completed
+Started seed=0 time_pressure=128 active=1
+Started seed=1 time_pressure=128 active=2
+Finished seed=0 time_pressure=128 status=completed
+Finished seed=1 time_pressure=128 status=completed
+Started seed=2 time_pressure=128 active=1
+Started seed=3 time_pressure=128 active=2
+Finished seed=2 time_pressure=128 status=completed
+Finished seed=3 time_pressure=128 status=completed
+Started seed=4 time_pressure=128 active=1
+Finished seed=4 time_pressure=128 status=completed
+Started seed=0 time_pressure=64 active=1
+Started seed=1 time_pressure=64 active=2
+Finished seed=0 time_pressure=64 status=completed
+Finished seed=1 time_pressure=64 status=completed
+Started seed=2 time_pressure=64 active=1
+Started seed=3 time_pressure=64 active=2
+Finished seed=2 time_pressure=64 status=completed
+Finished seed=3 time_pressure=64 status=completed
+Started seed=4 time_pressure=64 active=1
+Finished seed=4 time_pressure=64 status=completed
+Started seed=0 time_pressure=32 active=1
+Started seed=1 time_pressure=32 active=2
+Finished seed=0 time_pressure=32 status=completed
+Finished seed=1 time_pressure=32 status=completed
+Started seed=2 time_pressure=32 active=1
+Started seed=3 time_pressure=32 active=2
+Finished seed=2 time_pressure=32 status=completed
+Finished seed=3 time_pressure=32 status=completed
+Started seed=4 time_pressure=32 active=1
+Finished seed=4 time_pressure=32 status=completed
+Started seed=0 time_pressure=16 active=1
+Started seed=1 time_pressure=16 active=2
+Finished seed=0 time_pressure=16 status=completed
+Finished seed=1 time_pressure=16 status=completed
+Started seed=2 time_pressure=16 active=1
+Started seed=3 time_pressure=16 active=2
+Finished seed=2 time_pressure=16 status=completed
+Finished seed=3 time_pressure=16 status=completed
+Started seed=4 time_pressure=16 active=1
+Finished seed=4 time_pressure=16 status=completed
+Started seed=0 time_pressure=8 active=1
+Started seed=1 time_pressure=8 active=2
+Finished seed=0 time_pressure=8 status=completed
+Finished seed=1 time_pressure=8 status=completed
+Started seed=2 time_pressure=8 active=1
+Started seed=3 time_pressure=8 active=2
+Finished seed=2 time_pressure=8 status=completed
+Finished seed=3 time_pressure=8 status=completed
+Started seed=4 time_pressure=8 active=1
+Finished seed=4 time_pressure=8 status=completed
+seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=6 action=U collision=False
+seed=0 tp=8 turn=7 action=U collision=False
+seed=0 tp=8 turn=8 action=U collision=True
+seed=0 tp=8 turn=9 action=U collision=False
+seed=0 tp=8 turn=10 action=U collision=False
+seed=0 tp=8 turn=11 action=U collision=False
+seed=0 tp=8 turn=12 action=U collision=True
+seed=0 tp=8 turn=13 action=U collision=False
+seed=0 tp=8 turn=14 action=U collision=False
+seed=0 tp=8 turn=15 action=U collision=False
+seed=0 tp=8 turn=16 action=U collision=True
+seed=0 tp=8 turn=17 action=U collision=False
+seed=0 tp=8 turn=18 action=U collision=False
+seed=0 tp=8 turn=19 action=U collision=False
+seed=0 tp=8 turn=20 action=U collision=True
+seed=0 tp=8 turn=21 action=U collision=False
+seed=0 tp=8 turn=22 action=U collision=False
+seed=0 tp=8 turn=23 action=U collision=False
+seed=0 tp=8 turn=24 action=U collision=True
+seed=0 tp=8 turn=25 action=U collision=False
+seed=0 tp=8 turn=26 action=U collision=False
+seed=0 tp=8 turn=27 action=U collision=False
+seed=0 tp=8 turn=28 action=U collision=True
+seed=0 tp=8 turn=29 action=U collision=False
+seed=0 tp=8 turn=30 action=U collision=False
+seed=0 tp=8 turn=31 action=U collision=False
+seed=0 tp=8 turn=32 action=U collision=True
+seed=0 tp=8 turn=33 action=U collision=False
+seed=0 tp=8 turn=34 action=U collision=False
+seed=0 tp=8 turn=35 action=U collision=False
+seed=0 tp=8 turn=36 action=U collision=True
+seed=0 tp=8 turn=37 action=U collision=False
+seed=0 tp=8 turn=38 action=U collision=False
+seed=0 tp=8 turn=39 action=U collision=False
+seed=0 tp=8 turn=40 action=U collision=True
+seed=0 tp=8 turn=41 action=U collision=False
+seed=0 tp=8 turn=42 action=U collision=False
+seed=0 tp=8 turn=43 action=U collision=False
+seed=0 tp=8 turn=44 action=U collision=True
+seed=0 tp=8 turn=45 action=U collision=False
+seed=0 tp=8 turn=46 action=U collision=False
+seed=0 tp=8 turn=47 action=U collision=False
+seed=0 tp=8 turn=48 action=U collision=True
+seed=0 tp=8 turn=49 action=U collision=False
+seed=0 tp=8 turn=50 action=U collision=False
+seed=0 tp=8 turn=51 action=U collision=False
+seed=0 tp=8 turn=52 action=U collision=True
+seed=0 tp=8 turn=53 action=U collision=False
+seed=0 tp=8 turn=54 action=U collision=False
+seed=0 tp=8 turn=55 action=U collision=False
+seed=0 tp=8 turn=56 action=U collision=True
+seed=0 tp=8 turn=57 action=U collision=False
+seed=0 tp=8 turn=58 action=U collision=False
+seed=0 tp=8 turn=59 action=U collision=False
+seed=0 tp=8 turn=60 action=U collision=True
+seed=0 tp=8 turn=61 action=U collision=False
+seed=0 tp=8 turn=62 action=U collision=False
+seed=0 tp=8 turn=63 action=U collision=False
+seed=0 tp=8 turn=64 action=U collision=True
+seed=0 tp=8 turn=65 action=U collision=False
+seed=0 tp=8 turn=66 action=U collision=False
+seed=0 tp=8 turn=67 action=U collision=False
+seed=0 tp=8 turn=68 action=U collision=True
+seed=0 tp=8 turn=69 action=U collision=False
+seed=0 tp=8 turn=70 action=U collision=False
+seed=0 tp=8 turn=71 action=U collision=False
+seed=0 tp=8 turn=72 action=U collision=True
+seed=0 tp=8 turn=73 action=U collision=False
+seed=0 tp=8 turn=74 action=U collision=False
+seed=0 tp=8 turn=75 action=U collision=False
+seed=0 tp=8 turn=76 action=U collision=True
+seed=0 tp=8 turn=77 action=U collision=False
+seed=0 tp=8 turn=78 action=U collision=False
+seed=0 tp=8 turn=79 action=U collision=False
+seed=0 tp=8 turn=80 action=U collision=True
+seed=0 tp=8 turn=81 action=U collision=False
+seed=0 tp=8 turn=82 action=U collision=False
+seed=0 tp=8 turn=83 action=U collision=False
+seed=0 tp=8 turn=84 action=U collision=True
+seed=0 tp=8 turn=85 action=U collision=False
+seed=0 tp=8 turn=86 action=U collision=False
+seed=0 tp=8 turn=87 action=U collision=False
+seed=0 tp=8 turn=88 action=U collision=True
+seed=0 tp=8 turn=89 action=U collision=False
+seed=0 tp=8 turn=90 action=U collision=False
+seed=0 tp=8 turn=91 action=U collision=False
+seed=0 tp=8 turn=92 action=U collision=True
+seed=0 tp=8 turn=93 action=U collision=False
+seed=0 tp=8 turn=94 action=U collision=False
+seed=0 tp=8 turn=95 action=U collision=False
+seed=0 tp=8 turn=96 action=U collision=True
+seed=0 tp=8 turn=97 action=U collision=False
+seed=0 tp=8 turn=98 action=U collision=False
+seed=0 tp=8 turn=99 action=U collision=False
+seed=0 tp=8 turn=100 action=U collision=True
+Starting Freeway episode | mode advisor | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading advisor model qwen3:4b-q4_K_M...
+advisor model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+advisor cycle 0 | tokens 5 | prefixes 2
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+advisor cycle 1 | tokens 5 | prefixes 2
+Turn   3 | U | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | U | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpn0tahmti/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpukrui56q/episode.json
+Starting Freeway episode | mode domain | actor d1 | x=10 (unused) | time_pressure=3
+Fetching observer metadata...
+Chat-model warmup skipped (domain mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+domain cycle 0 | tokens 5 | prefixes 2
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+domain cycle 1 | tokens 5 | prefixes 2
+Turn   3 | S | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | S | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpmvcurwte/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 0 | prefixes 0
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpu0sstyg7/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpuebrhgyn/episode.json
+Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking off | reasoning_tokens=256 | time_pressure=3 (unused)
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False | retries 1
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpesttzphh/episode.json
+Starting Freeway episode | mode generic | actor d1 | x=10 (unused) | time_pressure=3
+Fetching observer metadata...
+Chat-model warmup skipped (generic mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+generic cycle 0 | tokens 5 | prefixes 2
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+generic cycle 1 | tokens 5 | prefixes 2
+Turn   3 | S | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | S | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpzqtma76v/episode.json
+Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking on | reasoning_tokens=8192 | time_pressure=3
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+reasoning cycle 0 | tokens 10 | prefixes 4
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpd3ncad4o/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 5 | prefixes 2
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+observer cycle 1 | tokens 5 | prefixes 2
+Turn   3 | U | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | U | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp5rexglo7/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | fallback | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpnlk40lc4/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3b05c8sn/fail.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 0 | Score 98.0 | Collision False
+Turn   3 | S | actor | probabilities unavailable | revealed 0 | Score 97.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpj8sa5ik6/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpas3hybma/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpe9d9xfs8/episode.json
+Starting Freeway episode | mode observer | actor qwen3:4b-q4_K_M | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Decision-model warmup skipped (Qwen actor).
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpqydjvtd1/episode.json
+Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking on | reasoning_tokens=8192 | time_pressure=3 (unused)
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 0 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp491c3f3s/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 3 | prefixes 1
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpllvg53nd/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp97zay6mc/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Opening Freeway window...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpgzbgg41a/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision True
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp51f1hdvi/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp467xq8l3/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpro8seqiv/episode.json
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: argument --advisor: not allowed with argument --state
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: argument --domain: not allowed with argument --generic
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: --guidance is only valid with --reasoning
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: --guidance requires thinking on, because the token count includes reasoning
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: --time-pressure token guidance cannot exceed --reasoning-tokens
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: --qwen-actor is only valid with --observer
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: --qwen-actor is only valid with --observer
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: argument --state: not allowed with argument --reasoning
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: time pressure, observer tokens, and reasoning tokens must be positive
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: log path already exists; choose a new filename
+usage: python -m unittest [-h] (--state | --advisor | --observer | --generic |
+                          --domain | --reasoning)
+                          [--time-pressure TIME_PRESSURE] [--guidance]
+                          [--observer-tokens OBSERVER_TOKENS]
+                          [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                          [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                          [--decision-model DECISION_MODEL]
+                          [--model-seed MODEL_SEED] [--thinking {off,on}]
+                          [--board {full,structured}] [--render | --no-render]
+                          [--log-path LOG_PATH]
+python -m unittest: error: one of the arguments --state --advisor --observer --generic --domain --reasoning is required
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 0 | Score 98 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3fnrxxmz/realtimegym.json
+2026-12-02 13:46:33.927 python[28108:307456] Failure on line 687 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+2026-12-02 13:46:34.009 python[28108:307456] Error received in message reply handler: Connection invalid
+2026-12-02 13:46:34.009 python[28108:308151] Connection Invalid error for service com.apple.hiservices-xpcservice.
+Replay failed: Expected Freeway-v0
+----------------------------------------------------------------------
+Ran 133 tests in 12.195s
+
+OK
+Seed 1000 position: 0, turn: 2, reward: 98
+{
+  "verification": "transitions verified",
+  "verified_steps": 4,
+  "collisions": 1,
+  "episode_error": null
+}
+{
+  "verification": "transitions verified",
+  "verified_steps": 4,
+  "collisions": 1,
+  "episode_error": null
+}

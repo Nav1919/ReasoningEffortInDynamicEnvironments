@@ -1,0 +1,2 @@
+# Install the existing project requirements first. This adds static figure output.
+matplotlib==3.11.2
