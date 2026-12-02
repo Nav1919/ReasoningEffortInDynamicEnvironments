@@ -1,0 +1,66 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+seed=0 tp=2048 turn=1 action=U collision=False
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/freeway-efficient-reasoning-baselines/train_efficient_reasoning/run_single_experiment.py", line 263, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/private/tmp/freeway-efficient-reasoning-baselines/train_efficient_reasoning/run_single_experiment.py", line 257, in main
+    episode = run_experiment(**options, expected=read_json(manifest) if manifest else None)
+  File "/private/tmp/freeway-efficient-reasoning-baselines/train_efficient_reasoning/run_single_experiment.py", line 186, in run_experiment
+    trace = advisor.think(observation)
+  File "/private/tmp/freeway-efficient-reasoning-baselines/train_efficient_reasoning/advisor.py", line 47, in think
+    self.last_result = self.client.call_reasoning_model(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.last_prompt, max_tokens=MAX_TOKENS, think=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/freeway-efficient-reasoning-baselines/decision_model_experiments/models.py", line 256, in call_reasoning_model
+    return self._call_chat(
+           ~~~~~~~~~~~~~~~^
+        self.config.reasoning_model, prompt, max_tokens, think,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/private/tmp/freeway-efficient-reasoning-baselines/decision_model_experiments/models.py", line 233, in _call_chat
+    response = self._post_json("chat", payload)
+  File "/private/tmp/freeway-efficient-reasoning-baselines/decision_model_experiments/models.py", line 203, in _post_to_configured_host
+    return post_json(
+        endpoint,
+    ...<2 lines>...
+        timeout_seconds=self.config.timeout_seconds,
+    )
+  File "/private/tmp/freeway-efficient-reasoning-baselines/decision_model_experiments/models.py", line 47, in post_json
+    with urlopen(request, timeout=timeout_seconds) as response:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/akashwudali/miniconda3/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/akashwudali/miniconda3/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/Users/akashwudali/miniconda3/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/Users/akashwudali/miniconda3/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/Users/akashwudali/miniconda3/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/akashwudali/miniconda3/lib/python3.13/urllib/request.py", line 1323, in do_open
+    r = h.getresponse()
+  File "/Users/akashwudali/miniconda3/lib/python3.13/http/client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/Users/akashwudali/miniconda3/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/Users/akashwudali/miniconda3/lib/python3.13/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/akashwudali/miniconda3/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+KeyboardInterrupt

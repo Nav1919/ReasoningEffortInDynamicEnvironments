@@ -1,0 +1,3 @@
+Stopped at user request; no completed research episodes.
+trajectories/seed_0_tp_2048.json.gz: {'verification': 'transitions verified', 'verified_steps': 1, 'collisions': 0, 'episode_error': 'KeyboardInterrupt: interrupted'}
+trajectories/seed_1_tp_2048.json.gz: {'verification': 'transitions verified', 'verified_steps': 1, 'collisions': 0, 'episode_error': 'KeyboardInterrupt: interrupted'}

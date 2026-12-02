@@ -4,6 +4,76 @@ Five small modules implement a reasoning advisor, a non-thinking actor, a single
 episode, a matched 45-episode sweep, and offline figures. Both roles default to
 `qwen3:8b`; model names can be supplied independently. No training is implemented.
 
+## Quick start on your branch
+
+First bring the implementation from `agent/efficient-reasoning-baselines` onto
+your branch. To inspect it before creating the merge commit:
+
+```sh
+git merge --no-ff --no-commit agent/efficient-reasoning-baselines
+git diff --cached --stat
+git diff --cached
+git commit
+```
+
+The original checkout has five empty, untracked placeholder files in this
+folder. If Git reports that they would be overwritten, back up that untracked
+folder under an unused name before merging. Keep any files you have edited.
+The agent has not merged or changed your branch for you.
+
+Then, **from the repository root**, with the Ollama application running and
+`qwen3:8b` installed, run:
+
+```sh
+# Install plotting dependencies once; the project Freeway environment must exist.
+.venv/bin/python -m pip install -r train_efficient_reasoning/requirements.txt
+
+# Start all 45 episodes. Choose a NEW output directory name.
+.venv/bin/python -m train_efficient_reasoning.run_baselines \
+  --reasoner-model qwen3:8b \
+  --actor-model qwen3:8b \
+  --workers 2 \
+  --output-dir train_efficient_reasoning/logs/baselines_my_run01
+```
+
+Run that command **once in one terminal**. It manages up to two child games;
+do not start a second baseline coordinator alongside it. Use `--workers 1` to
+run sequentially. The runner creates the final output folder itself; an existing
+folder is refused unless you explicitly resume. The full sweep may take hours.
+
+Watch `summary.csv` in the run folder for progress. The terminal prints each job
+start/finish; individual turn progress is in `trajectories/*.stdout.txt`.
+Use **Ctrl-C** in the coordinator terminal to stop and preserve partial logs.
+
+To continue that same run, including new attempts for interrupted/failed jobs:
+
+```sh
+.venv/bin/python -m train_efficient_reasoning.run_baselines \
+  --reasoner-model qwen3:8b --actor-model qwen3:8b --workers 2 \
+  --output-dir train_efficient_reasoning/logs/baselines_my_run01 \
+  --resume --retry-failed
+```
+
+Completed jobs are skipped. Earlier failed/interrupted attempts remain saved.
+Use `--resume` without `--retry-failed` to continue only jobs never started.
+Models, prompts and implementation must match the original run manifest.
+
+After episodes complete, generate the figures:
+
+```sh
+.venv/bin/python -m train_efficient_reasoning.create_plots \
+  --log-dir train_efficient_reasoning/logs/baselines_my_run01 \
+  --output-dir train_efficient_reasoning/figures/baselines_my_run01
+```
+
+Outputs are `baseline_metrics.png`, `baseline_metrics.svg`, and `plot_data.json`.
+For a partial batch, the plot uses completed episodes only and shows coverage.
+At least one completed trajectory is required.
+
+The agent's earlier batch `logs/baselines_20261202/` was stopped at the user's
+request: two partial trajectories, 43 pending, zero completed. It is preserved
+as interrupted evidence; use a fresh directory for your own full sweep.
+
 The hypothesis is that larger revealed prefixes expose useful reasoning before
 an action, reducing early collisions and improving reward. A plateau is possible
 once an entire trace fits. These five maps are development starts, not held-out
@@ -58,19 +128,19 @@ downloaded by these scripts. Add plotting dependencies once:
 .venv/bin/python -m pip install -r train_efficient_reasoning/requirements.txt
 ```
 
-From the repository root:
+Additional commands from the repository root:
 
 ```sh
-python -m train_efficient_reasoning.run_single_experiment \
+.venv/bin/python -m train_efficient_reasoning.run_single_experiment \
   --reasoner-model qwen3:8b --actor-model qwen3:8b \
   --seed 1 --time-pressure 256 \
   --log-path train_efficient_reasoning/logs/single/seed_1_tp_256.json
 
-python -m train_efficient_reasoning.run_baselines \
+.venv/bin/python -m train_efficient_reasoning.run_baselines \
   --reasoner-model qwen3:8b --actor-model qwen3:8b --workers 2 \
   --output-dir train_efficient_reasoning/logs/baselines_run01
 
-python -m train_efficient_reasoning.create_plots \
+.venv/bin/python -m train_efficient_reasoning.create_plots \
   --log-dir train_efficient_reasoning/logs/baselines_run01 \
   --output-dir train_efficient_reasoning/figures/baselines_run01
 ```
@@ -119,7 +189,7 @@ no model calls and rejects damaged or mismatched completed trajectories.
 The existing replay GUI supports these compressed logs:
 
 ```sh
-python -m decision_model_experiments.replay \
+.venv/bin/python -m decision_model_experiments.replay \
   train_efficient_reasoning/logs/baselines_run01/trajectories/seed_1_tp_256.json.gz
 ```
 
@@ -138,7 +208,7 @@ Dependencies are the existing pinned Freeway installation and Matplotlib 3.11.2.
 Offline checks use synthetic model responses and real simulator replay:
 
 ```sh
-python -m unittest train_efficient_reasoning.tests.test_baselines -v
+.venv/bin/python -m unittest train_efficient_reasoning.tests.test_baselines -v
 ```
 
 Code and verification are Codex-assisted. See HANDOFF.md for actual commands,
