@@ -1,7 +1,7 @@
 # Frozen Freeway reasoning baselines
 
 Five small modules implement a reasoning advisor, a non-thinking actor, a single
-episode, a matched 45-episode sweep, and offline figures. Both roles default to
+episode, a matched 30-episode sweep, and offline figures. Both roles default to
 `qwen3:8b`; model names can be supplied independently. No training is implemented.
 
 ## Quick start on your branch
@@ -28,17 +28,16 @@ Then, **from the repository root**, with the Ollama application running and
 # Install plotting dependencies once; the project Freeway environment must exist.
 .venv/bin/python -m pip install -r train_efficient_reasoning/requirements.txt
 
-# Start all 45 episodes. Choose a NEW output directory name.
+# Start all 30 episodes. Choose a NEW output directory name.
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
   --reasoner-model qwen3:8b \
   --actor-model qwen3:8b \
-  --workers 2 \
   --output-dir train_efficient_reasoning/logs/baselines_my_run01
 ```
 
-Run that command **once in one terminal**. It manages up to two child games;
-do not start a second baseline coordinator alongside it. Use `--workers 1` to
-run sequentially. The runner creates the final output folder itself; an existing
+Run that command **once in one terminal**. It runs one episode at a time.
+A second process on the same folder would run the pending episodes again and
+write the same manifest. The runner creates the final output folder itself; an existing
 folder is refused unless you explicitly resume. The full sweep may take hours.
 
 Watch `summary.csv` in the run folder for progress. The terminal prints each job
@@ -49,7 +48,7 @@ To continue that same run, including new attempts for interrupted/failed jobs:
 
 ```sh
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
-  --reasoner-model qwen3:8b --actor-model qwen3:8b --workers 2 \
+  --reasoner-model qwen3:8b --actor-model qwen3:8b \
   --output-dir train_efficient_reasoning/logs/baselines_my_run01 \
   --resume --retry-failed
 ```
@@ -115,8 +114,8 @@ not itself advance this discrete environment.
   actor_model=...) -> dict`. Returns `y_max`, `t`, `collisions`, `status`, and
   `episode` (the canonical saved JSON). It does not compute a reward. Injectable
   transports/agents/environment support offline tests; production prompts freeze.
-- `run_baselines(output_dir, workers=1, ...) -> manifest`. Separate child processes
-  run the same single-episode CLI. Worker count is restricted to 1 or 2.
+- `run_baselines(output_dir, ...) -> manifest`. Calls `run_experiment` directly,
+  one episode at a time.
 - `create_plots(log_dir, output_dir) -> paths`. Replays completed logs, validates
   their configuration/metrics, then writes PNG/SVG plus exact plotting data.
 
@@ -138,7 +137,7 @@ Additional commands from the repository root:
   --log-path train_efficient_reasoning/logs/single/seed_1_tp_256.json
 
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
-  --reasoner-model qwen3:8b --actor-model qwen3:8b --workers 2 \
+  --reasoner-model qwen3:8b --actor-model qwen3:8b \
   --output-dir train_efficient_reasoning/logs/baselines_run01
 
 .venv/bin/python -m train_efficient_reasoning.create_plots \
@@ -146,26 +145,25 @@ Additional commands from the repository root:
   --output-dir train_efficient_reasoning/figures/baselines_run01
 ```
 
-The grid is cutoffs **2048, 1024, 512, 256, 128, 64, 32, 16, 8**, each on selectors
-**0, 1, 2, 3, 4**: 45 episodes. Actual simulator seeds are logged. All five maps at
-one cutoff finish before the next smaller cutoff starts. Run one coordinator at
-a time; it launches at most two games. A run-directory lock prevents duplicate
-coordinators for that batch. Wall time depends on actual generated trace lengths.
+The grid is cutoffs **256, 128, 64, 32, 16, 8**, each on selectors
+**0, 1, 2, 3, 4**: 30 episodes. Actual simulator seeds are logged. All five maps at
+one cutoff finish before the next smaller cutoff starts. Start one coordinator
+for a folder; it runs one episode at a time. Wall time depends on actual generated trace lengths.
 
 Use `--resume` with the same output directory to continue missing jobs. To retry
 failed/interrupted jobs, explicitly add `--retry-failed`; each retry gets a new
 attempt filename and retains the previous log. Model digests, prompts and fixed
 settings must still match the original manifest. There are no automatic retries.
-Ctrl-C signals both active children and preserves partial logs. A child API error
+Ctrl-C interrupts the active episode and preserves its partial log. An API error
 is a failed job; failed/missing outcomes never count as completed results.
 
 ## Logs, reward and figures
 
-Each run directory contains `manifest.json`, a 45-row `summary.csv`, and:
+Each run directory contains `manifest.json`, a 30-row `summary.csv`, and:
 
 ```text
-trajectories/seed_0_tp_2048.json.gz
-trajectories/seed_0_tp_2048.stdout.txt
+trajectories/seed_0_tp_256.json.gz
+trajectories/seed_0_tp_256.stdout.txt
 ...
 trajectories/seed_4_tp_8.json.gz
 ```
@@ -204,14 +202,14 @@ The existing replay GUI supports these compressed logs:
 
 ## Task allowance and acceptance
 
-The authorized compute is 45 local episode attempts, at most 100 turns each and
-two active games; no paid APIs, model training, downloads or held-out tuning.
+The authorized compute is 30 local episode attempts, at most 100 turns each,
+one episode at a time; no paid APIs, model training, downloads or held-out tuning.
 Stop after all planned jobs have recorded outcomes, or on user interruption.
 Retries require an explicit invocation and remain separate attempts.
 
 Acceptance: independent model selection, frozen prompts, correct cumulative
-revelation/freshness, recorded y_max/t/collisions with caller-side reward, faithful failure logs, cap of two,
-45 matched grid cells, replay verification, and figures rebuilt from saved data.
+revelation/freshness, recorded y_max/t/collisions with caller-side reward, faithful failure logs, one episode at a time,
+30 matched grid cells, replay verification, and figures rebuilt from saved data.
 Dependencies are the existing pinned Freeway installation and Matplotlib 3.11.2.
 
 Offline checks use synthetic model responses and real simulator replay:

@@ -1,10 +1,10 @@
 """Offline tests using synthetic model responses and real simulator replay.
 
 Run: python -m unittest train_efficient_reasoning.tests.test_baselines -v
-Inputs: temporary files, real development maps, fake HTTP and child processes.
+Inputs: temporary files, real development maps, fake HTTP and in-process episodes.
 Outputs: assertions only; no saved tests are represented as research results.
 Covers actor/advisor APIs, frozen prompts, reveal freshness, outcome components,
-failures, gzip replay, the 45-job grid, resume and the strict two-worker cap.
+failures, gzip replay, the 30-job grid, resume, and one episode at a time.
 Implementation: ../actor.py, advisor.py, run_single_experiment.py,
 run_baselines.py and create_plots.py. See ../README.md.
 """
@@ -207,108 +207,107 @@ class EpisodeTests(unittest.TestCase):
 
 
 class BatchTests(unittest.TestCase):
-    def test_45_jobs_same_five_seeds_and_descending_cutoffs(self):
+    def test_30_jobs_same_five_seeds_and_descending_cutoffs(self):
         manifest = batch.new_manifest("qwen3:8b", "qwen3:8b", METADATA)
-        self.assertEqual(len(manifest["jobs"]), 45)
-        self.assertEqual(tuple(manifest["cutoffs"]), (2048,1024,512,256,128,64,32,16,8))
+        self.assertEqual(len(manifest["jobs"]), 30)
+        self.assertEqual(tuple(manifest["cutoffs"]), (256, 128, 64, 32, 16, 8))
         for p in manifest["cutoffs"]:
             self.assertEqual([j["seed"] for j in manifest["jobs"] if j["time_pressure"]==p], list(range(5)))
         self.assertNotIn("time_pressure", manifest["config"])
-        with self.assertRaises(ValueError):
-            batch.run_baselines("unused", workers=3)
 
-    def test_scheduler_cap_order_and_resume_without_extra_model_calls(self):
-        events=[]; live=set(); peak=0
-        class Child:
-            def __init__(self, command, **kwargs):
-                nonlocal peak
-                self.seed=int(command[command.index("--seed")+1]);self.pressure=int(command[command.index("--time-pressure")+1])
-                self.path=Path(command[command.index("--log-path")+1]);self.returncode=None
-                self.polls=0;live.add(id(self));peak=max(peak,len(live));events.append((self.pressure,self.seed))
-            def poll(self):
-                if self.returncode is None:
-                    self.polls+=1
-                    if self.polls < 2:return None
-                    self.returncode=0;live.remove(id(self))
-                    single.write_json(self.path, dict(real_seed=1000+self.seed,
-                        settings={}, summary=dict(status="completed",turns=10,success=True,y_max=9,
-                        collisions=0,reward=90,final_score=90,input_tokens=0,output_tokens=0,
-                        request_latency_seconds=0,fallback_count=0,error=None)))
-                return self.returncode
-        with tempfile.TemporaryDirectory() as folder:
-            output=Path(folder)/"run"
-            with patch.object(batch,"fetch_metadata",return_value=METADATA), patch.object(batch.subprocess,"Popen",Child), patch.object(batch,"validate_episode"):
-                manifest=batch.run_baselines(output,workers=2,poll_seconds=0)
-                self.assertEqual(manifest["status"],"completed")
-                self.assertEqual(peak,2)
-                self.assertEqual(len(events),45)
-                self.assertEqual(events,[(p,s) for p in batch.CUTOFFS for s in batch.SEEDS])
-                batch.run_baselines(output,workers=2,resume=True,poll_seconds=0)
-                self.assertEqual(len(events),45)
-                self.assertEqual(len((output/"summary.csv").read_text().splitlines()),46)
-                with patch.object(batch,"fetch_metadata",return_value={k:{**v,"digest":"changed"} for k,v in METADATA.items()}):
-                    with self.assertRaisesRegex(ValueError,"digests"):
-                        batch.run_baselines(output,resume=True)
+    def test_scheduler_order_and_resume_without_extra_model_calls(self):
+        events = []
 
-    def test_interrupt_signals_both_children_and_preserves_their_logs(self):
-        children=[]
-        class Child:
-            def __init__(self, command, **kwargs):
-                self.path=Path(command[command.index("--log-path")+1])
-                self.returncode=None;self.signals=[];children.append(self)
-            def poll(self):return self.returncode
-            def send_signal(self, sig):
-                self.signals.append(sig);self.returncode=-sig
-                single.write_json(self.path,dict(real_seed=1000,summary=dict(
-                    status="interrupted",final_score=100,reward=None,error="synthetic interrupt")))
-            def wait(self,timeout=None):return self.returncode
+        def fake(**kwargs):
+            events.append((kwargs["time_pressure"], kwargs["seed"], kwargs))
+            single.write_json(kwargs["log_path"], dict(real_seed=1000 + kwargs["seed"],
+                settings={}, summary=dict(status="completed", turns=10, success=True, y_max=9,
+                collisions=0, reward=90, final_score=90, input_tokens=0, output_tokens=0,
+                request_latency_seconds=0, fallback_count=0, error=None)))
+
         with tempfile.TemporaryDirectory() as folder:
-            output=Path(folder)/"run"
-            with patch.object(batch,"fetch_metadata",return_value=METADATA), patch.object(batch.subprocess,"Popen",Child), patch.object(batch.time,"sleep",side_effect=KeyboardInterrupt):
+            output = Path(folder) / "run"
+            with patch.object(batch, "fetch_metadata", return_value=METADATA), patch.object(batch, "run_experiment", fake), patch.object(batch, "validate_episode"):
+                manifest = batch.run_baselines(output)
+                self.assertEqual(manifest["status"], "completed")
+                self.assertEqual([(pressure, seed) for pressure, seed, _ in events], [(pressure, seed) for pressure in batch.CUTOFFS for seed in batch.SEEDS])
+                self.assertTrue(all(kwargs["metadata"] == METADATA for _, _, kwargs in events))
+                self.assertTrue(all(isinstance(kwargs["log_path"], Path) for _, _, kwargs in events))
+                self.assertTrue(all(
+                    kwargs["expected"]["model_digests"] == {role: value["digest"] for role, value in METADATA.items()}
+                    for _, _, kwargs in events))
+                batch.run_baselines(output, resume=True)
+                self.assertEqual(len(events), batch.PLANNED)
+                self.assertEqual(len((output / "summary.csv").read_text().splitlines()), batch.PLANNED + 1)
+                with patch.object(batch, "fetch_metadata", return_value={k: {**v, "digest": "changed"} for k, v in METADATA.items()}):
+                    with self.assertRaisesRegex(ValueError, "digests"):
+                        batch.run_baselines(output, resume=True)
+
+    def test_interrupt_preserves_the_partial_log(self):
+        def fake(**kwargs):
+            single.write_json(kwargs["log_path"], dict(real_seed=1000, summary=dict(
+                status="interrupted", final_score=100, reward=None, error="synthetic interrupt")))
+            raise KeyboardInterrupt()
+
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "run"
+            with patch.object(batch, "fetch_metadata", return_value=METADATA), patch.object(batch, "run_experiment", fake):
                 with self.assertRaises(KeyboardInterrupt):
-                    batch.run_baselines(output,workers=2)
-            self.assertEqual(len(children),2)
-            self.assertTrue(all(c.signals==[batch.signal.SIGINT] for c in children))
-            manifest=single.read_json(output/"manifest.json")
-            self.assertEqual(manifest["status"],"interrupted")
-            self.assertEqual(sum(j["status"]=="pending" for j in manifest["jobs"]),43)
-            self.assertTrue(all(single.read_json(c.path)["summary"]["reward"] is None for c in children))
+                    batch.run_baselines(output)
+            manifest = single.read_json(output / "manifest.json")
+            self.assertEqual(manifest["status"], "interrupted")
+            self.assertEqual(sum(j["status"] == "pending" for j in manifest["jobs"]), batch.PLANNED - 1)
+            started = next(j for j in manifest["jobs"] if j["status"] == "interrupted")
+            self.assertIsNone(single.read_json(output / started["log_path"])["summary"]["reward"])
 
     def test_retry_preserves_failed_attempt_and_checks_frozen_settings(self):
         with tempfile.TemporaryDirectory() as folder:
-            directory=Path(folder)/"run";directory.mkdir()
-            manifest=batch.new_manifest("qwen3:8b","qwen3:8b",METADATA)
+            directory = Path(folder) / "run"
+            directory.mkdir()
+            manifest = batch.new_manifest("qwen3:8b", "qwen3:8b", METADATA)
             # One retained failed attempt, all other cells already handled.
-            for job in manifest["jobs"]:job["status"]="failed"
-            job=manifest["jobs"][0];old=directory/"old.json.gz"
-            single.write_json(old,dict(settings={},real_seed=None,summary=dict(status="failed",final_score=None,error="synthetic error")))
-            original=old.read_bytes();job.update(log_path=old.name,attempts=[old.name])
-            single.write_json(directory/"manifest.json",manifest)
-            class Child:
-                def __init__(self,command,**kwargs):
-                    self.path=Path(command[command.index("--log-path")+1]);self.returncode=1
-                    single.write_json(self.path,dict(settings={},real_seed=None,summary=dict(status="failed",final_score=None,error="synthetic retry")))
-                def poll(self):return self.returncode
-            with patch.object(batch,"fetch_metadata",return_value=METADATA),patch.object(batch,"validate_episode"),patch.object(batch.subprocess,"Popen",Child):
-                single.write_json(directory/"manifest.json",manifest)
-                updated=batch.run_baselines(directory,resume=True,retry_failed=True,poll_seconds=0)
-            self.assertEqual(old.read_bytes(),original)
-            self.assertEqual(len(updated["jobs"][0]["attempts"]),2)
-            self.assertIn("attempt2",updated["jobs"][0]["log_path"])
+            for job in manifest["jobs"]:
+                job["status"] = "failed"
+            job = manifest["jobs"][0]
+            old = directory / "old.json.gz"
+            single.write_json(old, dict(settings={}, real_seed=None, summary=dict(status="failed", final_score=None, error="synthetic error")))
+            original = old.read_bytes()
+            job.update(log_path=old.name, attempts=[old.name])
+            single.write_json(directory / "manifest.json", manifest)
+
+            def fake(**kwargs):
+                single.write_json(kwargs["log_path"], dict(settings={}, real_seed=None, summary=dict(status="failed", final_score=None, error="synthetic retry")))
+
+            with patch.object(batch, "fetch_metadata", return_value=METADATA), patch.object(batch, "validate_episode"), patch.object(batch, "run_experiment", fake):
+                single.write_json(directory / "manifest.json", manifest)
+                updated = batch.run_baselines(directory, resume=True, retry_failed=True)
+            self.assertEqual(old.read_bytes(), original)
+            self.assertEqual(len(updated["jobs"][0]["attempts"]), 2)
+            self.assertIn("attempt2", updated["jobs"][0]["log_path"])
 
     def test_missing_grid_cells_and_missing_completed_logs_are_not_success(self):
-        manifest=batch.new_manifest("qwen3:8b","qwen3:8b",METADATA)
-        broken=copy.deepcopy(manifest);broken["jobs"].pop()
-        with self.assertRaisesRegex(ValueError,"45"):
+        manifest = batch.new_manifest("qwen3:8b", "qwen3:8b", METADATA)
+        broken = copy.deepcopy(manifest)
+        broken["jobs"].pop()
+        with self.assertRaisesRegex(ValueError, "30"):
             batch.validate_grid(broken)
+        calls = []
+
+        def fail_if_called(**kwargs):
+            calls.append(kwargs)
+            raise AssertionError("No implicit retry")
+
         with tempfile.TemporaryDirectory() as folder:
-            directory=Path(folder)/"run";directory.mkdir()
-            for job in manifest["jobs"]:job["status"]="completed"
-            single.write_json(directory/"manifest.json",manifest)
-            with patch.object(batch,"fetch_metadata",return_value=METADATA),patch.object(batch.subprocess,"Popen",side_effect=AssertionError("No implicit retry")):
-                updated=batch.run_baselines(directory,resume=True)
-            self.assertEqual(updated["status"],"incomplete")
-            self.assertTrue(all(j["status"]=="failed" for j in updated["jobs"]))
+            directory = Path(folder) / "run"
+            directory.mkdir()
+            for job in manifest["jobs"]:
+                job["status"] = "completed"
+            single.write_json(directory / "manifest.json", manifest)
+            with patch.object(batch, "fetch_metadata", return_value=METADATA), patch.object(batch, "run_experiment", fail_if_called):
+                updated = batch.run_baselines(directory, resume=True)
+            self.assertEqual(calls, [])
+            self.assertEqual(updated["status"], "incomplete")
+            self.assertTrue(all(j["status"] == "failed" for j in updated["jobs"]))
 
     def test_plots_replay_real_log_and_keep_missing_cells_as_gaps(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -328,7 +327,7 @@ class BatchTests(unittest.TestCase):
             self.assertTrue(all(p.stat().st_size>1000 for p in paths))
             data=single.read_json(Path(folder)/"figures"/"plot_data.json")
             self.assertEqual(data["completed"],1)
-            self.assertEqual(data["planned"],45)
+            self.assertEqual(data["planned"],30)
             self.assertEqual(data["completed_by_cutoff"]["8"],1)
             completed_row=next(row for row in data["rows"] if row["status"]=="completed")
             summary=result["episode"]["summary"]

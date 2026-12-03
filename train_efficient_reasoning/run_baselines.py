@@ -1,34 +1,34 @@
-"""Run the 9-cutoff x 5-map baseline grid with at most two child games.
+"""Run the 6-cutoff x 5-map baseline grid, one episode at a time.
 
 CLI: python -m train_efficient_reasoning.run_baselines --output-dir NEW_DIR
-     --reasoner-model qwen3:8b --actor-model qwen3:8b --workers 2
+     --reasoner-model qwen3:8b --actor-model qwen3:8b
 Inputs: installed models and output folder. Outputs: frozen manifest, summary.csv,
-45 clearly named replay-compatible .json.gz trajectories, and per-job stdout.
---resume continues missing jobs; --retry-failed adds new attempts, preserving old
-records. Tests: tests/test_baselines.py. Hypothesis, compute allowance and checks
-are documented in README.md. This module never supplies environment actions.
+30 clearly named replay-compatible .json.gz trajectories, and per-job stdout.
+Each episode is run_experiment in this process. --resume continues missing jobs;
+--retry-failed adds new attempts, preserving old records. Tests:
+tests/test_baselines.py. Hypothesis, compute allowance and checks are documented
+in README.md. This module never supplies environment actions.
 """
 
 import argparse
 import csv
 import hashlib
 import inspect
-import signal
-import subprocess
+import json
 import sys
-import time
-from collections import deque
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from decision_model_experiments.replay import ReplayTrace
 from train_efficient_reasoning.actor import DEFAULT_MODEL
 from train_efficient_reasoning.run_single_experiment import (
-    fetch_metadata, now, outcome, read_json, settings, source_hashes, summarize, write_json,
+    fetch_metadata, now, outcome, read_json, run_experiment, settings, source_hashes, summarize, write_json,
 )
 
 
-CUTOFFS = (2048, 1024, 512, 256, 128, 64, 32, 16, 8)
+CUTOFFS = (256, 128, 64, 32, 16, 8)
 SEEDS = (0, 1, 2, 3, 4)
+PLANNED = len(CUTOFFS) * len(SEEDS)
 FIELDS = ("seed", "actual_seed", "time_pressure", "status", "t", "turns", "success",
           "y_max", "collisions", "reward", "final_score", "native_game_score",
           "input_tokens", "output_tokens", "request_latency_seconds", "fallback_count",
@@ -44,7 +44,7 @@ def validate_grid(manifest):
     expected = [(p, s) for p in CUTOFFS for s in SEEDS]
     actual = [(j["time_pressure"], j["seed"]) for j in manifest["jobs"]]
     if manifest["cutoffs"] != list(CUTOFFS) or manifest["seeds"] != list(SEEDS) or actual != expected:
-        raise ValueError("Manifest must contain all 45 unique cells in the frozen order")
+        raise ValueError(f"Manifest must contain all {PLANNED} unique cells in the frozen order")
 
 
 def new_manifest(reasoner_model, actor_model, metadata):
@@ -57,8 +57,8 @@ def new_manifest(reasoner_model, actor_model, metadata):
         model_digests={role: m["digest"] for role, m in metadata.items()},
         model_metadata=metadata, cutoffs=list(CUTOFFS), seeds=list(SEEDS),
         implementation_sha256=source_hashes(),
-        compute_allowance="45 planned local episodes; at most 100 turns each and 2 concurrent child games. No paid APIs or model downloads. Explicit retry adds a preserved attempt.",
-        stop_condition="Stop after all 45 jobs have recorded outcomes, or on interruption. Failed/missing outcomes are never reported as successful.",
+        compute_allowance=f"{PLANNED} planned local episodes; at most 100 turns each, one episode at a time. No paid APIs or model downloads. Explicit retry adds a preserved attempt.",
+        stop_condition=f"Stop after all {PLANNED} jobs have recorded outcomes, or on interruption. Failed/missing outcomes are never reported as successful.",
         reward="runner records y_max, t, collisions and does not score them; baseline callers use 100-t on completed episodes; timeout t=100",
         python=sys.version, simulator_source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
         assistance="Implementation and verification assisted by OpenAI Codex; human review required.",
@@ -128,116 +128,124 @@ def checkpoint(directory, manifest):
     temporary.replace(path)
 
 
+def _write_summary(result):
+    """Append the saved summary to the episode's stdout log."""
+    if not isinstance(result, dict):
+        return
+    summary = (result.get("episode") or {}).get("summary")
+    if summary is None:
+        return
+    try:
+        print(json.dumps(summary, indent=2), flush=True)
+    except (TypeError, ValueError):
+        return
+
+
+def _record_outcome(directory, job, manifest, execution_error=None):
+    """Read the saved trajectory and store its status on the job."""
+    try:
+        episode = read_json(directory / job["log_path"])
+        validate_episode(episode, job, manifest)
+        job["status"] = episode["summary"]["status"]
+        job["error"] = episode["summary"].get("error")
+        if execution_error is not None and job["status"] == "completed":
+            job.update(status="failed", error=f"{type(execution_error).__name__}: {execution_error}")
+    except (OSError, ValueError, KeyError, TypeError) as exception:
+        if execution_error is not None:
+            job.update(status="failed", error=f"{type(execution_error).__name__}: {execution_error}")
+        else:
+            job.update(status="failed", error=f"{type(exception).__name__}: {exception}")
+
+
 def run_baselines(output_dir, *, reasoner_model=DEFAULT_MODEL, actor_model=DEFAULT_MODEL,
-                  workers=1, resume=False, retry_failed=False, poll_seconds=1):
-    if workers not in (1, 2):
-        raise ValueError("workers must be 1 or 2")
+                  resume=False, retry_failed=False):
     if retry_failed and not resume:
         raise ValueError("--retry-failed requires --resume")
     directory = Path(output_dir).resolve()
     directory.mkdir(parents=True, exist_ok=resume)
-    lock = directory / ".runner.lock"
-    # An OS lock prevents a second coordinator from doubling this batch's cap.
-    import fcntl
-    with lock.open("a") as lock_handle:
-        fcntl.flock(lock_handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        metadata = fetch_metadata(reasoner_model, actor_model)
-        manifest_path = directory / "manifest.json"
-        manifest = read_json(manifest_path) if resume and manifest_path.exists() else new_manifest(reasoner_model, actor_model, metadata)
-        if manifest["config"] != fixed_config(reasoner_model, actor_model):
-            raise ValueError("Cannot resume with changed models, settings or prompts")
-        if manifest["implementation_sha256"] != source_hashes():
-            raise ValueError("Cannot resume with changed implementation")
-        if manifest["model_digests"] != {k: v["digest"] for k, v in metadata.items()}:
-            raise ValueError("Cannot resume with changed model digests")
-        validate_grid(manifest)
-        for job in manifest["jobs"]:
-            if job["log_path"]:
+    metadata = fetch_metadata(reasoner_model, actor_model)
+    manifest_path = directory / "manifest.json"
+    manifest = read_json(manifest_path) if resume and manifest_path.exists() else new_manifest(reasoner_model, actor_model, metadata)
+    if manifest["config"] != fixed_config(reasoner_model, actor_model):
+        raise ValueError("Cannot resume with changed models, settings or prompts")
+    if manifest["implementation_sha256"] != source_hashes():
+        raise ValueError("Cannot resume with changed implementation")
+    if manifest["model_digests"] != {k: v["digest"] for k, v in metadata.items()}:
+        raise ValueError("Cannot resume with changed model digests")
+    validate_grid(manifest)
+    for job in manifest["jobs"]:
+        if job["log_path"]:
+            try:
+                episode = read_json(directory / job["log_path"])
+                validate_episode(episode, job, manifest)
+                job["status"] = episode["summary"]["status"]
+                job["error"] = episode["summary"].get("error")
+            except (OSError, ValueError, KeyError, TypeError) as exception:
+                job.update(status="failed", error=str(exception))
+            if job["status"] == "running":
+                job.update(status="interrupted", error="Prior coordinator stopped before this episode completed")
+        elif job["status"] == "completed":
+            job.update(status="failed", error="Completed job has no trajectory log")
+        if retry_failed and job["status"] != "completed":
+            job["status"] = "pending"
+    manifest.update(status="running", resumed_at=now() if resume else None)
+    checkpoint(directory, manifest)
+    expected = {
+        "implementation_sha256": manifest["implementation_sha256"],
+        "config": manifest["config"],
+        "model_digests": manifest["model_digests"],
+    }
+    current = None
+    try:
+        # Finish all five matched maps before starting the next smaller cutoff.
+        for pressure in CUTOFFS:
+            pending = [j for j in manifest["jobs"] if j["time_pressure"] == pressure and j["status"] == "pending"]
+            for job in pending:
+                attempt = len(job["attempts"]) + 1
+                suffix = "" if attempt == 1 else f"_attempt{attempt}"
+                name = f"seed_{job['seed']}_tp_{pressure}{suffix}"
+                relative = f"trajectories/{name}.json.gz"
+                (directory / "trajectories").mkdir(exist_ok=True)
+                stdout_path = directory / "trajectories" / f"{name}.stdout.txt"
                 try:
-                    episode = read_json(directory / job["log_path"])
-                    validate_episode(episode, job, manifest)
-                    job["status"] = episode["summary"]["status"]
-                    job["error"] = episode["summary"].get("error")
-                except (OSError, ValueError, KeyError, TypeError) as exception:
-                    job.update(status="failed", error=str(exception))
-                if job["status"] == "running":
-                    job.update(status="interrupted", error="Prior coordinator stopped before this episode completed")
-            elif job["status"] == "completed":
-                job.update(status="failed", error="Completed job has no trajectory log")
-            if retry_failed and job["status"] != "completed":
-                job["status"] = "pending"
-        manifest.update(status="running", workers=workers, resumed_at=now() if resume else None)
+                    stdout = stdout_path.open("x", encoding="utf-8")
+                except OSError as exception:
+                    job.update(status="failed", error=f"Episode launch failed: {exception}")
+                    checkpoint(directory, manifest)
+                    continue
+                job.update(status="running", log_path=relative, error=None)
+                job["attempts"].append(relative)
+                current = job
+                checkpoint(directory, manifest)
+                print(f"Started seed={job['seed']} time_pressure={pressure}", flush=True)
+                execution_error = None
+                with stdout:
+                    with redirect_stdout(stdout), redirect_stderr(stdout):
+                        try:
+                            result = run_experiment(
+                                seed=job["seed"], time_pressure=pressure,
+                                log_path=directory / relative, reasoner_model=reasoner_model,
+                                actor_model=actor_model, metadata=metadata, expected=expected,
+                            )
+                        except Exception as exception:
+                            execution_error = exception
+                        else:
+                            _write_summary(result)
+                _record_outcome(directory, job, manifest, execution_error)
+                current = None
+                checkpoint(directory, manifest)
+                print(f"Finished seed={job['seed']} time_pressure={pressure} status={job['status']}", flush=True)
+    except BaseException:
+        # run_experiment saves the partial trace before this interrupt propagates.
+        manifest["status"] = "interrupted"
+        if current is not None and current["status"] == "running":
+            current.update(status="interrupted", error="Coordinator interrupted; partial log preserved")
+        raise
+    finally:
+        if manifest["status"] != "interrupted":
+            manifest["status"] = "completed" if all(j["status"] == "completed" for j in manifest["jobs"]) else "incomplete"
         checkpoint(directory, manifest)
-        active = []
-        try:
-            # Finish all five matched maps before starting the next smaller cutoff.
-            for pressure in CUTOFFS:
-                queue = deque(j for j in manifest["jobs"] if j["time_pressure"] == pressure and j["status"] == "pending")
-                while queue or active:
-                    while queue and len(active) < workers:
-                        job = queue.popleft()
-                        attempt = len(job["attempts"]) + 1
-                        suffix = "" if attempt == 1 else f"_attempt{attempt}"
-                        name = f"seed_{job['seed']}_tp_{pressure}{suffix}"
-                        relative = f"trajectories/{name}.json.gz"
-                        (directory / "trajectories").mkdir(exist_ok=True)
-                        output = (directory / "trajectories" / f"{name}.stdout.txt").open("x")
-                        command = [sys.executable, "-m", "train_efficient_reasoning.run_single_experiment",
-                                   "--seed", str(job["seed"]), "--time-pressure", str(pressure),
-                                   "--reasoner-model", reasoner_model, "--actor-model", actor_model,
-                                   "--log-path", str(directory / relative), "--manifest", str(directory / "manifest.json")]
-                        job.update(status="running", log_path=relative, error=None)
-                        job["attempts"].append(relative)
-                        try:
-                            process = subprocess.Popen(command, stdout=output, stderr=subprocess.STDOUT,
-                                                       cwd=Path(__file__).resolve().parents[1])
-                        except OSError as exception:
-                            output.close()
-                            job.update(status="failed", error=f"Child launch failed: {exception}")
-                            checkpoint(directory, manifest)
-                            continue
-                        active.append((process, output, job))
-                        checkpoint(directory, manifest)
-                        print(f"Started seed={job['seed']} time_pressure={pressure} active={len(active)}", flush=True)
-                    for process, output, job in active[:]:
-                        if process.poll() is None:
-                            continue
-                        output.close()
-                        try:
-                            episode = read_json(directory / job["log_path"])
-                            validate_episode(episode, job, manifest)
-                            job["status"] = episode["summary"]["status"]
-                            job["error"] = episode["summary"].get("error")
-                            if process.returncode != 0 and job["status"] == "completed":
-                                job.update(status="failed", error=f"Runner exited {process.returncode}")
-                        except (OSError, ValueError, KeyError, TypeError) as exception:
-                            job.update(status="failed", error=f"{type(exception).__name__}: {exception}")
-                        active.remove((process, output, job))
-                        checkpoint(directory, manifest)
-                        print(f"Finished seed={job['seed']} time_pressure={pressure} status={job['status']}", flush=True)
-                    if active:
-                        time.sleep(poll_seconds)
-        except BaseException:
-            # Stop only our own children, allowing their finally blocks to save
-            # partial traces. No orphan games continue after Ctrl-C.
-            manifest["status"] = "interrupted"
-            for process, _, _ in active:
-                if process.poll() is None:
-                    process.send_signal(signal.SIGINT)
-            for process, output, job in active:
-                try:
-                    process.wait(timeout=30)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
-                output.close()
-                job.update(status="interrupted", error="Coordinator interrupted; partial log preserved")
-            raise
-        finally:
-            if manifest["status"] != "interrupted":
-                manifest["status"] = "completed" if all(j["status"] == "completed" for j in manifest["jobs"]) else "incomplete"
-            checkpoint(directory, manifest)
-        return manifest
+    return manifest
 
 
 def main(argv=None):
@@ -245,7 +253,6 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--reasoner-model", default=DEFAULT_MODEL)
     parser.add_argument("--actor-model", default=DEFAULT_MODEL)
-    parser.add_argument("--workers", type=int, choices=(1, 2), default=1)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args(argv)
