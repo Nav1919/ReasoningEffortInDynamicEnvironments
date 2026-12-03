@@ -65,9 +65,10 @@ After episodes complete, generate the figures:
   --output-dir train_efficient_reasoning/figures/baselines_my_run01
 ```
 
-Outputs are `baseline_metrics.png`, `baseline_metrics.svg`, and `plot_data.json`.
-For a partial batch, the plot uses completed episodes only and shows coverage.
-At least one completed trajectory is required.
+Outputs are `baseline_metrics.png`, `baseline_metrics.svg`,
+`reward_formula_sweep.png`, `reward_formula_sweep.svg`, and `plot_data.json`.
+For a partial batch, both figures use completed episodes only. The baseline
+figure shows coverage. At least one completed trajectory is required.
 
 The agent's earlier batch `logs/baselines_20261202/` was stopped at the user's
 request: two partial trajectories, 43 pending, zero completed. It is preserved
@@ -117,7 +118,8 @@ not itself advance this discrete environment.
 - `run_baselines(output_dir, ...) -> manifest`. Calls `run_experiment` directly,
   one episode at a time.
 - `create_plots(log_dir, output_dir) -> paths`. Replays completed logs, validates
-  their configuration/metrics, then writes PNG/SVG plus exact plotting data.
+  their configuration/metrics, then writes the baseline PNG/SVG, the candidate
+  reward-formula sweep, and exact plotting data.
 
 ## Run
 
@@ -187,6 +189,22 @@ episode as `reward = 100 - t`. Incomplete or failed trajectories stay unscored.
 `final_score` from the trajectory summary. `turns` equals `t`. `native_game_score`
 equals `final_score`. Figures read those trajectory logs through `manifest.json`,
 not `summary.csv`. `y_max` and `collisions` stay on their own figure panels.
+
+`reward_formula_sweep` applies a second, experimental score to those same
+completed logs:
+
+```text
+R = γ(100 − t) + α y_max − β n_collisions
+```
+
+`t`, `y_max`, and `n_collisions` come from the trajectory. `γ`, `α`, and `β`
+are a fixed grid in `create_plots.py`: γ ∈ {0, 1, 3}, α ∈ {0, 1, 5, 10},
+β ∈ {0, 2, 10}. That grid includes the baseline (1, 0, 0) and the frozen actor
+prompt (3, 1, 2). It is not fit to the logs. The top panel is the mean of each
+term. The heatmap is the total on each completed trajectory. Exact scores are
+under `formula_sweep` in `plot_data.json`. The total increases with γ and α and
+decreases with β, so the largest cell is not a chosen optimum. Compare how
+large each term is on the logged outcomes.
 
 Figures show per-map values and the mean of completed maps, with sample counts;
 missing/failed cells are gaps rather than zero values. They are descriptive,

@@ -21,7 +21,9 @@ from train_efficient_reasoning.actor import Actor
 from train_efficient_reasoning.advisor import Advisor, PROMPT_SHA256 as ADVISOR_HASH
 from train_efficient_reasoning import run_baselines as batch
 from train_efficient_reasoning import run_single_experiment as single
-from train_efficient_reasoning.create_plots import create_plots
+from train_efficient_reasoning.create_plots import (
+    BASELINE_WEIGHTS, FORMULA, PROMPT_WEIGHTS, create_plots, formula_value, weight_grid,
+)
 
 
 OBS = {"state_string": "REDUNDANT_DRAWING", "state": {
@@ -341,6 +343,27 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(result["y_max"], completed_row["y_max"])
             self.assertEqual(result["t"], completed_row["t"])
             self.assertEqual(result["collisions"], completed_row["collisions"])
+            sweep = data["formula_sweep"]
+            self.assertEqual(sweep["expression"], FORMULA)
+            self.assertEqual(len(sweep["episodes"]), 1)
+            scored = sweep["episodes"][0]
+            self.assertEqual((scored["t"], scored["y_max"], scored["collisions"]),
+                             (completed_row["t"], completed_row["y_max"], completed_row["collisions"]))
+            self.assertEqual(len(scored["scores"]), len(weight_grid()))
+            by_weights = {(s["gamma"], s["alpha"], s["beta"]): s for s in scored["scores"]}
+            self.assertEqual(set(by_weights), set(weight_grid()))
+            for gamma, alpha, beta in weight_grid():
+                expected = formula_value(scored["t"], scored["y_max"], scored["collisions"], gamma, alpha, beta)
+                self.assertEqual(by_weights[(gamma, alpha, beta)]["value"], expected)
+            self.assertEqual(by_weights[BASELINE_WEIGHTS]["value"], completed_row["reward"])
+            self.assertEqual(
+                by_weights[PROMPT_WEIGHTS]["value"],
+                3 * (100 - scored["t"]) + scored["y_max"] - 2 * scored["collisions"],
+            )
+            self.assertEqual({p.name for p in paths}, {
+                "baseline_metrics.png", "baseline_metrics.svg",
+                "reward_formula_sweep.png", "reward_formula_sweep.svg",
+            })
             corrupt=copy.deepcopy(episode);corrupt["summary"]["y_max"]=999
             single.write_json(path,corrupt)
             with self.assertRaisesRegex(ValueError,"y_max"):
