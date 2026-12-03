@@ -184,6 +184,7 @@ def main():
         rng.shuffle(jobs)          # randomize call order across modes
         execute(jobs, snaps, args.out, run_pair_job, args.base_url, args.workers)
     else:
+        tokenizer()   # load once here: transformers' lazy import is not thread-safe
         calls = [c for c in load_jsonl(args.calls)
                  if c["mode"] == "deliberate" and c["rep"] == 0 and c.get("reasoning")
                  and c["id"] in set(ids)]

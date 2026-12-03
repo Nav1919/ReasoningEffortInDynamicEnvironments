@@ -1,0 +1,22 @@
+|--- is_hard <= 0.50
+|   |--- exp_delib_delay <= 9.90
+|   |   |--- update_rate <= 0.62
+|   |   |   |--- value: [-0.28]
+|   |   |--- update_rate >  0.62
+|   |   |   |--- value: [-2.94]
+|   |--- exp_delib_delay >  9.90
+|   |   |--- n_cars_near <= 2.50
+|   |   |   |--- value: [-5.03]
+|   |   |--- n_cars_near >  2.50
+|   |   |   |--- value: [-6.02]
+|--- is_hard >  0.50
+|   |--- n_threats_2turns <= 1.50
+|   |   |--- exp_delib_delay <= 9.90
+|   |   |   |--- value: [-0.54]
+|   |   |--- exp_delib_delay >  9.90
+|   |   |   |--- value: [-2.01]
+|   |--- n_threats_2turns >  1.50
+|   |   |--- n_safe_moves_est <= 0.50
+|   |   |   |--- value: [1.61]
+|   |   |--- n_safe_moves_est >  0.50
+|   |   |   |--- value: [0.05]

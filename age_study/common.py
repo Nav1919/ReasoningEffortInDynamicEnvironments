@@ -24,10 +24,10 @@ DIFFICULTY_ENV = {"E": "Freeway-v0", "H": "Freeway-v2"}
 GOAL_Y = 9
 
 # Frozen design. Change only before looking at held-out results.
-RATES = (2000, 500, 125)          # tokens per env turn: slow, medium, fast world
-RATE_NAMES = {2000: "slow", 500: "medium", 125: "fast"}
+RATES = (4000, 1000, 250)          # tokens per env turn: slow, medium, fast world
+RATE_NAMES = {4000: "slow", 1000: "medium", 250: "fast"}
 AGES = (0, 2)                     # fresh vs. stale-by-2-turns observation
-INTERRUPT_CUTS = (125, 250, 500, 1000, 2000, 4000)  # reasoning tokens kept
+INTERRUPT_CUTS = (250, 500, 1000, 2000, 4000)  # reasoning tokens kept
 HORIZON_AFTER_ACTION = 4          # continuation turns after the latest landing
 MAX_DELAY_TURNS = 40              # cap so one runaway trace cannot dominate
 SPLITS = {"train": (0, 1, 2, 3), "val": (4,), "test": (5, 6, 7)}  # by env seed
