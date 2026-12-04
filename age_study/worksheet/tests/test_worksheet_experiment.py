@@ -54,12 +54,48 @@ class WorksheetExperimentTests(unittest.TestCase):
         for mode in ("worksheet", "thinking"):
             prompt = build_prompt(observation, mode, examples)
             original = original_prompt(observation, thinking=(mode == "thinking"))
-            self.assertTrue(prompt.startswith(original + "\n\nWorksheet instructions"))
+            prefix, closing = original.rsplit("\n\n", 1)
+            self.assertEqual(prompt.split("\n\nWorksheet instructions", 1)[0], prefix)
+            for line in closing.splitlines():
+                self.assertNotIn(line, prompt)
             self.assertIn("Prefer U if safe, else S, else D.", prompt)
             self.assertIn("You may think freely" if mode == "thinking" else "Reply with only", prompt)
             self.assertIn("\n\n".join(examples), prompt)
         with self.assertRaises(ValueError):
             build_prompt(observation, "unknown")
+
+    def test_report_marker_never_reaches_chat_payload(self):
+        for variant in collect_calls.WORKSHEET_VARIANTS:
+            snapshot = self.train[0]
+            job = collect_calls.worksheet_job(snapshot, variant, self.train)
+            with self.subTest(variant=variant), patch.object(
+                collect_calls, "post", return_value=(None, "fake", 0)
+            ) as post:
+                collect_calls.run_worksheet_job(job, snapshot, "http://unused")
+                sent = post.call_args.args[2]["messages"][0]["content"]
+                self.assertNotIn("[END OF AKASH'S ORIGINAL PROMPT", sent)
+
+    def test_examples_require_a_slow_car_in_a_destination_lane(self):
+        def snapshot(name, *cars):
+            return {"id": name, "seed": 0, "split": "train", "observation": {
+                "state": {"player_states": 2, "car_states": cars},
+            }}
+
+        fast_collision = (3, -24, "right", 24, 23)
+        unrelated_slow = (8, 3, "right", 3, 11)
+        relevant_slow = (2, 3, "right", 3, 11)
+        unsafe = snapshot("unsafe", fast_collision, unrelated_slow)
+        slow = snapshot("slow", relevant_slow)
+        other = snapshot("other")
+        with self.assertRaisesRegex(ValueError, "slow car in a destination lane"):
+            pick_examples([unsafe, other], n=2)
+        with self.assertRaisesRegex(ValueError, "both"):
+            pick_examples([unsafe, slow], n=1)
+        examples = pick_examples([unsafe, slow, other], n=2)
+        self.assertTrue(examples[0].startswith("TRAIN example unsafe "))
+        self.assertTrue(examples[1].startswith("TRAIN example slow "))
+        both = snapshot("both", fast_collision, relevant_slow)
+        self.assertTrue(pick_examples([unsafe, slow, both], n=1)[0].startswith("TRAIN example both "))
 
     def test_examples_are_deterministic_and_reject_any_non_train_row(self):
         examples = pick_examples(self.train, n=3, seed=0)

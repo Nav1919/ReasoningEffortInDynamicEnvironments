@@ -1,6 +1,6 @@
 """Build worksheet prompts. Import build_prompt(observation, mode, examples=None).
 Inputs: an observation, worksheet/thinking mode, and optional rendered examples.
-Output: the original actor prompt followed by the worksheet instructions.
+Output: the actor prompt with its reply instructions replaced by the worksheet.
 """
 
 from pathlib import Path
@@ -15,6 +15,8 @@ def build_prompt(observation, mode, examples=None):
     if mode not in ("worksheet", "thinking"):
         raise ValueError(f"Unknown worksheet mode: {mode}")
     original = build_actor_prompt(observation, thinking=(mode == "thinking"))
+    # The actor appends one final paragraph of reply rules in either mode.
+    original = original.rsplit("\n\n", 1)[0]
     mode_text = (
         "You may think freely in the thinking trace. End your visible answer with the four-line worksheet block."
         if mode == "thinking" else

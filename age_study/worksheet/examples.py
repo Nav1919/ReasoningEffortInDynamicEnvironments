@@ -1,6 +1,6 @@
 """Render worked examples. Import pick_examples(snapshots, n=3, seed=0).
 Input: TRAIN snapshots only, example count, and sampling seed.
-Output: rendered example strings, including an unsafe U example.
+Output: rendered examples covering an unsafe U and a slow car in a move's lane.
 """
 
 import json
@@ -25,6 +25,12 @@ def render_worksheet(worksheet):
     return "\n".join([*lines, f"Answer: {answer}"])
 
 
+def _shows_slow_car(snapshot, worksheet):
+    lanes = {move["lane"] for move in worksheet.values()} - {9}
+    return any(lane in lanes and head is not None and speed <= 12
+               for lane, head, _, speed, _ in snapshot["observation"]["state"]["car_states"])
+
+
 def pick_examples(snapshots, n=3, seed=0):
     snapshots = list(snapshots)
     if any(snapshot["split"] != "train" for snapshot in snapshots):
@@ -35,9 +41,20 @@ def pick_examples(snapshots, n=3, seed=0):
     unsafe = [index for index, truth in enumerate(worksheets) if truth["U"]["safety"] == "UNSAFE"]
     if not unsafe:
         raise ValueError("Worked examples require at least one TRAIN snapshot with U UNSAFE.")
+    slow = [index for index, (snapshot, truth) in enumerate(zip(snapshots, worksheets))
+            if _shows_slow_car(snapshot, truth)]
+    if not slow:
+        raise ValueError("Worked examples require a TRAIN snapshot with a slow car in a destination lane.")
     rng = random.Random(seed)
-    chosen = rng.choice(unsafe)
-    indices = [chosen, *rng.sample([i for i in range(len(snapshots)) if i != chosen], n - 1)]
+    if n == 1:
+        unsafe = [index for index in unsafe if index in slow]
+        if not unsafe:
+            raise ValueError("A single worked example must show both U UNSAFE and a slow car.")
+    indices = [rng.choice(unsafe)]
+    if indices[0] not in slow:
+        indices.append(rng.choice(slow))
+    remaining = [index for index in range(len(snapshots)) if index not in indices]
+    indices.extend(rng.sample(remaining, n - len(indices)))
     blocks = []
     for index in indices:
         snapshot = snapshots[index]
