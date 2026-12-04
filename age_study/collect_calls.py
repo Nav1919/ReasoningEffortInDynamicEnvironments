@@ -18,12 +18,19 @@ import random
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from hashlib import sha256
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from age_study.common import INTERRUPT_CUTS, parse_action
 
+from age_study.worksheet.examples import pick_examples
+from age_study.worksheet.parse import parse_worksheet
+from age_study.worksheet.prompts import build_prompt as build_worksheet_prompt
+
+WORKSHEET_VARIANTS = ("worksheet", "worksheet_examples", "thinking", "thinking_examples")
+WORKSHEET_MAX_TOKENS = 512
 MODEL = "Qwen/Qwen3-8B"
 TEMPERATURE, TOP_P = 0.6, 0.95       # same sampling for both modes
 FAST_MAX_TOKENS = 16
@@ -138,7 +145,10 @@ def run_interrupt_job(job, snap, base_url):
 
 def load_jsonl(path):
     p = Path(path)
-    return [json.loads(l) for l in p.open()] if p.exists() else []
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8") as source:
+        return [json.loads(line) for line in source]
 
 
 def execute(jobs, snaps, out, fn, base_url, workers):
@@ -158,9 +168,42 @@ def execute(jobs, snaps, out, fn, base_url, workers):
                 print(f"  {n}/{len(todo)}  {time.time()-t0:.0f}s", flush=True)
 
 
+def worksheet_job(snapshot, variant, train, seed=7):
+    mode, _, use_examples = variant.partition("_")
+    examples = None
+    if use_examples:
+        examples = pick_examples(row for row in train if row["id"] != snapshot["id"])
+    prompt = build_worksheet_prompt(snapshot["observation"], mode, examples)
+    digest = sha256(prompt.encode("utf-8")).hexdigest()
+    return dict(key=f"{snapshot['id']}|{variant}|{seed}|{digest}", id=snapshot["id"],
+                split=snapshot["split"], variant=variant, seed=seed,
+                prompt=prompt, prompt_sha256=digest)
+
+
+def run_worksheet_job(job, _snap, base_url):
+    thinking = job["variant"].startswith("thinking")
+    max_tokens = DELIB_MAX_TOKENS if thinking else WORKSHEET_MAX_TOKENS
+    resp, error, latency = chat(base_url, job["prompt"], thinking, max_tokens, job["seed"])
+    choice = ((resp or {}).get("choices") or [{}])[0]
+    message = choice.get("message") or {}
+    reasoning, content = split_reply(message)
+    usage = (resp or {}).get("usage") or {}
+    token_details = usage.get("completion_tokens_details") or {}
+    return dict(job, error=error, latency_s=latency, model=MODEL,
+                enable_thinking=thinking, max_tokens=max_tokens,
+                temperature=TEMPERATURE, top_p=TOP_P,
+                raw_content=message.get("content"),
+                raw_reasoning=message.get("reasoning_content") or message.get("reasoning"),
+                content=content, reasoning=reasoning, parse=parse_worksheet(content),
+                finish_reason=choice.get("finish_reason"),
+                prompt_tokens=usage.get("prompt_tokens"),
+                completion_tokens=usage.get("completion_tokens"),
+                reasoning_tokens=token_details.get("reasoning_tokens"))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["pairs", "interrupts"])
+    ap.add_argument("phase", choices=["pairs", "interrupts", "worksheet"])
     ap.add_argument("--snapshots", default="age_study/data/snapshots.jsonl")
     ap.add_argument("--calls", default="age_study/data/calls.jsonl")
     ap.add_argument("--out", required=True)
@@ -168,12 +211,31 @@ def main():
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--limit", type=int, default=None, help="pilot: first N snapshots only")
     ap.add_argument("--seed", type=int, default=473)
+    ap.add_argument("--variant", choices=WORKSHEET_VARIANTS)
+    ap.add_argument("--split", choices=("train", "val", "test"), default="test")
     args = ap.parse_args()
+    if args.phase == "worksheet":
+        if args.variant is None:
+            ap.error("worksheet phase requires --variant")
+        output = Path(args.out)
+        reserved = {"calls.jsonl", "interrupts.jsonl"}
+        if output.name.lower() in reserved or output.resolve().name.lower() in reserved:
+            ap.error("worksheet output cannot use calls.jsonl or interrupts.jsonl")
 
     snaps = {s["id"]: s for s in load_jsonl(args.snapshots)}
     ids = list(snaps)[: args.limit] if args.limit else list(snaps)
     rng = random.Random(args.seed)
-    if args.phase == "pairs":
+    if args.phase == "worksheet":
+        train = [snap for snap in snaps.values() if snap["split"] == "train"]
+        selected = [snap for snap in snaps.values() if snap["split"] == args.split]
+        if args.limit is not None:
+            selected = selected[:args.limit]
+        if not selected:
+            ap.error(f"no {args.split} snapshots selected")
+        jobs = [worksheet_job(snap, args.variant, train) for snap in selected]
+        rng.shuffle(jobs)
+        execute(jobs, snaps, args.out, run_worksheet_job, args.base_url, args.workers)
+    elif args.phase == "pairs":
         repeat_ids = set(rng.sample(ids, max(1, int(len(ids) * REPEAT_FRACTION))))
         jobs = []
         for sid in ids:
