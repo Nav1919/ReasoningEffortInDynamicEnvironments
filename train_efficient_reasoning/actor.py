@@ -1,7 +1,7 @@
 """
 Non-thinking Qwen actor.
 
-Import Actor(model="qwen3:8b"); call act(observation, revealed_reasoning).
+Import Actor(model="qwen3:4b"); call act(observation, revealed_reasoning).
 Returns U/D/S; last_result retains the exact request/response and usage.
 Only the model name and optional test transport are injectable, not prompts.
 Tests: python -m unittest train_efficient_reasoning.tests.test_baselines -v.
@@ -11,7 +11,7 @@ from decision_model_experiments.experiment_runner import build_actor_context
 from decision_model_experiments.models import ModelClient, ModelConfig, parse_action
 
 
-DEFAULT_MODEL = "qwen3:8b"
+DEFAULT_MODEL = "qwen3:4b"
 MODEL_SEED = 0
 NUM_CTX = 16384
 TEMPERATURE = 0.6

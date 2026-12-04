@@ -1,6 +1,6 @@
 """Reasoning Qwen advisor with a frozen, cutoff-independent prompt.
 
-Import Advisor(model="qwen3:8b"); call think(observation) for thinking plus
+Import Advisor(model="qwen3:4b"); call think(observation) for thinking plus
 final content. No move is executed here. last_result retains full evidence,
 including truncated or failed generations. The runner owns trace revelation.
 Tests: python -m unittest train_efficient_reasoning.tests.test_baselines -v.

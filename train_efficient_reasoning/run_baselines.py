@@ -1,7 +1,7 @@
 """Run the 6-cutoff x 5-map baseline grid, one episode at a time.
 
 CLI: python -m train_efficient_reasoning.run_baselines --output-dir NEW_DIR
-     --reasoner-model qwen3:8b --actor-model qwen3:8b
+     --reasoner-model qwen3:4b --actor-model qwen3:4b
 Inputs: installed models and output folder. Outputs: frozen manifest, summary.csv,
 30 clearly named replay-compatible .json.gz trajectories, and per-job stdout.
 Each episode is run_experiment in this process. --resume continues missing jobs;
@@ -26,7 +26,7 @@ from train_efficient_reasoning.run_single_experiment import (
 )
 
 
-CUTOFFS = (256, 128, 64, 32, 16, 8)
+CUTOFFS = (8, 16, 32, 64, 128, 256)
 SEEDS = (0, 1, 2, 3, 4)
 PLANNED = len(CUTOFFS) * len(SEEDS)
 FIELDS = ("seed", "actual_seed", "time_pressure", "status", "t", "turns", "success",
