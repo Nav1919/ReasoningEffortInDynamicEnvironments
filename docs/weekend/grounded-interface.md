@@ -47,3 +47,18 @@ remaining shared 1200-second reservation, zero paid inference. Development start
 only; validation/held-out starts remain untouched. Stop after the frozen gate
 and bounded live batch, preserving negative results for human review. No merge.
 Implementation and analysis assisted by Codex at the owner's request.
+
+The first frozen grounded trial retained the one-letter output contract. Its
+fresh-state check failed in quick mode (fatal U); native deliberate mode chose S.
+The gate correctly skipped all live cells. Preserve that attempted repair.
+
+The next opt-in condition, `response_contract: assess_then_act_v1`, asks the
+model to generate three short arrays of predicted next-turn occupied cells and
+then its action. Both native modes use the same schema and prompt. The model
+computes those arrays; code supplies no future cells or action labels. The parser
+checks structure and retains even an inconsistent action. The static diagnostic
+also checks the model's collision predictions against post-call simulator
+references. Live execution never replaces the model's choice using those
+references. This tests whether explicit public computation helps a native
+thinking-off model whose single-letter answers repeatedly failed the gate.
+Record its extra generation time and tokens as policy cost.

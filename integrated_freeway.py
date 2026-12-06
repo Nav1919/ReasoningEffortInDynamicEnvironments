@@ -69,6 +69,9 @@ def validate_protocol(protocol):
     if not re.fullmatch('[0-9a-f]{64}', model_digest.removeprefix('sha256:')):
         raise ValueError('A full served-model digest is required')
     common = reference['common_settings']
+    contract=common.get('response_contract','single_action')
+    if contract not in ('single_action','assess_then_act_v1'):raise ValueError('Unknown response contract')
+    if contract!='single_action' and common['prompt']!='source_grounded':raise ValueError('Decision table requires grounded observations')
     if reference['environment'] != {'name': 'Freeway-v0', 'difficulty': {'variant': 'native-default'}}:
         raise ValueError('This adapter supports only the unmodified Freeway-v0 environment')
     pressure = reference['pressure']
@@ -249,6 +252,11 @@ class IntegratedAdapter:
                 self.manifest['pressure']['value'], common['prompt'], common['board'],
                 [row for row in self.feedback if row['turn']<=selected['source_turn']])}],
             'options': copy.deepcopy(common['model_options'])}
+        if common.get('response_contract')=='assess_then_act_v1':
+            from freeway_decision import SCHEMA,instruction
+            payload['format']=copy.deepcopy(SCHEMA)
+            payload['messages'][0]['content']=payload['messages'][0]['content'].replace(
+                'Return only U, D, or S.',instruction())
         return observation, self.times[selected['source_turn']], payload, {
             'policy': policy, 'selected_mode': mode, 'refresh_requested': refreshed,
             'source_turn': selected['source_turn'], 'current_turn': turn,
@@ -354,7 +362,8 @@ def fresh_state_checks(protocol,client,output,frozen):
             try:response=client.post('chat',payload)
             except Exception as exc:error=type(exc).__name__+': '+str(exc)
             elapsed=time.monotonic()-started
-            chosen=parse_action(response,error)
+            contract=manifest['common_settings'].get('response_contract','single_action')
+            chosen=parse_action(response,error,contract)
             # Compute reference outcomes only AFTER the call; they are not in its payload.
             outcomes={}
             for action in 'UDS':
@@ -365,6 +374,15 @@ def fresh_state_checks(protocol,client,output,frozen):
                 counterfactuals_for_analysis_only=outcomes,
                 passed=chosen is not None and (not outcomes[chosen]['collision'] or
                     all(o['collision'] for o in outcomes.values())))
+            if contract=='assess_then_act_v1':
+                from freeway_decision import parse
+                table=parse((response or {}).get('message',{}).get('content',''))
+                predictions=None if table is None else {
+                    action:0 in table[key] for action,key in [('U','up_next_cells'),('S','stay_next_cells'),('D','down_next_cells')]}
+                row['model_predicted_collisions']=predictions
+                row['assessment_correct']=predictions is not None and all(
+                    predictions[a]==outcomes[a]['collision'] for a in 'UDS')
+                row['passed']=row['passed'] and row['assessment_correct']
             save(output/f'static-{index}-{mode}.json',row);rows.append(row)
     return {'passed':all(row['passed'] for row in rows),'checks':rows,
         'scope':'Development comprehension only; simulator reference labels were never supplied to the model.'}
@@ -415,6 +433,7 @@ def run_protocol(protocol, output, endpoint):
                 thinking='on' if mode == 'deliberate' else 'off', tick_seconds=manifest['pressure']['value'],
                 prompt=common['prompt'], board=common['board'], probe_delay=None,
                 log_path=str(output / name), skip_warmup=True, max_steps=protocol['limits']['max_steps'])
+            args.response_contract=common.get('response_contract','single_action')
             start=time.monotonic();episode=None;error=''
             try:
                 episode,_=run_episode(args, client=client, adapter=IntegratedAdapter(manifest, frozen))

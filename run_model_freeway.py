@@ -132,10 +132,15 @@ def request_action(payload, probe_delay, requester=None):
     return response, error, started, finished
 
 
-def parse_action(response, error=None):
+def parse_action(response, error=None, contract='single_action'):
     # Accept only a completed response containing one action, ignoring case
     # and surrounding whitespace. Never extract actions from prose or thinking.
     content = (response or {}).get("message", {}).get("content", "")
+    if contract=='assess_then_act_v1':
+        from freeway_decision import parse
+        decision=parse(content) if error is None and (response or {}).get('done_reason')=='stop' else None
+        return decision['action'] if decision else None
+    if contract!='single_action':raise ValueError('Unknown response contract')
     action = content.strip().upper()
     valid = (error is None and (response or {}).get("done_reason") == "stop"
              and action in {"U", "D", "S"})
@@ -242,7 +247,7 @@ def run_episode(args, *, client=None, adapter=None):
     def collect_response():
         # collect a completed response without changing the environment
         response, request_error, started, finished = pending.result()
-        parsed = parse_action(response, request_error)
+        parsed = parse_action(response, request_error, getattr(args,'response_contract','single_action'))
         valid = parsed is not None
         decision.update({
             "response": response,

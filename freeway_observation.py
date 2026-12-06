@@ -52,6 +52,10 @@ def prompt(observation,tick_seconds,feedback=()):
     snapshot=decode(observation)
     # A delayed view must never receive later transition feedback.
     past=[copy.deepcopy(row) for row in feedback if row['turn']<=snapshot['turn']][-8:]
+    columns=('lane_y','head_cell','direction','cells_per_move','move_period_turns',
+             'turns_until_move','length_cells','occupied_cells')
+    table=' | '.join(columns)+'\n'+'\n'.join(
+        ' | '.join(str(car[key]) for key in columns) for car in snapshot['cars'])
     return (
         'Play Freeway. Choose U (player_y + 1), D (player_y - 1), or S (stay). '
         'Reach player_y=9 from 0 within 100 turns. The player is at horizontal cell 0. '
@@ -71,5 +75,6 @@ def prompt(observation,tick_seconds,feedback=()):
         'Evaluate the candidate destination lanes after the car update; make progress when safe. '
         f'The world advances approximately every {tick_seconds} seconds and applies S while you think. '
         'These are snapshot facts, not a prediction of the state when your answer arrives. '
-        'Return only U, D, or S.\n\nSnapshot:\n'+json.dumps(snapshot)+
+        'Return only U, D, or S.\n\nSnapshot: turn='+str(snapshot['turn'])+
+        ', player_y='+str(snapshot['player_y'])+'\nCars (one row per car):\n'+table+
         '\nRecent actual transitions (past only):\n'+json.dumps(past))
