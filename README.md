@@ -215,6 +215,8 @@ separately from decision latency. A completed episode is not necessarily a cross
 | `freshness_audit.py` | Read-only observation-age/traffic-change audit; `test_freshness_audit.py`; [definition and usage](docs/weekend/freshness-audit.md) |
 | `observation_history.py` | Standalone exact-turn current/older snapshots; bounded no-model demo; [usage and checks](docs/weekend/observation-history.md) |
 | `test_observation_history.py` | Snapshot isolation, failure, episode/terminal and real simulator tests: `python -m unittest test_observation_history -v` |
+| `evaluation_audit.py` | Proposed read-only held-out completeness gate; [interface and limits](docs/weekend/evaluation-audit.md); `test_evaluation_audit.py` |
+| `test_evaluation_audit.py` | Synthetic digest, split, coverage, provenance and CLI corruption checks; `python -m unittest test_evaluation_audit -v` |
 | `test_evidence_integrity.py` | Saved-file checksums and rejection of damaged replay records |
 | `paired_comparison.py` | Strict offline JSON/CSV matched-mode analysis; [schema and usage](docs/weekend/paired-comparison.md); `test_paired_comparison.py` (synthetic tests only) |
 | `test_paired_comparison.py` | Matching, failure/coverage, metric and CLI checks: `python -m unittest test_paired_comparison -v` |
