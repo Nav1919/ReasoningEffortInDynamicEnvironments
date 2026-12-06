@@ -107,7 +107,7 @@ def build_prompt(observation, tick_seconds, strategy="original", board="full"):
     return prompt
 
 
-def request_action(payload, probe_delay):
+def request_action(payload, probe_delay, requester=None):
     # this function runs in a worker thread
     # only the main thread touches the environment
     started = time.perf_counter()
@@ -118,7 +118,7 @@ def request_action(payload, probe_delay):
             time.sleep(probe_delay)
             response = {"message": {"content": "U"}, "done_reason": "stop"}
         else:
-            response = post_json("chat", payload)
+            response = (requester or post_json)("chat", payload)
         error = None
     except Exception as exception:
         # a failed model request shouldn't stop the game clock
@@ -173,28 +173,35 @@ def main():
     ):
         parser.error("tick seconds must be positive; probe delay cannot be negative")
 
+    return run_episode(args)
+
+
+def run_episode(args, *, client=None, adapter=None):
+    """Existing asynchronous runner with optional explicit experiment adapters."""
+    post = client.post if client else post_json
     # record the actual model metadata before starting the game clock
     # fail here if Ollama isn't running or the requested model is missing
     # the delayed scripted probe doesn't need Ollama
     model_metadata = None
     if args.probe_delay is None:
-        model_metadata = post_json("show", {"model": args.model})
+        model_metadata = post("show", {"model": args.model})
 
     # Warm up before the clock starts and preserve this request separately.
     # Warm-up latency is never included in episode decision latency.
     warmup = None
-    if args.probe_delay is None:
+    if args.probe_delay is None and not getattr(args, "skip_warmup", False):
         payload = {"model": args.model, "messages": [{"role": "user",
                    "content": "Return only S."}], "think": False,
                    "stream": False, "keep_alive": "5m"}
-        response, warm_error, start, finish = request_action(payload, None)
+        response, warm_error, start, finish = request_action(payload, None, post)
         warmup = {"request": payload, "response": response, "error": warm_error,
                   "latency_seconds": finish - start}
 
     env, real_seed, _ = realtimegym.make("Freeway-v0", seed=args.seed, render=False)
     observation, done = env.reset()
     log_directory = Path(__file__).resolve().parent / "logs"
-    log_directory.mkdir(exist_ok=True)
+    if not args.log_path:
+        log_directory.mkdir(exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     log_path = log_directory / f"model_freeway_{timestamp}.json"
     if args.log_path:
@@ -223,6 +230,9 @@ def main():
     ready = None
     collisions = 0
     started_episode = time.perf_counter()
+    if adapter:
+        adapter.observe(observation, int(env.game_turn), 0.0, False)
+        episode["integration"] = adapter.metadata
     next_tick = started_episode + args.tick_seconds
     error = None
 
@@ -265,23 +275,28 @@ def main():
         )
 
     try:
-        while not done:
-            if pending is None and ready is None:
+        while not done and len(episode["steps"]) < getattr(args, "max_steps", 100) and not (client and client.failed):
+            if pending is None and ready is None and (not adapter or adapter.can_submit(int(env.game_turn))):
                 # freeze a copy of the state the model actually receives
                 # later turns won't silently change this saved observation
                 observed_seconds = time.perf_counter() - started_episode
                 snapshot = copy.deepcopy(observation)
-                payload = build_request(snapshot, args)
+                route = {}
+                if adapter:
+                    snapshot, observed_seconds, payload, route = adapter.prepare(int(env.game_turn), observed_seconds)
+                else:
+                    payload = build_request(snapshot, args)
                 decision = {
                     "id": len(episode["decisions"]),
-                    "observed_turn": int(env.game_turn),
+                    "observed_turn": int(snapshot.get("game_turn", env.game_turn)),
                     "observation": snapshot,
+                    "routing": route,
                     "observed_seconds": observed_seconds,
                     "request": payload,
                     "submitted_seconds": time.perf_counter() - started_episode,
                 }
                 episode["decisions"].append(decision)
-                pending = worker.submit(request_action, payload, args.probe_delay)
+                pending = worker.submit(request_action, payload, args.probe_delay, post)
 
             if pending is not None and pending.done():
                 collect_response()
@@ -318,6 +333,8 @@ def main():
                 previous_score = float(env.reward)
                 observation, done, score, collided = env.step(action)
                 collisions += int(collided)
+                if adapter:
+                    adapter.observe(observation, int(env.game_turn), now - started_episode, bool(done))
                 episode["steps"].append({
                     "turn": int(env.game_turn),
                     "elapsed_seconds": now - started_episode,
@@ -335,6 +352,12 @@ def main():
                     "collision": bool(collided),
                     "done": bool(done),
                 })
+                if adapter:
+                    # Preserve partial transitions even if the host kills a run.
+                    checkpoint = log_path.with_suffix(log_path.suffix + '.partial')
+                    temporary = checkpoint.with_suffix(checkpoint.suffix + '.tmp')
+                    temporary.write_text(json.dumps(episode, default=convert_scalar), encoding='utf-8')
+                    temporary.replace(checkpoint)
                 print(
                     f"Turn {env.game_turn:3d} | {action} | {source} | "
                     f"Score {score} | Collision {collided}",
@@ -398,6 +421,7 @@ def main():
             worker.shutdown(wait=True)
 
     env.summary()
+    return episode, log_path
 
 
 if __name__ == "__main__":
