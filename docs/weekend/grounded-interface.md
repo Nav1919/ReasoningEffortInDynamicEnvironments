@@ -75,3 +75,23 @@ action remain model-generated. Record this information restriction and teaching
 condition separately from the full-view trials; it is not a controlled ablation
 of feedback alone. The same fresh-state gate applies, with no further automatic
 prompt attempts if readiness fails. All attempted protocols remain preserved.
+
+The local-view trial also failed the quick-mode check. Deliberate selected the
+safe S action but misclassified the D candidate. All three repairs therefore
+retained the live cells as missing, with no additional prompt search. These are
+observations on one selected development state, not a global model-capability
+claim. A separate observation-only positive control crossed starts 0 and 1 in
+13/11 turns with scores 87/89 and no collisions. Those are algorithmic control
+results, not LLM performance; the experimental adapter does not use that policy.
+
+`calibrate_freeway_clock.py` reuses the first grounded frozen-state calls with
+the existing age-study rates/ages and evaluator. It reports a retrospective
+development calibration, preserving raw-source hashes and native request
+controls. On the selected fresh state the deliberate action gains two lanes at
+4000 tokens per turn; its advantage reverses with age or faster updates. This
+single-state illustration is not a new held-out result. It uses a common
+simulator-reference continuation and is not an online whole-policy episode.
+The grounded prompt also differs from the official actor prompt, so these data
+must remain outside the official age-study dataset. The next research decision
+is a separately approved pilot using the existing actor prompt and token-clock
+grid, with all invalid and negative outcomes retained.
