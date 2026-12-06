@@ -58,8 +58,9 @@ def validate_protocol(protocol):
     if len(order) != len(expected) or set(order) != expected:
         raise ValueError('Ordered batch must contain each planned development cell exactly once')
     budget = protocol['limits']
+    gpu = protocol.get('required_accelerator') == 'nvidia-gpu'
     for name, low, high in [('batch_seconds', 1, 1200), ('request_seconds', 1, 180),
-                            ('max_requests', 1, 128), ('max_steps', 1, 100)]:
+                            ('max_requests', 1, 401 if gpu else 128), ('max_steps', 1, 100)]:
         if type(budget[name]) is not int or not low <= budget[name] <= high:
             raise ValueError('Invalid resource limit: ' + name)
     if protocol['spending_cap_usd'] != 0 or protocol['held_out_authorized'] is not False:
@@ -90,7 +91,6 @@ def validate_protocol(protocol):
     for key in ('num_predict', 'num_ctx', 'seed'):
         if type(options[key]) is not int:
             raise ValueError('Explicit integer model option required: ' + key)
-    gpu = protocol.get('required_accelerator') == 'nvidia-gpu'
     if protocol.get('required_accelerator') not in (None, 'nvidia-gpu'):
         raise ValueError('Unsupported accelerator requirement')
     token_limit, context_limit = (8192, 16384) if gpu else (2048, 4096)

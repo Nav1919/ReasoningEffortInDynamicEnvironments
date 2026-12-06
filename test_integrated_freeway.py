@@ -38,7 +38,10 @@ class Boundaries(unittest.TestCase):
         for m in p['manifests']:
             m['common_settings']['model_options'].update(num_predict=8192,num_ctx=16384)
         with self.assertRaises(ValueError):validate_protocol(p)
-        p['required_accelerator']='nvidia-gpu';validate_protocol(p)
+        p['required_accelerator']='nvidia-gpu';p['limits']['max_requests']=401;validate_protocol(p)
+        p['limits']['max_requests']=402
+        with self.assertRaises(ValueError):validate_protocol(p)
+        p['limits']['max_requests']=401
         for running in ({'models':[]},{'models':[{'name':'qwen3:8b','size':100,'size_vram':0}]},
                         {'models':[{'name':'qwen3:8b','size':100,'size_vram':89}]}):
             with self.assertRaises(ValueError):require_gpu(p,running)
