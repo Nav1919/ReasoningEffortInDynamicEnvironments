@@ -62,3 +62,16 @@ references. Live execution never replaces the model's choice using those
 references. This tests whether explicit public computation helps a native
 thinking-off model whose single-letter answers repeatedly failed the gate.
 Record its extra generation time and tokens as policy cost.
+
+The full-table assessment trial also failed quick-mode readiness: it copied
+current cells from all lanes into each candidate prediction. Native deliberate
+mode predicted the immediate collision correctly and chose S. Its roughly
+two-minute response reinforces the live-clock limitation. No live cells ran.
+
+The final development variant, `source_grounded_local`, groups current cars by
+the U/S/D destination lanes and supplies two explicitly synthetic arithmetic
+examples. It removes distant lanes from the model view. Future cells and the
+action remain model-generated. Record this information restriction and teaching
+condition separately from the full-view trials; it is not a controlled ablation
+of feedback alone. The same fresh-state gate applies, with no further automatic
+prompt attempts if readiness fails. All attempted protocols remain preserved.

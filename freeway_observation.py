@@ -48,7 +48,7 @@ def decode(observation):
         'player_y':integer(observation['state']['player_states']),'cars':cars}
 
 
-def prompt(observation,tick_seconds,feedback=()):
+def prompt(observation,tick_seconds,feedback=(),local=False):
     snapshot=decode(observation)
     # A delayed view must never receive later transition feedback.
     past=[copy.deepcopy(row) for row in feedback if row['turn']<=snapshot['turn']][-8:]
@@ -56,6 +56,18 @@ def prompt(observation,tick_seconds,feedback=()):
              'turns_until_move','length_cells','occupied_cells')
     table=' | '.join(columns)+'\n'+'\n'.join(
         ' | '.join(str(car[key]) for key in columns) for car in snapshot['cars'])
+    if local:
+        groups=[]
+        for action,lane in [('U',min(9,snapshot['player_y']+1)),('S',snapshot['player_y']),('D',max(0,snapshot['player_y']-1))]:
+            groups.append(action+' destination_y='+str(lane)+'; CURRENT cars only:\n'+
+                ' | '.join(columns[1:])+'\n'+
+                ('\n'.join(' | '.join(str(car[key]) for key in columns[1:])
+                    for car in snapshot['cars'] if car['lane_y']==lane) or '(no cars)'))
+        table='\n\n'.join(groups)
+        table+=('\nSynthetic rule examples, unrelated to the current traffic: '
+            'a single-cell right-moving car at head -1, step 1, countdown 1 moves to cell 0; '
+            'a left-moving length-2 car at head 2, step 1, countdown 1 occupies [1,2] after moving. '
+            'Compute each candidate using ONLY its own listed current cars. These examples are not current-state answers.')
     return (
         'Play Freeway. Choose U (player_y + 1), D (player_y - 1), or S (stay). '
         'Reach player_y=9 from 0 within 100 turns. The player is at horizontal cell 0. '

@@ -7,6 +7,16 @@ from freeway_observation import decode,prompt
 
 
 class GroundedObservation(unittest.TestCase):
+    def test_candidate_groups_contain_only_current_destination_lanes(self):
+        env,_,_=realtimegym.make('Freeway-v0',seed=0,render=False);obs,_=env.reset()
+        for _ in range(3):obs,_,_,_=env.step('U')
+        text=prompt(obs,1,local=True)
+        up=text.split('U destination_y=4; CURRENT cars only:\n')[1].split('\n\nS destination_y=3')[0]
+        self.assertIn('-1 | right | 1 | 1 | 1 | 1 | [-1]',up)
+        self.assertNotIn('left',up)
+        self.assertNotIn('next_cells',up)
+        self.assertIn('Synthetic rule examples',text)
+
     def test_public_decoding_matches_actual_cells_and_timers(self):
         seen=set()
         for seed in (0,1,2,3):

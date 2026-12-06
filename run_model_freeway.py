@@ -39,9 +39,9 @@ def post_json(endpoint, payload):
 
 
 def build_prompt(observation, tick_seconds, strategy="original", board="full", feedback=()):
-    if strategy == 'source_grounded':
+    if strategy in ('source_grounded','source_grounded_local'):
         from freeway_observation import prompt
-        return prompt(observation, tick_seconds, feedback)
+        return prompt(observation, tick_seconds, feedback, local=strategy=='source_grounded_local')
     # explain the structured state using the benchmark's coordinate system
     # x=0 is the player's column; y=0 is the start and y=9 is the goal
     # this snapshot won't update while the model generates its response
@@ -168,7 +168,7 @@ def main():
     parser.add_argument("--model-seed", type=int, default=0)
     parser.add_argument("--model", default="qwen3:4b-q4_K_M")
     parser.add_argument("--probe-delay", type=float, default=None)
-    parser.add_argument("--prompt", choices=["original", "progress", "progress_source", "source_grounded"], default="original")
+    parser.add_argument("--prompt", choices=["original", "progress", "progress_source", "source_grounded", "source_grounded_local"], default="original")
     parser.add_argument("--board", choices=["full", "structured"], default="full")
     # A study can choose the output name without parsing console messages.
     # Refuse an existing file so a rerun cannot overwrite earlier evidence.

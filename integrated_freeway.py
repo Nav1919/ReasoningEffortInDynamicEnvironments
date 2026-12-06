@@ -71,7 +71,7 @@ def validate_protocol(protocol):
     common = reference['common_settings']
     contract=common.get('response_contract','single_action')
     if contract not in ('single_action','assess_then_act_v1'):raise ValueError('Unknown response contract')
-    if contract!='single_action' and common['prompt']!='source_grounded':raise ValueError('Decision table requires grounded observations')
+    if contract!='single_action' and common['prompt'] not in ('source_grounded','source_grounded_local'):raise ValueError('Decision table requires grounded observations')
     if reference['environment'] != {'name': 'Freeway-v0', 'difficulty': {'variant': 'native-default'}}:
         raise ValueError('This adapter supports only the unmodified Freeway-v0 environment')
     pressure = reference['pressure']
@@ -79,7 +79,7 @@ def validate_protocol(protocol):
             or type(pressure['value']) not in (int, float)
             or not math.isfinite(pressure['value']) or not 0.05 <= pressure['value'] <= 5):
         raise ValueError('Explicit bounded wall-clock tick_seconds required')
-    if common['prompt'] not in ('original', 'progress', 'progress_source', 'source_grounded') or common['board'] not in ('full', 'structured'):
+    if common['prompt'] not in ('original', 'progress', 'progress_source', 'source_grounded', 'source_grounded_local') or common['board'] not in ('full', 'structured'):
         raise ValueError('Unsupported prompt or board')
     if common['history_delay_turns'] < 0 or type(common['history_delay_turns']) is not int:
         raise ValueError('Invalid history delay')
@@ -110,7 +110,7 @@ def validate_protocol(protocol):
                 or not isinstance(check['prefix'],str) or len(check['prefix'])>20
                 or any(a not in 'UDS' for a in check['prefix'])):
             raise ValueError('Static checks require development seeds and bounded explicit setup actions')
-    if checks and common['prompt']!='source_grounded':raise ValueError('Static gate requires the grounded observation interface')
+    if checks and common['prompt'] not in ('source_grounded','source_grounded_local'):raise ValueError('Static gate requires the grounded observation interface')
     return protocol
 
 
