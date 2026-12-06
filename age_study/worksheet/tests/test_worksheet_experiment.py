@@ -144,7 +144,8 @@ class WorksheetExperimentTests(unittest.TestCase):
                 payload = post.call_args.args[2]
                 thinking = variant.startswith("thinking")
                 self.assertEqual(payload["chat_template_kwargs"], {"enable_thinking": thinking})
-                self.assertEqual(payload["max_tokens"], 8192 if thinking else 512)
+                self.assertEqual(payload["max_tokens"], (collect_calls.THINKING_BUDGET if variant.startswith("thinking_budget")
+                                                         else 8192 if thinking else 512))
                 self.assertEqual((payload["temperature"], payload["top_p"], payload["seed"]),
                                  (0.6, 0.95, 7))
                 self.assertEqual(record["raw_content"], message["content"])
@@ -189,3 +190,7 @@ class WorksheetExperimentTests(unittest.TestCase):
                 self.assertLess(rows[1]["grade"]["safety_accuracy"], 1)
                 self.assertFalse(rows[2]["grade"]["answer_follows_own_lines"])
                 self.assertFalse(rows[4]["grade"]["format_ok"])
+                self.assertEqual(rows[4]["category"], "malformed")
+                self.assertTrue(rows[4]["retried"])
+                self.assertIn("retried=20.0%", stdout.getvalue())
+                self.assertIn("malformed=1", stdout.getvalue())
