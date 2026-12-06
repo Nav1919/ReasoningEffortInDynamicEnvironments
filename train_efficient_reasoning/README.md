@@ -84,13 +84,17 @@ evaluation, and one run per map does not establish model-output reproducibility.
 The prompts come from the verified 266-reward development run, source commit
 `e6225f649c2ad804e11c8643400b8860c11368b0`. The actor prompt is identical. The
 advisor's cutoff-specific sentence was replaced by “revealed in chunks,” so the
-same observation produces the same prompt at every cutoff. This is a new frozen
+same observation produces the same prompt at every cutoff. The advisor prompt
+also appends the last three executed actions, each with the action, the player
+y it was taken from, and whether that step collided. That section says these
+are past outcomes for what worked and what did not, and that an action letter
+is not good or bad solely because it appears there. This is a new frozen
 baseline version, not a claim that fresh calls will reproduce the earlier 266.
 No prompts are accepted from CLI arguments. Actual expanded prompts are logged.
 
 - Prompt version: `266-brief-cutoff-independent-v1`.
 - Actor template SHA256: `6e0d863d47e9a01a4e206bfa9b84a63eec227bd46faa05d0a59d8acd311e43ae`.
-- Advisor template SHA256: `335d479b24e09d9d4cceea9f66ddecd6241cdb0b65aa6cb93bc3ec91d02a25d1`.
+- Advisor template SHA256: `07ae3119e1ba039f88c18680f57aa7aa6ac5129e03d43c376f0e10f45417491b`.
 - Advisor: thinking on, generation ceiling 8192 native model tokens.
 - Actor: thinking off, ceiling 16 native model tokens; only U/D/S parses.
 - Both: context 16384, temperature 0.6, model sampling seed 0.
@@ -109,8 +113,11 @@ not itself advance this discrete environment.
 - `Actor(model).act(observation, revealed_reasoning="") -> U/D/S`. Model responses,
   prompts, contexts and parse/fallback status remain on the instance. Invalid
   replies use a recorded S fallback; network errors stop an episode with failure.
-- `Advisor(model).think(observation) -> str`. Returns hidden thinking plus final
-  content, including truncated traces. It never executes a move.
+- `Advisor(model).think(observation, action_history=None) -> str`. Returns hidden
+  thinking plus final content, including truncated traces. It never executes a
+  move. `action_history` is the actions already taken; only the last three are
+  written into the prompt. Each entry needs `action`, `y`, and a bool
+  `collision`. The runner fills this from the episode steps.
 - `run_experiment(seed=..., time_pressure=..., log_path=..., reasoner_model=...,
   actor_model=...) -> dict`. Returns `y_max`, `t`, `collisions`, `status`, and
   `episode` (the canonical saved JSON). It does not compute a reward. Injectable

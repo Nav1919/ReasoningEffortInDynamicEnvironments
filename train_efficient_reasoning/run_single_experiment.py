@@ -27,7 +27,9 @@ from decision_model_experiments.models import DEFAULT_HOST, post_json
 from train_efficient_reasoning.actor import (
     Actor, DEFAULT_MODEL, MODEL_SEED, NUM_CTX, TEMPERATURE, TIMEOUT_SECONDS,
 )
-from train_efficient_reasoning.advisor import Advisor, MAX_TOKENS, PROMPT_SHA256 as ADVISOR_HASH
+from train_efficient_reasoning.advisor import (
+    Advisor, HISTORY_LIMIT, MAX_TOKENS, PROMPT_SHA256 as ADVISOR_HASH,
+)
 
 
 def now():
@@ -73,6 +75,18 @@ def fetch_metadata(reasoner_model, actor_model):
                             "show": post_json("show", {"model": model})}
         result[role] = cache[model]
     return result
+
+
+def recent_action_history(steps, limit=HISTORY_LIMIT):
+    """Return the last executed actions as action, y before the action, and collision."""
+    history = []
+    for step in steps[-limit:]:
+        history.append(dict(
+            action=step["action"],
+            y=int(step["observation_before"]["state"]["player_states"]),
+            collision=bool(step["collision"]),
+        ))
+    return history
 
 
 def settings(seed, time_pressure, reasoner_model, actor_model):
@@ -195,7 +209,9 @@ def run_experiment(*, seed, time_pressure, log_path, reasoner_model=DEFAULT_MODE
             phase = "advisor"
             episode["pending_request"] = {"role": phase, "observation": copy.deepcopy(observation)}
             checkpoint()
-            trace = advisor.think(observation)
+            trace = advisor.think(
+                observation, recent_action_history(episode["steps"], HISTORY_LIMIT),
+            )
             generation = asdict(advisor.last_result)
             prefixes = revealed_reasoning_prefixes(trace, time_pressure)
             cycle_id = len(episode["observer_cycles"])

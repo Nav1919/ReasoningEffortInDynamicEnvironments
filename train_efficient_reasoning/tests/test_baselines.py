@@ -68,6 +68,7 @@ class AgentTests(unittest.TestCase):
         for value in ("advice marker", '"player_states": 2', '-17', '3*(100-t) + y_max - 2*n_collisions'):
             self.assertIn(value, prompt)
         self.assertNotIn("REDUNDANT_DRAWING", prompt)
+        self.assertNotIn("Past actions already taken", prompt)
         self.assertEqual(OBS, original)
         self.assertEqual(actor.last_action_source, "actor")
         with self.assertRaises(TypeError):
@@ -91,12 +92,34 @@ class AgentTests(unittest.TestCase):
         self.assertTrue(p["think"])
         self.assertEqual(p["options"]["num_predict"], 8192)
         self.assertIn('"player_states": 2', advisor.last_prompt)
+        self.assertIn("- none", advisor.last_prompt)
+        self.assertNotIn("- action=", advisor.last_prompt)
+        self.assertIn("Do not infer that an action is good or bad solely because it appears in this history.", advisor.last_prompt)
         self.assertNotIn("tokens at a time", advisor.last_prompt)
         self.assertEqual(advisor.last_result.done_reason, "length")
         self.assertEqual(len(ADVISOR_HASH), 64)
-        self.assertEqual(ADVISOR_HASH, "335d479b24e09d9d4cceea9f66ddecd6241cdb0b65aa6cb93bc3ec91d02a25d1")
+        self.assertEqual(ADVISOR_HASH, "07ae3119e1ba039f88c18680f57aa7aa6ac5129e03d43c376f0e10f45417491b")
         with self.assertRaises(TypeError):
             Advisor(prompt="override")
+
+    def test_reasoner_prompt_keeps_three_past_actions_as_outcomes(self):
+        advisor = Advisor(transport=lambda e, p: response("", "lane check", "stop"))
+        history = [
+            {"action": "S", "y": 0, "collision": False},
+            {"action": "U", "y": 0, "collision": False},
+            {"action": "U", "y": 1, "collision": True},
+            {"action": "D", "y": 0, "collision": False},
+        ]
+        self.assertEqual(advisor.think(OBS, history), "lane check")
+        prompt = advisor.last_prompt
+        self.assertLess(prompt.index("Past actions already taken"), prompt.index("Target at most 20 words"))
+        self.assertNotIn("action=S", prompt)
+        for line in ("- action=U, y=0, collision=no", "- action=U, y=1, collision=yes", "- action=D, y=0, collision=no"):
+            self.assertIn(line, prompt)
+        self.assertLess(prompt.index("action=U, y=0"), prompt.index("action=U, y=1"))
+        self.assertLess(prompt.index("action=U, y=1"), prompt.index("action=D, y=0"))
+        with self.assertRaises(ValueError):
+            advisor.think(OBS, [{"action": "U", "y": 0, "collision": "no"}])
 
 
 class EpisodeTests(unittest.TestCase):
@@ -149,6 +172,16 @@ class EpisodeTests(unittest.TestCase):
             self.assertEqual(set(single.outcome(episode)), {"y_max", "t", "collisions"})
             self.assertEqual(episode["pending_request"]["observation"]["state"]["player_states"], 2)
             self.assertIn('"player_states": 2', episode["pending_request"]["prompt"])
+            prompt = episode["pending_request"]["prompt"]
+            self.assertIn("Past actions already taken", prompt)
+            self.assertIn("Do not infer that an action is good or bad solely because it appears in this history.", prompt)
+            for step in episode["steps"]:
+                y = step["observation_before"]["state"]["player_states"]
+                collision = "yes" if step["collision"] else "no"
+                self.assertIn(f"- action={step['action']}, y={y}, collision={collision}", prompt)
+                self.assertNotIn("Past actions already taken", step["actor_result"]["prompt"])
+            self.assertIn("- none", episode["observer_cycles"][0]["generation"]["prompt"])
+            self.assertNotIn("- action=", episode["observer_cycles"][0]["generation"]["prompt"])
             ReplayTrace.verify(episode)
 
     def test_interrupt_preserves_collision_count_and_does_not_rank_partial(self):

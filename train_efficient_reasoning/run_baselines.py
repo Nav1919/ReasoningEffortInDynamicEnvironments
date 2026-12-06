@@ -26,7 +26,7 @@ from train_efficient_reasoning.run_single_experiment import (
 )
 
 
-CUTOFFS = (8, 16, 32, 64, 128, 256)
+CUTOFFS = (256, 128, 64, 32, 16, 8)
 SEEDS = (0, 1, 2, 3, 4)
 PLANNED = len(CUTOFFS) * len(SEEDS)
 FIELDS = ("seed", "actual_seed", "time_pressure", "status", "t", "turns", "success",
