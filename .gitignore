@@ -14,6 +14,9 @@ __pycache__/
 # ignore generated episode logs
 logs/
 
+# generated decision-model suite comparisons
+results/decision_model_suite_*/
+
 # ignore macOS folder metadata
 .DS_Store
 # ignore local agent runtime and isolated checkouts

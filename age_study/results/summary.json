@@ -1,0 +1,312 @@
+{
+ "synthetic_data": false,
+ "report_split": "test",
+ "n_rows": {
+  "train": 1440,
+  "val": 360,
+  "test": 1068
+ },
+ "n_snapshots": {
+  "train": 240,
+  "val": 60,
+  "test": 178
+ },
+ "mean_delib_tokens_train": 3958.75,
+ "paused_control": {
+  "fast": 1.600418410041841,
+  "deliberate": 1.8054393305439331,
+  "diff_ci": [
+   0.20502092050209206,
+   0.08297854103664111,
+   0.3200020920502092
+  ]
+ },
+ "headroom": {
+  "share_rows_modes_differ": 0.6014644351464435,
+  "share_delib_better": 0.151673640167364,
+  "share_fast_better": 0.4497907949790795
+ },
+ "best_fixed_on_val": "always_fast",
+ "timing_heuristic_theta_turns": -1.0,
+ "interrupt_deadline_turns": 1,
+ "age_adds_beyond_rate": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "tree_vs_heuristic": [
+  -0.0009363295880149813,
+  -0.02607258918464965,
+  0.027037904381654324
+ ],
+ "tree_vs_interrupt": [
+  0.2546816479400749,
+  0.10317255768286696,
+  0.43043011716881857
+ ],
+ "policy_table": [
+  {
+   "policy": "always_fast",
+   "utility": 2.265,
+   "collision_rate": 0.6096,
+   "deliberate_share": 0.0,
+   "mean_tokens": 2.0,
+   "diff_vs_best_fixed": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  {
+   "policy": "always_deliberate",
+   "utility": 0.8624,
+   "collision_rate": 0.6845,
+   "deliberate_share": 1.0,
+   "mean_tokens": 3297.2528,
+   "diff_vs_best_fixed": -1.4026,
+   "ci_lo": -1.8568,
+   "ci_hi": -0.9494
+  },
+  {
+   "policy": "difficulty_tree",
+   "utility": 2.264,
+   "collision_rate": 0.6096,
+   "deliberate_share": 0.0618,
+   "mean_tokens": 491.8315,
+   "diff_vs_best_fixed": -0.0009,
+   "ci_lo": -0.025,
+   "ci_hi": 0.0253
+  },
+  {
+   "policy": "timing_heuristic",
+   "utility": 2.265,
+   "collision_rate": 0.6096,
+   "deliberate_share": 0.0,
+   "mean_tokens": 2.0,
+   "diff_vs_best_fixed": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  {
+   "policy": "rate_tree",
+   "utility": 2.264,
+   "collision_rate": 0.6096,
+   "deliberate_share": 0.0618,
+   "mean_tokens": 491.8315,
+   "diff_vs_best_fixed": -0.0009,
+   "ci_lo": -0.0253,
+   "ci_hi": 0.0254
+  },
+  {
+   "policy": "age_only_tree",
+   "utility": 2.264,
+   "collision_rate": 0.6096,
+   "deliberate_share": 0.0618,
+   "mean_tokens": 491.8315,
+   "diff_vs_best_fixed": -0.0009,
+   "ci_lo": -0.0254,
+   "ci_hi": 0.0282
+  },
+  {
+   "policy": "age_aware_tree",
+   "utility": 2.264,
+   "collision_rate": 0.6096,
+   "deliberate_share": 0.0618,
+   "mean_tokens": 491.8315,
+   "diff_vs_best_fixed": -0.0009,
+   "ci_lo": -0.0248,
+   "ci_hi": 0.0254
+  },
+  {
+   "policy": "random_matched",
+   "utility": 2.1759,
+   "collision_rate": 0.6146,
+   "deliberate_share": 0.0618,
+   "mean_tokens": 204.9614,
+   "diff_vs_best_fixed": -0.0891,
+   "ci_lo": -0.1182,
+   "ci_hi": -0.0591
+  },
+  {
+   "policy": "interrupt_deadline",
+   "utility": 2.0094,
+   "collision_rate": 0.6386,
+   "deliberate_share": 1.0,
+   "mean_tokens": 1347.8015,
+   "diff_vs_best_fixed": -0.2556,
+   "ci_lo": -0.4178,
+   "ci_hi": -0.1014
+  },
+  {
+   "policy": "interrupt_oracle",
+   "utility": 2.8165,
+   "collision_rate": 0.5365,
+   "deliberate_share": 0.1564,
+   "mean_tokens": 265.0449,
+   "diff_vs_best_fixed": 0.5515,
+   "ci_lo": 0.3579,
+   "ci_hi": 0.7877
+  },
+  {
+   "policy": "oracle",
+   "utility": 2.5075,
+   "collision_rate": 0.5684,
+   "deliberate_share": 0.0993,
+   "mean_tokens": 367.0758,
+   "diff_vs_best_fixed": 0.2425,
+   "ci_lo": 0.1519,
+   "ci_hi": 0.3568
+  }
+ ],
+ "noisy_rate_utility": {
+  "mean": 2.2640449438202244,
+  "sd": 4.440892098500626e-16,
+  "clean": 2.264044943820225
+ },
+ "conditions": [
+  {
+   "rate": 250,
+   "age": 0,
+   "fast": 3.1348,
+   "deliberate": 0.427,
+   "fast_plus_delay": 0.5449,
+   "delib_delay": 12.6461,
+   "stale_fast": 0.0,
+   "stale_deliberate": 0.1854,
+   "coll_fast": 0.5618,
+   "coll_deliberate": 0.8539,
+   "n": 178,
+   "quality_effect": -0.118,
+   "delay_cost": 2.5899
+  },
+  {
+   "rate": 250,
+   "age": 2,
+   "fast": 3.3202,
+   "deliberate": 0.5,
+   "fast_plus_delay": 0.618,
+   "delib_delay": 12.6461,
+   "stale_fast": 0.1573,
+   "stale_deliberate": 0.1236,
+   "coll_fast": 0.7472,
+   "coll_deliberate": 0.8652,
+   "n": 178,
+   "quality_effect": -0.118,
+   "delay_cost": 2.7022
+  },
+  {
+   "rate": 1000,
+   "age": 0,
+   "fast": 2.3764,
+   "deliberate": 1.1011,
+   "fast_plus_delay": 1.118,
+   "delib_delay": 2.8258,
+   "stale_fast": 0.0,
+   "stale_deliberate": 0.1404,
+   "coll_fast": 0.5112,
+   "coll_deliberate": 0.6124,
+   "n": 178,
+   "quality_effect": -0.0169,
+   "delay_cost": 1.2584
+  },
+  {
+   "rate": 1000,
+   "age": 2,
+   "fast": 1.9382,
+   "deliberate": 0.5843,
+   "fast_plus_delay": 0.6517,
+   "delib_delay": 2.8258,
+   "stale_fast": 0.1573,
+   "stale_deliberate": 0.1011,
+   "coll_fast": 0.7247,
+   "coll_deliberate": 0.7135,
+   "n": 178,
+   "quality_effect": -0.0674,
+   "delay_cost": 1.2865
+  },
+  {
+   "rate": 4000,
+   "age": 0,
+   "fast": 1.8146,
+   "deliberate": 1.9045,
+   "fast_plus_delay": 1.7753,
+   "delib_delay": 0.2921,
+   "stale_fast": 0.0,
+   "stale_deliberate": 0.0281,
+   "coll_fast": 0.427,
+   "coll_deliberate": 0.3708,
+   "n": 178,
+   "quality_effect": 0.1292,
+   "delay_cost": 0.0393
+  },
+  {
+   "rate": 4000,
+   "age": 2,
+   "fast": 1.0056,
+   "deliberate": 0.6573,
+   "fast_plus_delay": 0.7416,
+   "delib_delay": 0.2921,
+   "stale_fast": 0.1573,
+   "stale_deliberate": 0.1742,
+   "coll_fast": 0.6854,
+   "coll_deliberate": 0.691,
+   "n": 178,
+   "quality_effect": -0.0843,
+   "delay_cost": 0.264
+  }
+ ],
+ "repeat_agreement": {
+  "fast": [
+   1.0,
+   47
+  ],
+  "deliberate": [
+   0.8723404255319149,
+   47
+  ]
+ },
+ "fallback_rate": {
+  "fast": 0.0,
+  "deliberate": 0.0
+ },
+ "delib_tokens": {
+  "median": 3158.0,
+  "p90": 6704.6
+ },
+ "latency_s_median": {
+  "fast": 0.21703600883483887,
+  "deliberate": 115.67829871177673
+ },
+ "trees": {
+  "difficulty_tree": {
+   "hp": {
+    "depth": 3,
+    "min_leaf": 10,
+    "margin": 0.25
+   },
+   "text": "|--- is_hard <= 0.50\n|   |--- y <= 7.50\n|   |   |--- n_threats_2turns <= 0.50\n|   |   |   |--- value: [-2.75]\n|   |   |--- n_threats_2turns >  0.50\n|   |   |   |--- value: [-3.22]\n|   |--- y >  7.50\n|   |   |--- n_threats_2turns <= 0.50\n|   |   |   |--- value: [-1.81]\n|   |   |--- n_threats_2turns >  0.50\n|   |   |   |--- value: [-2.43]\n|--- is_hard >  0.50\n|   |--- n_threats_2turns <= 1.50\n|   |   |--- dist_to_goal <= 4.50\n|   |   |   |--- value: [-1.98]\n|   |   |--- dist_to_goal >  4.50\n|   |   |   |--- value: [-0.74]\n|   |--- n_threats_2turns >  1.50\n|   |   |--- n_safe_moves_est <= 0.50\n|   |   |   |--- value: [1.61]\n|   |   |--- n_safe_moves_est >  0.50\n|   |   |   |--- value: [0.05]\n"
+  },
+  "rate_tree": {
+   "hp": {
+    "depth": 3,
+    "min_leaf": 10,
+    "margin": 0.25
+   },
+   "text": "|--- is_hard <= 0.50\n|   |--- exp_delib_delay <= 9.90\n|   |   |--- update_rate <= 0.62\n|   |   |   |--- value: [-0.28]\n|   |   |--- update_rate >  0.62\n|   |   |   |--- value: [-2.94]\n|   |--- exp_delib_delay >  9.90\n|   |   |--- n_cars_near <= 2.50\n|   |   |   |--- value: [-5.03]\n|   |   |--- n_cars_near >  2.50\n|   |   |   |--- value: [-6.02]\n|--- is_hard >  0.50\n|   |--- n_threats_2turns <= 1.50\n|   |   |--- exp_delib_delay <= 9.90\n|   |   |   |--- value: [-0.54]\n|   |   |--- exp_delib_delay >  9.90\n|   |   |   |--- value: [-2.01]\n|   |--- n_threats_2turns >  1.50\n|   |   |--- n_safe_moves_est <= 0.50\n|   |   |   |--- value: [1.61]\n|   |   |--- n_safe_moves_est >  0.50\n|   |   |   |--- value: [0.05]\n"
+  },
+  "age_only_tree": {
+   "hp": {
+    "depth": 3,
+    "min_leaf": 10,
+    "margin": 0.25
+   },
+   "text": "|--- is_hard <= 0.50\n|   |--- dist_to_goal <= 1.50\n|   |   |--- n_threats_2turns <= 0.50\n|   |   |   |--- value: [-1.81]\n|   |   |--- n_threats_2turns >  0.50\n|   |   |   |--- value: [-2.43]\n|   |--- dist_to_goal >  1.50\n|   |   |--- n_threats_2turns <= 0.50\n|   |   |   |--- value: [-2.75]\n|   |   |--- n_threats_2turns >  0.50\n|   |   |   |--- value: [-3.22]\n|--- is_hard >  0.50\n|   |--- n_threats_2turns <= 1.50\n|   |   |--- y <= 4.50\n|   |   |   |--- value: [-0.74]\n|   |   |--- y >  4.50\n|   |   |   |--- value: [-1.98]\n|   |--- n_threats_2turns >  1.50\n|   |   |--- n_safe_moves_est <= 0.50\n|   |   |   |--- value: [1.61]\n|   |   |--- n_safe_moves_est >  0.50\n|   |   |   |--- value: [0.05]\n"
+  },
+  "age_aware_tree": {
+   "hp": {
+    "depth": 3,
+    "min_leaf": 10,
+    "margin": 0.25
+   },
+   "text": "|--- is_hard <= 0.50\n|   |--- exp_delib_delay <= 9.90\n|   |   |--- update_rate <= 0.62\n|   |   |   |--- value: [-0.28]\n|   |   |--- update_rate >  0.62\n|   |   |   |--- value: [-2.94]\n|   |--- exp_delib_delay >  9.90\n|   |   |--- n_cars_near <= 2.50\n|   |   |   |--- value: [-5.03]\n|   |   |--- n_cars_near >  2.50\n|   |   |   |--- value: [-6.02]\n|--- is_hard >  0.50\n|   |--- n_threats_2turns <= 1.50\n|   |   |--- exp_delib_delay <= 9.90\n|   |   |   |--- value: [-0.54]\n|   |   |--- exp_delib_delay >  9.90\n|   |   |   |--- value: [-2.01]\n|   |--- n_threats_2turns >  1.50\n|   |   |--- n_safe_moves_est <= 0.50\n|   |   |   |--- value: [1.61]\n|   |   |--- n_safe_moves_est >  0.50\n|   |   |   |--- value: [0.05]\n"
+  }
+ }
+}
