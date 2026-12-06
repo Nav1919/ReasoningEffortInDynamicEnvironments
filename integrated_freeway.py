@@ -90,8 +90,12 @@ def validate_protocol(protocol):
     for key in ('num_predict', 'num_ctx', 'seed'):
         if type(options[key]) is not int:
             raise ValueError('Explicit integer model option required: ' + key)
-    if not 1 <= options['num_predict'] <= 2048 or not 256 <= options['num_ctx'] <= 4096:
-        raise ValueError('Model options exceed approved CPU runtime limits')
+    gpu = protocol.get('required_accelerator') == 'nvidia-gpu'
+    if protocol.get('required_accelerator') not in (None, 'nvidia-gpu'):
+        raise ValueError('Unsupported accelerator requirement')
+    token_limit, context_limit = (8192, 16384) if gpu else (2048, 4096)
+    if not 1 <= options['num_predict'] <= token_limit or not 256 <= options['num_ctx'] <= context_limit:
+        raise ValueError('Model options exceed declared accelerator limits')
     for mode in ('quick', 'deliberate'):
         if reference['modes'][mode] != {'think': mode == 'deliberate'}:
             raise ValueError('Both modes differ only in the native thinking flag')
@@ -120,7 +124,7 @@ class RecordedOllama:
             os.fsync(stream.fileno())
 
     def request(self, endpoint, payload=None):
-        if endpoint not in ('version', 'tags', 'show', 'chat'):
+        if endpoint not in ('version', 'tags', 'show', 'chat', 'ps'):
             raise ValueError('Forbidden model operation')
         started = time.monotonic()
         timeout = min(self.protocol['limits']['request_seconds'], self.deadline - started)
@@ -287,6 +291,18 @@ def evaluation_development_guard(records, protocol=None, output=None):
     return report
 
 
+def require_gpu(protocol, running):
+    """Require observed VRAM placement, not merely an available GPU device."""
+    if protocol.get('required_accelerator') != 'nvidia-gpu':
+        return
+    name=protocol['manifests'][0]['frozen_model']['name']
+    matches=[m for m in running.get('models',[]) if m.get('name',m.get('model'))==name]
+    if (len(matches)!=1 or type(matches[0].get('size_vram')) is not int
+            or type(matches[0].get('size')) is not int or matches[0]['size']<=0
+            or matches[0]['size_vram']/matches[0]['size']<0.9):
+        raise ValueError('GPU protocol requires at least 90% served-model placement in VRAM; no CPU fallback')
+
+
 def run_protocol(protocol, output, endpoint):
     from run_model_freeway import run_episode, parse_action
     from freshness_audit import audit_episode
@@ -318,6 +334,10 @@ def run_protocol(protocol, output, endpoint):
         save(output / 'warmup.json', {'request': warm, 'response': response})
         if parse_action(response) != 'S':
             raise ValueError('Warmup invalid; stop instead of retrying or hiding it')
+        if protocol.get('required_accelerator'):
+            running=client.request('ps')
+            save(output/'accelerator-after-warmup.json',running)
+            require_gpu(protocol,running)
         for seed, mode in protocol['order']:
             manifest = copy.deepcopy(next(m for m in protocol['manifests'] if m['active_mode'] == mode))
             common = manifest['common_settings']

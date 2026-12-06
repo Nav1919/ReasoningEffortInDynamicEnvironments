@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from integrated_freeway import (validate_protocol, RecordedOllama,
-    IntegratedAdapter, pairing_record, evaluation_development_guard)
+    IntegratedAdapter, pairing_record, evaluation_development_guard, require_gpu)
 
 
 def protocol():
@@ -33,6 +33,17 @@ def protocol():
 
 
 class Boundaries(unittest.TestCase):
+    def test_gpu_limits_and_real_vram_requirement(self):
+        p=protocol()
+        for m in p['manifests']:
+            m['common_settings']['model_options'].update(num_predict=8192,num_ctx=16384)
+        with self.assertRaises(ValueError):validate_protocol(p)
+        p['required_accelerator']='nvidia-gpu';validate_protocol(p)
+        for running in ({'models':[]},{'models':[{'name':'qwen3:8b','size':100,'size_vram':0}]},
+                        {'models':[{'name':'qwen3:8b','size':100,'size_vram':89}]}):
+            with self.assertRaises(ValueError):require_gpu(p,running)
+        require_gpu(p,{'models':[{'name':'qwen3:8b','size':100,'size_vram':100}]})
+
     def test_valid_and_frozen_drift(self):
         p=protocol(); validate_protocol(p)
         p['manifests'][1]['common_settings']['model_options']['seed']=9

@@ -48,5 +48,13 @@ Stop after the bounded pilot and leave its commit, protocol hash, real test
 results, raw artifacts and limitations for human review. No automatic merge,
 positive-result requirement, retry after interruption or held-out execution.
 
+For a separately frozen local GPU protocol, `required_accelerator: nvidia-gpu`
+permits at most 8192 output tokens and a 16384-token context. The recorded warmup
+must show at least 90% model placement in VRAM using the served-model inventory;
+available GPU hardware alone is insufficient. Failure stops the batch before
+gameplay. Include hardware/runtime identity in `common_settings.execution_context`
+to prevent accidental pooling with CPU records. Runtime and request deadlines
+remain enforced and truncation is still an invalid action, never a rescued answer.
+
 Implementation assisted by Codex at the owner's request. Author identity,
 runtime authentication and agent provenance are recorded separately.
