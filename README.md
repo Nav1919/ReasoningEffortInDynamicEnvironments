@@ -214,6 +214,8 @@ separately from decision latency. A completed episode is not necessarily a cross
 | `test_reproducibility.py` | All 15 episode replays and relocated summary regeneration |
 | `freshness_audit.py` | Read-only observation-age/traffic-change audit; `test_freshness_audit.py`; [definition and usage](docs/weekend/freshness-audit.md) |
 | `test_evidence_integrity.py` | Saved-file checksums and rejection of damaged replay records |
+| `paired_comparison.py` | Strict offline JSON/CSV matched-mode analysis; [schema and usage](docs/weekend/paired-comparison.md); `test_paired_comparison.py` (synthetic tests only) |
+| `test_paired_comparison.py` | Matching, failure/coverage, metric and CLI checks: `python -m unittest test_paired_comparison -v` |
 | `decision_model_experiments/models.py` | Local LLM calls for the decision-model experiment (observer `call_reasoning_model` via Ollama chat, default `qwen3:8b`; actor `call_decision_model` via `/v1/systemone`, default `d1`, choices U/D/S); `tests/test_decision_models.py` |
 | `decision_model_experiments/observer_agent.py` | Reasoning-only Freeway observer (`think(observation) -> str`); the runner reveals thinking and content; `tests/test_observer_agent.py` |
 | `decision_model_experiments/advisor_agent.py` | Freeway advisor (`advise(observation) -> str`); final answer only, reasoning on or off via `thinking`; `tests/test_advisor_agent.py` |
