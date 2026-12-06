@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from integrated_freeway import (validate_protocol, RecordedOllama,
-    IntegratedAdapter, pairing_record, evaluation_development_guard, require_gpu)
+    IntegratedAdapter, pairing_record, evaluation_development_guard, require_gpu, fresh_state_checks)
 
 
 def protocol():
@@ -33,13 +33,40 @@ def protocol():
 
 
 class Boundaries(unittest.TestCase):
+    def test_fresh_state_gate_keeps_reference_out_of_requests(self):
+        try:import realtimegym
+        except ImportError:self.skipTest('Pinned simulator test runs in Docker')
+        p=protocol()
+        for m in p['manifests']:m['common_settings']['prompt']='source_grounded'
+        p['static_checks']=[{'seed':0,'prefix':'UUU'}];validate_protocol(p)
+        class Fake:
+            failed=False
+            calls=[]
+            def post(self,endpoint,payload):
+                self.calls.append(payload)
+                return {'message':{'content':'S'},'done_reason':'stop'}
+        c=Fake()
+        with tempfile.TemporaryDirectory() as d:
+            report=fresh_state_checks(p,c,Path(d),'synthetic')
+        self.assertTrue(report['passed']);self.assertEqual(len(report['checks']),2)
+        self.assertTrue(report['checks'][0]['counterfactuals_for_analysis_only']['U']['collision'])
+        self.assertFalse(report['checks'][0]['counterfactuals_for_analysis_only']['S']['collision'])
+        for request in c.calls:
+            text=request['messages'][0]['content']
+            self.assertIn('world is paused',text)
+            self.assertNotIn('world advances approximately',text)
+            self.assertNotIn('counterfactual',text)
+            self.assertNotIn('safe_actions',text)
+        p['static_checks'][0]['seed']=5
+        with self.assertRaises(ValueError):validate_protocol(p)
+
     def test_gpu_limits_and_real_vram_requirement(self):
         p=protocol()
         for m in p['manifests']:
             m['common_settings']['model_options'].update(num_predict=8192,num_ctx=16384)
         with self.assertRaises(ValueError):validate_protocol(p)
         p['required_accelerator']='nvidia-gpu';p['limits']['max_requests']=401;validate_protocol(p)
-        p['limits']['max_requests']=402
+        p['limits']['max_requests']=513
         with self.assertRaises(ValueError):validate_protocol(p)
         p['limits']['max_requests']=401
         for running in ({'models':[]},{'models':[{'name':'qwen3:8b','size':100,'size_vram':0}]},

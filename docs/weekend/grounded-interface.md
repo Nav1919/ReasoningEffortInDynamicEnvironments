@@ -1,0 +1,49 @@
+# Grounded-observation development repair
+
+The initial local GPU pilot completed but both modes scored zero on development
+starts 0 and 1. Quick mode repeatedly selected U and replayed the same collision
+cycle. Its stateless prompt lacked recent failure feedback. Native deliberate
+responses spent substantial time decoding the mixed cell/timer representation
+and often arrived after many world updates. These observations motivate this
+development repair; they do not establish a held-out result.
+
+Hypothesis: lossless integer-cell observations plus past transition feedback can
+remove representation ambiguity and expose reset loops without supplying an
+action oracle. The model, native thinking controls, sampling, output ceiling,
+simulator and one-second live clock stay explicit in the next frozen protocol.
+Changing the interface is a new development condition; keep prior data intact.
+
+`freeway_observation.decode` reconstructs current heads, occupied cells, movement
+period and timer countdown from the public observation. It does not query the
+simulator or predict future outcomes. `source_grounded` names the new prompt;
+legacy prompts retain their wording. Every prompt includes at most eight actual
+past transitions, restricted to the selected observation turn. A delayed view
+cannot receive newer feedback through this path.
+
+Before live comparisons, an optional explicitly frozen `static_checks` list
+tests comprehension on development-only states. Each check uses the same setup
+prefix and question in both modes, with the world paused during generation.
+One-step counterfactual outcomes are computed AFTER the response solely for the
+diagnostic report. They never enter the model payload. If a mode produces an
+invalid answer or chooses an immediate collision when a noncollision alternative
+exists, the live cells are retained as missing and the batch stops for review.
+Static checks are not pooled with live policy performance or held-out evidence.
+
+Dependencies: existing pinned simulator and model. Acceptance: decoder parity
+against simulator cells/timers, no future-feedback leakage, replayable actions,
+honest gate/failure/missing-cell evidence and existing regression suites. Native
+thinking remains enabled in deliberate mode; do not hide latency with rescue
+calls, forced actions, token truncation or a slower world chosen after results.
+
+Artifacts: decoder/prompt, integration, diagnostic utility, tests, frozen protocol,
+raw calls, static gate, native episodes and replay/freshness/comparison reports.
+`audit_freeway_failures.py` is offline simulator-reference analysis, not an LLM policy.
+It can verify a bounded reference crossing and distinguish fresh-action safety
+from safety at the actual application tick. Its routes and labels are never
+supplied to the experimental model.
+
+Compute allowance: one local GPU development verification batch within the
+remaining shared 1200-second reservation, zero paid inference. Development starts
+only; validation/held-out starts remain untouched. Stop after the frozen gate
+and bounded live batch, preserving negative results for human review. No merge.
+Implementation and analysis assisted by Codex at the owner's request.

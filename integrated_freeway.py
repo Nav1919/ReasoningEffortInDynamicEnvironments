@@ -60,7 +60,7 @@ def validate_protocol(protocol):
     budget = protocol['limits']
     gpu = protocol.get('required_accelerator') == 'nvidia-gpu'
     for name, low, high in [('batch_seconds', 1, 1200), ('request_seconds', 1, 180),
-                            ('max_requests', 1, 401 if gpu else 128), ('max_steps', 1, 100)]:
+                            ('max_requests', 1, 512 if gpu else 128), ('max_steps', 1, 100)]:
         if type(budget[name]) is not int or not low <= budget[name] <= high:
             raise ValueError('Invalid resource limit: ' + name)
     if protocol['spending_cap_usd'] != 0 or protocol['held_out_authorized'] is not False:
@@ -76,7 +76,7 @@ def validate_protocol(protocol):
             or type(pressure['value']) not in (int, float)
             or not math.isfinite(pressure['value']) or not 0.05 <= pressure['value'] <= 5):
         raise ValueError('Explicit bounded wall-clock tick_seconds required')
-    if common['prompt'] not in ('original', 'progress', 'progress_source') or common['board'] not in ('full', 'structured'):
+    if common['prompt'] not in ('original', 'progress', 'progress_source', 'source_grounded') or common['board'] not in ('full', 'structured'):
         raise ValueError('Unsupported prompt or board')
     if common['history_delay_turns'] < 0 or type(common['history_delay_turns']) is not int:
         raise ValueError('Invalid history delay')
@@ -99,6 +99,15 @@ def validate_protocol(protocol):
     for mode in ('quick', 'deliberate'):
         if reference['modes'][mode] != {'think': mode == 'deliberate'}:
             raise ValueError('Both modes differ only in the native thinking flag')
+    checks=protocol.get('static_checks',[])
+    if not isinstance(checks,list) or len(checks)>3:raise ValueError('At most three explicit development checks')
+    for check in checks:
+        if (not isinstance(check,dict) or set(check)!={'seed','prefix'}
+                or type(check['seed']) is not int or check['seed'] not in reference['seeds']['development']
+                or not isinstance(check['prefix'],str) or len(check['prefix'])>20
+                or any(a not in 'UDS' for a in check['prefix'])):
+            raise ValueError('Static checks require development seeds and bounded explicit setup actions')
+    if checks and common['prompt']!='source_grounded':raise ValueError('Static gate requires the grounded observation interface')
     return protocol
 
 
@@ -184,6 +193,7 @@ class IntegratedAdapter:
         self.manifest = manifest
         self.history = ObservationHistory()
         self.times = {}
+        self.feedback = []
         self.delay = manifest['common_settings']['history_delay_turns']
         self.metadata = {'protocol_sha256': protocol_sha, 'manifest': manifest,
                          'policy': manifest['common_settings']['routing']}
@@ -194,6 +204,14 @@ class IntegratedAdapter:
 
     def can_submit(self, turn):
         return turn >= self.delay
+
+    def record_step(self, step):
+        after=step['observation_after'].get('state',{}).get('player_states')
+        self.feedback.append({'turn':step['turn'],'action':step['action'],
+            'action_source':step['action_source'],'collision':step['collision'],
+            'player_before':int(step['observation_before']['state']['player_states']),
+            'player_after':None if after is None else int(after),
+            'score':step['score']})
 
     def prepare(self, turn, seconds):
         from run_model_freeway import build_prompt
@@ -228,7 +246,8 @@ class IntegratedAdapter:
         payload = {'model': self.manifest['frozen_model']['name'], 'stream': False,
             'think': self.manifest['modes'][mode]['think'], 'keep_alive': '5m',
             'messages': [{'role': 'user', 'content': build_prompt(observation,
-                self.manifest['pressure']['value'], common['prompt'], common['board'])}],
+                self.manifest['pressure']['value'], common['prompt'], common['board'],
+                [row for row in self.feedback if row['turn']<=selected['source_turn']])}],
             'options': copy.deepcopy(common['model_options'])}
         return observation, self.times[selected['source_turn']], payload, {
             'policy': policy, 'selected_mode': mode, 'refresh_requested': refreshed,
@@ -303,6 +322,54 @@ def require_gpu(protocol, running):
         raise ValueError('GPU protocol requires at least 90% served-model placement in VRAM; no CPU fallback')
 
 
+def fresh_state_checks(protocol,client,output,frozen):
+    """Development-only comprehension checks; counterfactuals are never policy input."""
+    import realtimegym
+    from run_model_freeway import parse_action
+    rows=[]
+    for index,case in enumerate(protocol.get('static_checks',[])):
+        for mode in ('quick','deliberate'):
+            row={'case':index,'seed':case['seed'],'prefix':case['prefix'],'mode':mode,
+                'timing_mode':'frozen_state_no_world_advance','status':'missing','passed':False}
+            if client.failed:
+                row['error']='Not attempted after inference failure';rows.append(row);continue
+            env,_,_=realtimegym.make('Freeway-v0',seed=case['seed'],render=False)
+            obs,done=env.reset()
+            manifest=copy.deepcopy(next(m for m in protocol['manifests'] if m['active_mode']==mode))
+            adapter=IntegratedAdapter(manifest,frozen);adapter.observe(obs,0,0,False)
+            for action in case['prefix']:
+                before=copy.deepcopy(obs);obs,done,score,collision=env.step(action)
+                if done:raise ValueError('Static setup terminated before the question')
+                adapter.observe(obs,int(env.game_turn),0,False)
+                adapter.record_step({'turn':int(env.game_turn),'action':action,'action_source':'static_setup',
+                    'collision':bool(collision),'score':float(score),
+                    'observation_before':before,'observation_after':obs})
+            _,_,payload,_=adapter.prepare(int(env.game_turn),0)
+            clock=f'The world advances approximately every {manifest["pressure"]["value"]} seconds and applies S while you think. '
+            text=payload['messages'][0]['content']
+            if text.count(clock)!=1:raise ValueError('Static timing override did not match the prompt')
+            payload['messages'][0]['content']=text.replace(clock,
+                'FROZEN-STATE DIAGNOSTIC: the world is paused while you answer. Choose for the immediate next turn. ')
+            started=time.monotonic();response=None;error=None
+            try:response=client.post('chat',payload)
+            except Exception as exc:error=type(exc).__name__+': '+str(exc)
+            elapsed=time.monotonic()-started
+            chosen=parse_action(response,error)
+            # Compute reference outcomes only AFTER the call; they are not in its payload.
+            outcomes={}
+            for action in 'UDS':
+                trial=copy.deepcopy(env);_,terminal,score,collision=trial.step(action)
+                outcomes[action]={'collision':bool(collision),'terminal':bool(terminal),'score':float(score)}
+            row.update(status='failed' if error else 'completed',elapsed_seconds=elapsed,
+                request=payload,response=response,error=error,parsed_action=chosen,
+                counterfactuals_for_analysis_only=outcomes,
+                passed=chosen is not None and (not outcomes[chosen]['collision'] or
+                    all(o['collision'] for o in outcomes.values())))
+            save(output/f'static-{index}-{mode}.json',row);rows.append(row)
+    return {'passed':all(row['passed'] for row in rows),'checks':rows,
+        'scope':'Development comprehension only; simulator reference labels were never supplied to the model.'}
+
+
 def run_protocol(protocol, output, endpoint):
     from run_model_freeway import run_episode, parse_action
     from freshness_audit import audit_episode
@@ -338,7 +405,9 @@ def run_protocol(protocol, output, endpoint):
             running=client.request('ps')
             save(output/'accelerator-after-warmup.json',running)
             require_gpu(protocol,running)
-        for seed, mode in protocol['order']:
+        gate=fresh_state_checks(protocol,client,output,frozen)
+        save(output/'static-comprehension-gate.json',gate)
+        for seed, mode in (protocol['order'] if gate['passed'] else []):
             manifest = copy.deepcopy(next(m for m in protocol['manifests'] if m['active_mode'] == mode))
             common = manifest['common_settings']
             name = f'seed-{seed}-{mode}.json'
@@ -365,7 +434,8 @@ def run_protocol(protocol, output, endpoint):
         for seed, mode in protocol['order']:
             if (str(seed),mode) not in done:
                 manifest=next(m for m in protocol['manifests'] if m['active_mode']==mode)
-                row=pairing_record(manifest,seed,None,None,'Not attempted after stop')
+                row=pairing_record(manifest,seed,None,None,
+                    'Not attempted after stop' if gate['passed'] else 'Not attempted: fresh-state comprehension gate failed')
                 row.update(status='missing',outcome=None,seconds=None,tokens=None)
                 records.append(row)
         save(output / 'records.json', records)
@@ -374,6 +444,7 @@ def run_protocol(protocol, output, endpoint):
         save(output / 'runtime-after.json', client.inventory())
         result={'status':'review', 'protocol_sha256':frozen, 'episodes':artifacts,
             'recorded_cells':len(records),'completed_cells':sum(r['status']=='completed' for r in records),
+            'static_comprehension_gate_passed':gate['passed'],
             'held_out_executed':False,'inference_charge_usd':0,
             'limitation':'Development pilot only; no adaptive-policy or held-out gain claim.'}
         save(output / 'result.json', result)
