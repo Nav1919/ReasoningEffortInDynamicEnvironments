@@ -1,7 +1,7 @@
 Worksheet instructions (v1). Read these after the original prompt.
 Input: the observation above. Output: the four lines described below.
 
-Use these instructions for the car updates and visible output, overriding the earlier one-letter reply instruction and any earlier shortcut for projecting the cars.
+Use these instructions for the car updates and visible output.
 
 For U, S, D in that order:
 1. State the destination lane. U adds one, S stays, D subtracts one. Clamp to 0–9. The player moves before the cars. Reaching lane 9 ends the turn before traffic moves, so report no cars and SAFE.

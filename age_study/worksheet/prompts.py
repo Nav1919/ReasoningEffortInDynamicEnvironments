@@ -1,23 +1,27 @@
 """Build worksheet prompts. Import build_prompt(observation, mode, examples=None).
 Inputs: an observation, worksheet/thinking mode, and optional rendered examples.
-Output: the original actor prompt followed by the worksheet instructions.
+Output: the actor prompt with its reply instructions replaced by the worksheet.
 """
 
 from pathlib import Path
 
 from age_study.common import build_prompt as build_actor_prompt
+from age_study.worksheet.config import THINKING_VARIANTS
 
 
 INSTRUCTIONS = Path(__file__).with_name("worksheet_v1.txt")
 
 
 def build_prompt(observation, mode, examples=None):
-    if mode not in ("worksheet", "thinking"):
+    if mode not in ("worksheet", "thinking", *THINKING_VARIANTS):
         raise ValueError(f"Unknown worksheet mode: {mode}")
-    original = build_actor_prompt(observation, thinking=(mode == "thinking"))
+    thinking = mode != "worksheet"
+    original = build_actor_prompt(observation, thinking=thinking)
+    # The actor appends one final paragraph of reply rules in either mode.
+    original = original.rsplit("\n\n", 1)[0]
     mode_text = (
         "You may think freely in the thinking trace. End your visible answer with the four-line worksheet block."
-        if mode == "thinking" else
+        if thinking else
         "Reply with only the four-line worksheet block."
     )
     parts = [original, INSTRUCTIONS.read_text(encoding="utf-8").strip(), mode_text]
