@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="662.4pt" height="324pt" viewBox="0 0 662.4 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T10:25:23.543552</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324
+L 662.4 324
+L 662.4 0
+L 0 0
+z
+" style="fill: #faf8f2"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 218.592 259.2
+L 609.408 259.2
+L 609.408 77.76
+L 218.592 77.76
+z
+" style="fill: #faf8f2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 218.592 86.007273
+L 568.769034 86.007273
+L 568.769034 111.562202
+L 218.592 111.562202
+z
+" clip-path="url(#pf88861be34)" style="fill: #547a96"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 218.592 132.470781
+L 550.338664 132.470781
+L 550.338664 158.025711
+L 218.592 158.025711
+z
+" clip-path="url(#pf88861be34)" style="fill: #547a96"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 218.592 178.934289
+L 559.553849 178.934289
+L 559.553849 204.489219
+L 218.592 204.489219
+z
+" clip-path="url(#pf88861be34)" style="fill: #547a96"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 218.592 225.397798
+L 375.250147 225.397798
+L 375.250147 250.952727
+L 218.592 250.952727
+z
+" clip-path="url(#pf88861be34)" style="fill: #547a96"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313a" x="218.592" y="277.076953" transform="rotate(-0 218.592 277.076953)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313a" x="310.743851" y="277.076953" transform="rotate(-0 310.743851 277.076953)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313a" x="402.895702" y="277.076953" transform="rotate(-0 402.895702 277.076953)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313a" x="495.047553" y="277.076953" transform="rotate(-0 495.047553 277.076953)">1.5</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313a" x="587.199404" y="277.076953" transform="rotate(-0 587.199404 277.076953)">2.0</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313a" x="414" y="300.077969" transform="rotate(-0 414 300.077969)">Mean net progress (lane rows)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="210.592" y="103.723722" transform="rotate(-0 210.592 103.723722)">Always advance</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="210.592" y="150.18723" transform="rotate(-0 210.592 150.18723)">Greedy controller</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="210.592" y="196.650739" transform="rotate(-0 210.592 196.650739)">Quick LLM</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9"/>
+     <g id="text_10">
+      <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="210.592" y="243.114247" transform="rotate(-0 210.592 243.114247)">Budgeted deliberate LLM</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="575.769034" y="102.161691" transform="rotate(-0 575.769034 102.161691)">1.90</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="557.338664" y="148.625199" transform="rotate(-0 557.338664 148.625199)">1.80</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="566.553849" y="195.088707" transform="rotate(-0 566.553849 195.088707)">1.85</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="382.250147" y="241.552216" transform="rotate(-0 382.250147 241.552216)">0.85</text>
+   </g>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="29.808" y="29.16" transform="rotate(-0 29.808 29.16)">Freeway decision replay</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="29.808" y="56.7" transform="rotate(-0 29.808 56.7)">20 matched snapshots per strategy · Up to 5 turns</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="29.808" y="312.66" transform="rotate(-0 29.808 312.66)">Deliberate truncations: 20/20 calls. Unusable replies fell back to Stay.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf88861be34">
+   <rect x="218.592" y="77.76" width="390.816" height="181.44"/>
+  </clipPath>
+ </defs>
+</svg>

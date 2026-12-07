@@ -1,0 +1,188 @@
+{
+  "protocol": "decision_replay",
+  "boards": [
+    {
+      "id": "E-s5-t6-152",
+      "difficulty": "E",
+      "seed": 5,
+      "prefix": "UUUDDU",
+      "actual_seed": 1014
+    },
+    {
+      "id": "H-s5-t21-395",
+      "difficulty": "H",
+      "seed": 5,
+      "prefix": "DUUUSDSDSUUSUUSDUSUSD",
+      "actual_seed": 1944
+    },
+    {
+      "id": "E-s6-t9-187",
+      "difficulty": "E",
+      "seed": 6,
+      "prefix": "UUSUSUUUU",
+      "actual_seed": 1016
+    },
+    {
+      "id": "H-s6-t15-422",
+      "difficulty": "H",
+      "seed": 6,
+      "prefix": "SDUSUUDSUSUUUSD",
+      "actual_seed": 1310
+    },
+    {
+      "id": "E-s5-t14-178",
+      "difficulty": "E",
+      "seed": 5,
+      "prefix": "UUUUSUUUDSSSSU",
+      "actual_seed": 1014
+    },
+    {
+      "id": "H-s5-t4-409",
+      "difficulty": "H",
+      "seed": 5,
+      "prefix": "SUDU",
+      "actual_seed": 1944
+    },
+    {
+      "id": "E-s6-t8-194",
+      "difficulty": "E",
+      "seed": 6,
+      "prefix": "UUUSSUUS",
+      "actual_seed": 1016
+    },
+    {
+      "id": "H-s6-t14-441",
+      "difficulty": "H",
+      "seed": 6,
+      "prefix": "SDUSUUDSUSUUUS",
+      "actual_seed": 1310
+    },
+    {
+      "id": "E-s5-t20-176",
+      "difficulty": "E",
+      "seed": 5,
+      "prefix": "USDUUUUDUUUUUSUUDUUS",
+      "actual_seed": 1014
+    },
+    {
+      "id": "H-s5-t29-391",
+      "difficulty": "H",
+      "seed": 5,
+      "prefix": "UUUDUUUDUSSUUUUUUUUUUDDUSSDSU",
+      "actual_seed": 1944
+    },
+    {
+      "id": "E-s6-t5-200",
+      "difficulty": "E",
+      "seed": 6,
+      "prefix": "UUUSD",
+      "actual_seed": 1016
+    },
+    {
+      "id": "H-s6-t11-421",
+      "difficulty": "H",
+      "seed": 6,
+      "prefix": "SDUSUUDSUSU",
+      "actual_seed": 1310
+    },
+    {
+      "id": "E-s5-t15-159",
+      "difficulty": "E",
+      "seed": 5,
+      "prefix": "UUUUSUUUDSSSSUD",
+      "actual_seed": 1014
+    },
+    {
+      "id": "H-s5-t27-404",
+      "difficulty": "H",
+      "seed": 5,
+      "prefix": "UUUUUUSUUSDDUDUSSUUUUSUDSDU",
+      "actual_seed": 1944
+    },
+    {
+      "id": "E-s6-t6-181",
+      "difficulty": "E",
+      "seed": 6,
+      "prefix": "DSSSDU",
+      "actual_seed": 1016
+    },
+    {
+      "id": "H-s6-t37-429",
+      "difficulty": "H",
+      "seed": 6,
+      "prefix": "SDUSUUDSUSUUUSDUSSUUDUUUDSUUUUUUUSDUU",
+      "actual_seed": 1310
+    },
+    {
+      "id": "E-s5-t0-150",
+      "difficulty": "E",
+      "seed": 5,
+      "prefix": "",
+      "actual_seed": 1014
+    },
+    {
+      "id": "H-s5-t10-400",
+      "difficulty": "H",
+      "seed": 5,
+      "prefix": "UUUDUUUDUS",
+      "actual_seed": 1944
+    },
+    {
+      "id": "E-s6-t7-191",
+      "difficulty": "E",
+      "seed": 6,
+      "prefix": "DSSSDUU",
+      "actual_seed": 1016
+    },
+    {
+      "id": "H-s6-t5-435",
+      "difficulty": "H",
+      "seed": 6,
+      "prefix": "SDUSU",
+      "actual_seed": 1310
+    }
+  ],
+  "horizon": 5,
+  "model": "qwen3:4b-q4_K_M",
+  "strategies": [
+    "always_up",
+    "greedy",
+    "quick",
+    "deliberate"
+  ],
+  "tokens_per_turn": 1000,
+  "quick_cap": 16,
+  "deliberate_cap": 128,
+  "prompt_variant": "actor",
+  "sampling_seed": 7,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_gpu": 0,
+  "fallback": "S",
+  "waiting": "S",
+  "replay_continuation": "greedy",
+  "pilot": {
+    "quick": {
+      "calls": 2,
+      "valid": 2,
+      "truncated": 0,
+      "generated_tokens_per_s": 27.829571702891492,
+      "mean_prompt_s": 12.638199,
+      "mean_latency_s": 15.93612727051368,
+      "estimated_max_budget_call_s": 16.774877499021166
+    },
+    "deliberate": {
+      "calls": 2,
+      "valid": 0,
+      "truncated": 2,
+      "generated_tokens_per_s": 13.458905623787944,
+      "mean_prompt_s": 0.199739,
+      "mean_latency_s": 9.727472833488719,
+      "estimated_max_budget_call_s": 9.772035332985247
+    }
+  },
+  "remaining_s_at_freeze": 966.2949907089933,
+  "estimated_four_board_30_turn_s": 3185.6295398407697,
+  "estimated_final_s": 530.9382566401282,
+  "pairs_affordable_with_headroom": 30
+}
