@@ -12,10 +12,12 @@ def info(view,belief):
     return json.dumps(s,separators=(',',':'),sort_keys=True)
 
 
-def build(episodes,per_category=8,*,validation=False):
+def build(episodes,per_category=8,*,validation=False,heldout=False):
+    if validation and heldout:raise ValueError('Choose exactly one evaluation split')
+    allowed=(5,6,7) if heldout else (4,) if validation else range(4)
     groups={c:[] for c in ('advance','wait','retreat')};counts=Counter();seen=set()
     for ep in episodes:
-        if ep['difficulty']!='H' or ep['seed'] not in ((4,) if validation else range(4)):raise ValueError('Hard development/explicit validation only')
+        if ep['difficulty']!='H' or ep['seed'] not in allowed:raise ValueError('Unexpected evaluation split')
         env,_=make_env('H',ep['seed']);history=Belief(True);reset=False;prefix=''
         for row in ep['trace']:
             full=plain(env.observe());view=project(full,1)
@@ -24,7 +26,7 @@ def build(episodes,per_category=8,*,validation=False):
             current=info(view,memoryless);remembered=info(view,history)
             # Validation deduplicates physical board states across turns and
             # resets; repeated clock values alone don't create new evidence.
-            key=(ep['seed'],json.dumps({k:v for k,v in full['state'].items() if k!='game_turn'} if validation else full,sort_keys=True))
+            key=(ep['seed'],json.dumps({k:v for k,v in full['state'].items() if k!='game_turn'} if validation or heldout else full,sort_keys=True))
             if key not in seen and current!=remembered:
                 seen.add(key);y=player_y(env);safe={a:not step_outcome(env,a)[1] for a in 'USD'}
                 cat='advance' if safe['U'] else 'wait' if safe['S'] else 'retreat' if safe['D'] else 'none';counts[cat]+=1
