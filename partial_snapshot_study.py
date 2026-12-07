@@ -22,7 +22,9 @@ def build(episodes,per_category=8,*,validation=False):
             if view!=row['view']:raise ValueError('Source trajectory projection differs')
             history.observe(view,reset);memoryless=Belief(False);memoryless.observe(view)
             current=info(view,memoryless);remembered=info(view,history)
-            key=(ep['seed'],json.dumps(full,sort_keys=True))
+            # Validation deduplicates physical board states across turns and
+            # resets; repeated clock values alone don't create new evidence.
+            key=(ep['seed'],json.dumps({k:v for k,v in full['state'].items() if k!='game_turn'} if validation else full,sort_keys=True))
             if key not in seen and current!=remembered:
                 seen.add(key);y=player_y(env);safe={a:not step_outcome(env,a)[1] for a in 'USD'}
                 cat='advance' if safe['U'] else 'wait' if safe['S'] else 'retreat' if safe['D'] else 'none';counts[cat]+=1
