@@ -259,6 +259,23 @@ Agent contributors should follow [AGENTS.md](AGENTS.md). Orchestration and deplo
 
 ## How to Navigate this Repo
 
+[Freeway traffic forecasts](anticipate/forecast.py) predict car positions and lane
+occupancy from an observation. Run the CPU-only snapshot comparison with
+`python -m anticipate.check_forecast` and its tests with
+`python -m unittest -v anticipate.tests.test_forecast`.
+
+[Freeway reflex policy](anticipate/reflex.py) chooses the first safe move in
+U, S, D order. Run `python -m anticipate.check_reflex` for the simulator
+comparison and `python -m unittest -v anticipate.tests.test_reflex` for unit
+tests. Run `python -m anticipate.visualize` in the existing Matplotlib
+environment to print sample paths and render PNGs in `anticipate/figures/`.
+
+[Freeway landing-state planner](anticipate/planner.py) builds a plan prompt
+for the board the player is forecast to face after thinking. Run
+`python -m anticipate.check_planner --fake` for the CPU-only pipeline check
+and `python -m unittest -v anticipate.tests.test_planner` for unit tests.
+The checker writes per-case records under `anticipate/results/`.
+
 Stage A development inputs: `freeway_observations.py` previews six equivalent
 observable representations; `test_freeway_observations.py` checks them. See
 [Stage A protocol and commands](docs/stage-a.md). No model experiment has run.
