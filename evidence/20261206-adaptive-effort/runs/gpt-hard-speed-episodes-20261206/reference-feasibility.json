@@ -1,0 +1,11 @@
+{
+  "scope": "Offline simulator reference only; not provided to any evaluated agent",
+  "difficulty": "H",
+  "collision_free_only": true,
+  "max_nodes": 20000,
+  "max_depth": 50,
+  "cases": [
+    {"seed": 2, "found": true, "path": "UDUUSDUUUUDSUUUDUSUU", "nodes": 70},
+    {"seed": 3, "found": true, "path": "SUUUDDUUDDUUUDUUUSUUU", "nodes": 74}
+  ]
+}

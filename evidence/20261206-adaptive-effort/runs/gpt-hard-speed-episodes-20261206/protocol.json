@@ -1,0 +1,100 @@
+{
+  "order": [
+    [
+      2,
+      1,
+      "local"
+    ],
+    [
+      2,
+      1,
+      "low"
+    ],
+    [
+      2,
+      1,
+      "hybrid"
+    ],
+    [
+      3,
+      4,
+      "local"
+    ],
+    [
+      3,
+      4,
+      "hybrid"
+    ],
+    [
+      3,
+      4,
+      "low"
+    ],
+    [
+      2,
+      4,
+      "local"
+    ],
+    [
+      2,
+      4,
+      "hybrid"
+    ],
+    [
+      2,
+      4,
+      "low"
+    ],
+    [
+      3,
+      1,
+      "local"
+    ],
+    [
+      3,
+      1,
+      "low"
+    ],
+    [
+      3,
+      1,
+      "hybrid"
+    ]
+  ],
+  "seeds": [
+    2,
+    3
+  ],
+  "policies": [
+    "low",
+    "hybrid",
+    "local"
+  ],
+  "model": "gpt-6-luna",
+  "router_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "max_calls_per_episode": 30,
+  "max_actor_calls": 240,
+  "max_turns_per_episode": 100,
+  "max_runtime_seconds": 1200,
+  "difficulty": "H",
+  "seconds_per_turn": [
+    1,
+    4
+  ],
+  "age_refresh_threshold_turns": 1,
+  "max_refreshes_per_decision": 1,
+  "latency": {
+    "low": 2.1720799874997283,
+    "medium": 2.220921699999735,
+    "high": 4.047308599999951
+  },
+  "paid_cap_usd": 2,
+  "estimated_upper_bound_usd": 0.62976,
+  "max_input_bytes_plus_overhead": 16000,
+  "revision": "5f22dbad94e2b310ee3fafd4cfa88ad2c9da30f6",
+  "clock": "Logical measured-inference clock, floor per decision, S while waiting, action consumes a turn; no residual fractional clock; simulator control overhead excluded",
+  "invalid_action": "Explicit S fallback counted as failure; invalid routing stops episode, no retry",
+  "hybrid": "Low GPT, S while waiting; check proposal against current public-observation occupancy before applying. Override only unsafe or invalid proposals; no additional GPT requests.",
+  "local": "Public-observation greedy control, no model inference. One action per logical turn.",
+  "interpretation": "Two development seeds, bounded closed-loop episodes; may hit call cap before game terminal"
+}

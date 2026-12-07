@@ -1,0 +1,82 @@
+{
+  "receipts": [
+    {
+      "run": "adaptive-gpt-pilot-20261206",
+      "requests": 16,
+      "input_tokens": 17664,
+      "output_tokens": 3119,
+      "conservative_usd": 0.011951
+    },
+    {
+      "run": "adaptive-gpt-warm-expanded-20261206",
+      "requests": 48,
+      "input_tokens": 53708,
+      "output_tokens": 10089,
+      "conservative_usd": 0.036943
+    },
+    {
+      "run": "gpt-effort-challenge-20261206",
+      "requests": 72,
+      "input_tokens": 80031,
+      "output_tokens": 15483,
+      "conservative_usd": 0.0554985
+    },
+    {
+      "run": "retreat-router-validation-20261206",
+      "requests": 72,
+      "input_tokens": 80888,
+      "output_tokens": 12746,
+      "conservative_usd": 0.05319
+    },
+    {
+      "run": "gpt-freshness-episodes-20261206",
+      "requests": 187,
+      "input_tokens": 206803,
+      "output_tokens": 25007,
+      "conservative_usd": 0.1284085
+    },
+    {
+      "run": "gpt-hybrid-episodes-20261206",
+      "requests": 106,
+      "input_tokens": 117103,
+      "output_tokens": 12175,
+      "conservative_usd": 0.0707265
+    },
+    {
+      "run": "gpt-hard-speed-episodes-20261206",
+      "requests": 240,
+      "input_tokens": 260255,
+      "output_tokens": 31022,
+      "conservative_usd": 0.1611495
+    },
+    {
+      "run": "gpt-multistep-planning-20261206",
+      "requests": 3,
+      "input_tokens": 2147,
+      "output_tokens": 5658,
+      "conservative_usd": 0.0067315
+    },
+    {
+      "run": "partial-gpt-risk-20261206",
+      "requests": 127,
+      "input_tokens": 60952,
+      "output_tokens": 25766,
+      "conservative_usd": 0.056242
+    },
+    {
+      "run": "partial-memory-ablation-20261206",
+      "requests": 177,
+      "input_tokens": 70357,
+      "output_tokens": 35284,
+      "conservative_usd": 0.0704625
+    },
+    {
+      "run": "partial-snapshot-study-20261206",
+      "requests": 96,
+      "input_tokens": 52430,
+      "output_tokens": 24831,
+      "conservative_usd": 0.051046
+    }
+  ],
+  "conservative_actual_usd": 0.702349
+}

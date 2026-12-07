@@ -1,0 +1,174 @@
+{
+  "episode_id": "dev-0-quick",
+  "start_id": "0",
+  "condition_id": "wall-clock",
+  "policy_id": "quick",
+  "status": "missing",
+  "development_record": {
+    "scenario": "Freeway-wall-clock-development-v1",
+    "start": "0",
+    "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+    "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+    "observation_condition": "delay-turns-0",
+    "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "mode": "quick",
+    "shared_settings": {
+      "frozen_model": {
+        "name": "qwen3:8b",
+        "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      "simulator": {
+        "name": "Freeway",
+        "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+      },
+      "environment": {
+        "name": "Freeway-v0",
+        "difficulty": {
+          "variant": "native-default"
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      },
+      "common_settings": {
+        "history_delay_turns": 0,
+        "prompt": "source_grounded_local",
+        "board": "structured",
+        "routing": {
+          "policy": "fixed",
+          "options": {}
+        },
+        "model_options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "seed": 7,
+          "num_predict": 8192,
+          "num_ctx": 16384
+        },
+        "execution_context": {
+          "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+          "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+          "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+          "runner_revision": "d864d543a655518c8cfb00479e15d01150bf500d",
+          "platform": "Windows Docker Desktop Linux / GPU",
+          "scientific_environment": {
+            "verified_simulator_files": 10,
+            "numpy": "2.2.6",
+            "pygame": "2.6.1"
+          }
+        },
+        "response_contract": "assess_then_act_v1"
+      },
+      "modes": {
+        "quick": {
+          "think": false
+        },
+        "deliberate": {
+          "think": true
+        }
+      },
+      "seeds": {
+        "development": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "held_out": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "mode_settings": {
+      "think": false
+    },
+    "status": "missing",
+    "error": "Not attempted: fresh-state comprehension gate failed",
+    "evidence_kind": "measured",
+    "outcome": null,
+    "seconds": null,
+    "tokens": null
+  },
+  "frozen_config": {
+    "model": {
+      "name": "qwen3:8b",
+      "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "settings": {
+      "common": {
+        "history_delay_turns": 0,
+        "prompt": "source_grounded_local",
+        "board": "structured",
+        "routing": {
+          "policy": "fixed",
+          "options": {}
+        },
+        "model_options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "seed": 7,
+          "num_predict": 8192,
+          "num_ctx": 16384
+        },
+        "execution_context": {
+          "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+          "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+          "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+          "runner_revision": "d864d543a655518c8cfb00479e15d01150bf500d",
+          "platform": "Windows Docker Desktop Linux / GPU",
+          "scientific_environment": {
+            "verified_simulator_files": 10,
+            "numpy": "2.2.6",
+            "pygame": "2.6.1"
+          }
+        },
+        "response_contract": "assess_then_act_v1"
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      }
+    },
+    "modes": {
+      "quick": {
+        "think": false
+      },
+      "deliberate": {
+        "think": true
+      }
+    }
+  },
+  "frozen_config_digest": "4760abe0eb6e424b1f26cf02345ae78b05a31366a31cf05e1e2977ebabe15c4f",
+  "start": {
+    "seed": 0,
+    "environment": "Freeway-v0"
+  },
+  "start_digest": "5ebc6e01d9c1d2914489550913d360469010102ce753153a3563ea9dc052352f",
+  "condition": {
+    "environment": {
+      "name": "Freeway-v0",
+      "difficulty": {
+        "variant": "native-default"
+      }
+    },
+    "pressure": {
+      "control": "tick_seconds",
+      "value": 1,
+      "units": "seconds",
+      "semantics": "wall clock; waiting action S"
+    }
+  },
+  "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+  "policy": {
+    "policy": "fixed",
+    "mode": "quick"
+  },
+  "policy_digest": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914"
+}

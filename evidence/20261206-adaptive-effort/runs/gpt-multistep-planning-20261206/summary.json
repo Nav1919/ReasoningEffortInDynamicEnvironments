@@ -1,0 +1,34 @@
+{
+  "episodes": [
+    {
+      "seed": 2,
+      "termination": "invalid_plan",
+      "calls": 2,
+      "inference_seconds": 22.59229039999991,
+      "input_tokens": 1446,
+      "output_tokens": 3610,
+      "discarded_plan_actions": 2,
+      "turns": 9,
+      "collisions": 1,
+      "goal": false,
+      "score": 91.0,
+      "y": 0
+    },
+    {
+      "seed": 3,
+      "termination": "invalid_plan",
+      "calls": 1,
+      "inference_seconds": 12.58251349999955,
+      "input_tokens": 701,
+      "output_tokens": 2048,
+      "discarded_plan_actions": 0,
+      "turns": 3,
+      "collisions": 0,
+      "goal": false,
+      "score": 97.0,
+      "y": 0
+    }
+  ],
+  "local_crossings": 8,
+  "elapsed_seconds": 36.56923210000059
+}

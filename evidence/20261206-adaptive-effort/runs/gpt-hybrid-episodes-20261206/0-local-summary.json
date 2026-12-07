@@ -1,0 +1,22 @@
+{
+  "seed": 0,
+  "policy": "local",
+  "termination": "goal",
+  "calls": 0,
+  "invalid": 0,
+  "refreshes": 0,
+  "stale_applied": 0,
+  "overrides": 0,
+  "guard_seconds": 0.0042461999983061105,
+  "efforts": {},
+  "inference_seconds": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": 0,
+  "turns": 13,
+  "collisions": 0,
+  "goal": true,
+  "y": 0,
+  "score": 87.0,
+  "actual_seed": 1000
+}

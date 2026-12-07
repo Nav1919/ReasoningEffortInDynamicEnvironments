@@ -1,0 +1,2651 @@
+[
+  {
+    "requested_seed": 0,
+    "replay": {
+      "verified_turns": 100,
+      "collisions": 25
+    },
+    "actual_actions": {
+      "U": 100
+    },
+    "collisions": [
+      {
+        "turn": 4,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 8,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 12,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 16,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 20,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 24,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 28,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 32,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 36,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 40,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 44,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 48,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 52,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 56,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 60,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 64,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 68,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 72,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 76,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 80,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 84,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 88,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 92,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 96,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 100,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      }
+    ],
+    "applied_decisions": [
+      {
+        "id": 0,
+        "observed_turn": 0,
+        "applied_turn": 1,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 1,
+        "observed_turn": 1,
+        "applied_turn": 2,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 2,
+        "observed_turn": 2,
+        "applied_turn": 3,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 3,
+        "observed_turn": 3,
+        "applied_turn": 4,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 4,
+        "observed_turn": 4,
+        "applied_turn": 5,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 5,
+        "observed_turn": 5,
+        "applied_turn": 6,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 6,
+        "observed_turn": 6,
+        "applied_turn": 7,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 7,
+        "observed_turn": 7,
+        "applied_turn": 8,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 8,
+        "observed_turn": 8,
+        "applied_turn": 9,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 9,
+        "observed_turn": 9,
+        "applied_turn": 10,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 10,
+        "observed_turn": 10,
+        "applied_turn": 11,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 11,
+        "observed_turn": 11,
+        "applied_turn": 12,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 12,
+        "observed_turn": 12,
+        "applied_turn": 13,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 13,
+        "observed_turn": 13,
+        "applied_turn": 14,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 14,
+        "observed_turn": 14,
+        "applied_turn": 15,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 15,
+        "observed_turn": 15,
+        "applied_turn": 16,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 16,
+        "observed_turn": 16,
+        "applied_turn": 17,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 17,
+        "observed_turn": 17,
+        "applied_turn": 18,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 18,
+        "observed_turn": 18,
+        "applied_turn": 19,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 19,
+        "observed_turn": 19,
+        "applied_turn": 20,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 20,
+        "observed_turn": 20,
+        "applied_turn": 21,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 21,
+        "observed_turn": 21,
+        "applied_turn": 22,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 22,
+        "observed_turn": 22,
+        "applied_turn": 23,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 23,
+        "observed_turn": 23,
+        "applied_turn": 24,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 24,
+        "observed_turn": 24,
+        "applied_turn": 25,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 25,
+        "observed_turn": 25,
+        "applied_turn": 26,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 26,
+        "observed_turn": 26,
+        "applied_turn": 27,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 27,
+        "observed_turn": 27,
+        "applied_turn": 28,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 28,
+        "observed_turn": 28,
+        "applied_turn": 29,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 29,
+        "observed_turn": 29,
+        "applied_turn": 30,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 30,
+        "observed_turn": 30,
+        "applied_turn": 31,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 31,
+        "observed_turn": 31,
+        "applied_turn": 32,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 32,
+        "observed_turn": 32,
+        "applied_turn": 33,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 33,
+        "observed_turn": 33,
+        "applied_turn": 34,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 34,
+        "observed_turn": 34,
+        "applied_turn": 35,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 35,
+        "observed_turn": 35,
+        "applied_turn": 36,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 36,
+        "observed_turn": 36,
+        "applied_turn": 37,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 37,
+        "observed_turn": 37,
+        "applied_turn": 38,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 38,
+        "observed_turn": 38,
+        "applied_turn": 39,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 39,
+        "observed_turn": 39,
+        "applied_turn": 40,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 40,
+        "observed_turn": 40,
+        "applied_turn": 41,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 41,
+        "observed_turn": 41,
+        "applied_turn": 42,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 42,
+        "observed_turn": 42,
+        "applied_turn": 43,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 43,
+        "observed_turn": 43,
+        "applied_turn": 44,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 44,
+        "observed_turn": 44,
+        "applied_turn": 45,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 45,
+        "observed_turn": 45,
+        "applied_turn": 46,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 46,
+        "observed_turn": 46,
+        "applied_turn": 47,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 47,
+        "observed_turn": 47,
+        "applied_turn": 48,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 48,
+        "observed_turn": 48,
+        "applied_turn": 49,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 49,
+        "observed_turn": 49,
+        "applied_turn": 50,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 50,
+        "observed_turn": 50,
+        "applied_turn": 51,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 51,
+        "observed_turn": 51,
+        "applied_turn": 52,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 52,
+        "observed_turn": 52,
+        "applied_turn": 53,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 53,
+        "observed_turn": 53,
+        "applied_turn": 54,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 54,
+        "observed_turn": 54,
+        "applied_turn": 55,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 55,
+        "observed_turn": 55,
+        "applied_turn": 56,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 56,
+        "observed_turn": 56,
+        "applied_turn": 57,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 57,
+        "observed_turn": 57,
+        "applied_turn": 58,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 58,
+        "observed_turn": 58,
+        "applied_turn": 59,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 59,
+        "observed_turn": 59,
+        "applied_turn": 60,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 60,
+        "observed_turn": 60,
+        "applied_turn": 61,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 61,
+        "observed_turn": 61,
+        "applied_turn": 62,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 62,
+        "observed_turn": 62,
+        "applied_turn": 63,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 63,
+        "observed_turn": 63,
+        "applied_turn": 64,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 64,
+        "observed_turn": 64,
+        "applied_turn": 65,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 65,
+        "observed_turn": 65,
+        "applied_turn": 66,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 66,
+        "observed_turn": 66,
+        "applied_turn": 67,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 67,
+        "observed_turn": 67,
+        "applied_turn": 68,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 68,
+        "observed_turn": 68,
+        "applied_turn": 69,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 69,
+        "observed_turn": 69,
+        "applied_turn": 70,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 70,
+        "observed_turn": 70,
+        "applied_turn": 71,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 71,
+        "observed_turn": 71,
+        "applied_turn": 72,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 72,
+        "observed_turn": 72,
+        "applied_turn": 73,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 73,
+        "observed_turn": 73,
+        "applied_turn": 74,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 74,
+        "observed_turn": 74,
+        "applied_turn": 75,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 75,
+        "observed_turn": 75,
+        "applied_turn": 76,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 76,
+        "observed_turn": 76,
+        "applied_turn": 77,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 77,
+        "observed_turn": 77,
+        "applied_turn": 78,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 78,
+        "observed_turn": 78,
+        "applied_turn": 79,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 79,
+        "observed_turn": 79,
+        "applied_turn": 80,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 80,
+        "observed_turn": 80,
+        "applied_turn": 81,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 81,
+        "observed_turn": 81,
+        "applied_turn": 82,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 82,
+        "observed_turn": 82,
+        "applied_turn": 83,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 83,
+        "observed_turn": 83,
+        "applied_turn": 84,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 84,
+        "observed_turn": 84,
+        "applied_turn": 85,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 85,
+        "observed_turn": 85,
+        "applied_turn": 86,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 86,
+        "observed_turn": 86,
+        "applied_turn": 87,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 87,
+        "observed_turn": 87,
+        "applied_turn": 88,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 88,
+        "observed_turn": 88,
+        "applied_turn": 89,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 89,
+        "observed_turn": 89,
+        "applied_turn": 90,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 90,
+        "observed_turn": 90,
+        "applied_turn": 91,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 91,
+        "observed_turn": 91,
+        "applied_turn": 92,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 92,
+        "observed_turn": 92,
+        "applied_turn": 93,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 93,
+        "observed_turn": 93,
+        "applied_turn": 94,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 94,
+        "observed_turn": 94,
+        "applied_turn": 95,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 95,
+        "observed_turn": 95,
+        "applied_turn": 96,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 96,
+        "observed_turn": 96,
+        "applied_turn": 97,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 97,
+        "observed_turn": 97,
+        "applied_turn": 98,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 98,
+        "observed_turn": 98,
+        "applied_turn": 99,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 99,
+        "observed_turn": 99,
+        "applied_turn": 100,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      }
+    ],
+    "reference_route": {
+      "found": true,
+      "actions": "UUUSUUSSUSUUU",
+      "nodes": 53
+    },
+    "reference_scope": "Offline simulator analysis only; no oracle input supplied to policy."
+  },
+  {
+    "requested_seed": 0,
+    "replay": {
+      "verified_turns": 100,
+      "collisions": 1
+    },
+    "actual_actions": {
+      "S": 99,
+      "U": 1
+    },
+    "collisions": [
+      {
+        "turn": 60,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      }
+    ],
+    "applied_decisions": [
+      {
+        "id": 0,
+        "observed_turn": 0,
+        "applied_turn": 60,
+        "age_turns": 59,
+        "fresh_action_collision": false,
+        "applied_action_collision": true
+      }
+    ],
+    "reference_route": {
+      "found": true,
+      "actions": "UUUSUUSSUSUUU",
+      "nodes": 53
+    },
+    "reference_scope": "Offline simulator analysis only; no oracle input supplied to policy."
+  },
+  {
+    "requested_seed": 1,
+    "replay": {
+      "verified_turns": 100,
+      "collisions": 93
+    },
+    "actual_actions": {
+      "S": 1,
+      "U": 99
+    },
+    "collisions": [
+      {
+        "turn": 8,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "S"
+        ]
+      },
+      {
+        "turn": 9,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 10,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 11,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 12,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 13,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 14,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 15,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 16,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 17,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 18,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 19,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 20,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 21,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 22,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 23,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 24,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 25,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 26,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 27,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 28,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 29,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 30,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 31,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 32,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 33,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 34,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 35,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 36,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 37,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 38,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 39,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 40,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 41,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 42,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 43,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 44,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 45,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 46,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 47,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 48,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 49,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 50,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 51,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 52,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 53,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 54,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 55,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 56,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 57,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 58,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 59,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 60,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 61,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 62,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 63,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 64,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 65,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 66,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 67,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 68,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 69,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 70,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 71,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 72,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 73,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 74,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 75,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 76,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 77,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 78,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 79,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 80,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 81,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 82,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 83,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 84,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 85,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 86,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 87,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 88,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 89,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 90,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 91,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 92,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 93,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 94,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 95,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 96,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 97,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 98,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 99,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "turn": 100,
+        "chosen": "U",
+        "fresh_noncollision_actions": [
+          "D",
+          "S"
+        ]
+      }
+    ],
+    "applied_decisions": [
+      {
+        "id": 0,
+        "observed_turn": 0,
+        "applied_turn": 2,
+        "age_turns": 1,
+        "fresh_action_collision": true,
+        "applied_action_collision": false
+      },
+      {
+        "id": 1,
+        "observed_turn": 2,
+        "applied_turn": 3,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 2,
+        "observed_turn": 3,
+        "applied_turn": 4,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 3,
+        "observed_turn": 4,
+        "applied_turn": 5,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 4,
+        "observed_turn": 5,
+        "applied_turn": 6,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 5,
+        "observed_turn": 6,
+        "applied_turn": 7,
+        "age_turns": 0,
+        "fresh_action_collision": false,
+        "applied_action_collision": false
+      },
+      {
+        "id": 6,
+        "observed_turn": 7,
+        "applied_turn": 8,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 7,
+        "observed_turn": 8,
+        "applied_turn": 9,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 8,
+        "observed_turn": 9,
+        "applied_turn": 10,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 9,
+        "observed_turn": 10,
+        "applied_turn": 11,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 10,
+        "observed_turn": 11,
+        "applied_turn": 12,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 11,
+        "observed_turn": 12,
+        "applied_turn": 13,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 12,
+        "observed_turn": 13,
+        "applied_turn": 14,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 13,
+        "observed_turn": 14,
+        "applied_turn": 15,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 14,
+        "observed_turn": 15,
+        "applied_turn": 16,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 15,
+        "observed_turn": 16,
+        "applied_turn": 17,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 16,
+        "observed_turn": 17,
+        "applied_turn": 18,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 17,
+        "observed_turn": 18,
+        "applied_turn": 19,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 18,
+        "observed_turn": 19,
+        "applied_turn": 20,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 19,
+        "observed_turn": 20,
+        "applied_turn": 21,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 20,
+        "observed_turn": 21,
+        "applied_turn": 22,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 21,
+        "observed_turn": 22,
+        "applied_turn": 23,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 22,
+        "observed_turn": 23,
+        "applied_turn": 24,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 23,
+        "observed_turn": 24,
+        "applied_turn": 25,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 24,
+        "observed_turn": 25,
+        "applied_turn": 26,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 25,
+        "observed_turn": 26,
+        "applied_turn": 27,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 26,
+        "observed_turn": 27,
+        "applied_turn": 28,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 27,
+        "observed_turn": 28,
+        "applied_turn": 29,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 28,
+        "observed_turn": 29,
+        "applied_turn": 30,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 29,
+        "observed_turn": 30,
+        "applied_turn": 31,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 30,
+        "observed_turn": 31,
+        "applied_turn": 32,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 31,
+        "observed_turn": 32,
+        "applied_turn": 33,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 32,
+        "observed_turn": 33,
+        "applied_turn": 34,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 33,
+        "observed_turn": 34,
+        "applied_turn": 35,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 34,
+        "observed_turn": 35,
+        "applied_turn": 36,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 35,
+        "observed_turn": 36,
+        "applied_turn": 37,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 36,
+        "observed_turn": 37,
+        "applied_turn": 38,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 37,
+        "observed_turn": 38,
+        "applied_turn": 39,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 38,
+        "observed_turn": 39,
+        "applied_turn": 40,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 39,
+        "observed_turn": 40,
+        "applied_turn": 41,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 40,
+        "observed_turn": 41,
+        "applied_turn": 42,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 41,
+        "observed_turn": 42,
+        "applied_turn": 43,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 42,
+        "observed_turn": 43,
+        "applied_turn": 44,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 43,
+        "observed_turn": 44,
+        "applied_turn": 45,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 44,
+        "observed_turn": 45,
+        "applied_turn": 46,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 45,
+        "observed_turn": 46,
+        "applied_turn": 47,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 46,
+        "observed_turn": 47,
+        "applied_turn": 48,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 47,
+        "observed_turn": 48,
+        "applied_turn": 49,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 48,
+        "observed_turn": 49,
+        "applied_turn": 50,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 49,
+        "observed_turn": 50,
+        "applied_turn": 51,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 50,
+        "observed_turn": 51,
+        "applied_turn": 52,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 51,
+        "observed_turn": 52,
+        "applied_turn": 53,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 52,
+        "observed_turn": 53,
+        "applied_turn": 54,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 53,
+        "observed_turn": 54,
+        "applied_turn": 55,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 54,
+        "observed_turn": 55,
+        "applied_turn": 56,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 55,
+        "observed_turn": 56,
+        "applied_turn": 57,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 56,
+        "observed_turn": 57,
+        "applied_turn": 58,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 57,
+        "observed_turn": 58,
+        "applied_turn": 59,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 58,
+        "observed_turn": 59,
+        "applied_turn": 60,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 59,
+        "observed_turn": 60,
+        "applied_turn": 61,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 60,
+        "observed_turn": 61,
+        "applied_turn": 62,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 61,
+        "observed_turn": 62,
+        "applied_turn": 63,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 62,
+        "observed_turn": 63,
+        "applied_turn": 64,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 63,
+        "observed_turn": 64,
+        "applied_turn": 65,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 64,
+        "observed_turn": 65,
+        "applied_turn": 66,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 65,
+        "observed_turn": 66,
+        "applied_turn": 67,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 66,
+        "observed_turn": 67,
+        "applied_turn": 68,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 67,
+        "observed_turn": 68,
+        "applied_turn": 69,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 68,
+        "observed_turn": 69,
+        "applied_turn": 70,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 69,
+        "observed_turn": 70,
+        "applied_turn": 71,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 70,
+        "observed_turn": 71,
+        "applied_turn": 72,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 71,
+        "observed_turn": 72,
+        "applied_turn": 73,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 72,
+        "observed_turn": 73,
+        "applied_turn": 74,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 73,
+        "observed_turn": 74,
+        "applied_turn": 75,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 74,
+        "observed_turn": 75,
+        "applied_turn": 76,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 75,
+        "observed_turn": 76,
+        "applied_turn": 77,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 76,
+        "observed_turn": 77,
+        "applied_turn": 78,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 77,
+        "observed_turn": 78,
+        "applied_turn": 79,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 78,
+        "observed_turn": 79,
+        "applied_turn": 80,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 79,
+        "observed_turn": 80,
+        "applied_turn": 81,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 80,
+        "observed_turn": 81,
+        "applied_turn": 82,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 81,
+        "observed_turn": 82,
+        "applied_turn": 83,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 82,
+        "observed_turn": 83,
+        "applied_turn": 84,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 83,
+        "observed_turn": 84,
+        "applied_turn": 85,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 84,
+        "observed_turn": 85,
+        "applied_turn": 86,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 85,
+        "observed_turn": 86,
+        "applied_turn": 87,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 86,
+        "observed_turn": 87,
+        "applied_turn": 88,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 87,
+        "observed_turn": 88,
+        "applied_turn": 89,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 88,
+        "observed_turn": 89,
+        "applied_turn": 90,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 89,
+        "observed_turn": 90,
+        "applied_turn": 91,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 90,
+        "observed_turn": 91,
+        "applied_turn": 92,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 91,
+        "observed_turn": 92,
+        "applied_turn": 93,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 92,
+        "observed_turn": 93,
+        "applied_turn": 94,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 93,
+        "observed_turn": 94,
+        "applied_turn": 95,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 94,
+        "observed_turn": 95,
+        "applied_turn": 96,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 95,
+        "observed_turn": 96,
+        "applied_turn": 97,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 96,
+        "observed_turn": 97,
+        "applied_turn": 98,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 97,
+        "observed_turn": 98,
+        "applied_turn": 99,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      },
+      {
+        "id": 98,
+        "observed_turn": 99,
+        "applied_turn": 100,
+        "age_turns": 0,
+        "fresh_action_collision": true,
+        "applied_action_collision": true
+      }
+    ],
+    "reference_route": {
+      "found": true,
+      "actions": "SUUUUUUSUUU",
+      "nodes": 39
+    },
+    "reference_scope": "Offline simulator analysis only; no oracle input supplied to policy."
+  },
+  {
+    "requested_seed": 1,
+    "replay": {
+      "verified_turns": 100,
+      "collisions": 1
+    },
+    "actual_actions": {
+      "S": 99,
+      "U": 1
+    },
+    "collisions": [
+      {
+        "turn": 81,
+        "chosen": "S",
+        "fresh_noncollision_actions": [
+          "D"
+        ]
+      }
+    ],
+    "applied_decisions": [
+      {
+        "id": 0,
+        "observed_turn": 0,
+        "applied_turn": 80,
+        "age_turns": 79,
+        "fresh_action_collision": true,
+        "applied_action_collision": false
+      }
+    ],
+    "reference_route": {
+      "found": true,
+      "actions": "SUUUUUUSUUU",
+      "nodes": 39
+    },
+    "reference_scope": "Offline simulator analysis only; no oracle input supplied to policy."
+  }
+]

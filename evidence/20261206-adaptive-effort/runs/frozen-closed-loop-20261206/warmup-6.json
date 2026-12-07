@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-07T01:46:57.11512041Z",
+  "message": {
+    "role": "assistant",
+    "content": "Ready! How can I assist you today"
+  },
+  "done": true,
+  "done_reason": "length",
+  "total_duration": 501713183,
+  "load_duration": 22928003,
+  "prompt_eval_count": 18,
+  "prompt_eval_cached_count": 17,
+  "prompt_eval_duration": 193534000,
+  "eval_count": 8,
+  "eval_duration": 103161000
+}

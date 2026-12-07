@@ -1,0 +1,21 @@
+{
+  "status": "review",
+  "proposal_sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+  "planned_calls": 4,
+  "call_status_counts": {
+    "completed": 4,
+    "invalid": 0,
+    "unmetered": 0,
+    "failed": 0,
+    "missing": 0
+  },
+  "completed_pairs": 2,
+  "scored_rows": 24,
+  "statistical_units": 2,
+  "runtime_after_verified": true,
+  "generation_attempts_started": 5,
+  "heldout_executed": false,
+  "paid_model_api_used": false,
+  "automatic_retries": 0,
+  "limitation": "Two development snapshots; correlated counterfactual rows and common reference continuation, not full-policy or held-out results."
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "difficulty": "E",
+    "seed": 0,
+    "actions": "UUUSUUSSUSUUU",
+    "turns": 13,
+    "collisions": 0,
+    "goal": true,
+    "score": 87,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.0017953719998331508
+  },
+  {
+    "difficulty": "E",
+    "seed": 1,
+    "actions": "SUUUUUUSUUU",
+    "turns": 11,
+    "collisions": 0,
+    "goal": true,
+    "score": 89,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.001161828002295806
+  },
+  {
+    "difficulty": "E",
+    "seed": 2,
+    "actions": "UDUUUUUUUUU",
+    "turns": 11,
+    "collisions": 0,
+    "goal": true,
+    "score": 89,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.0015379300020867959
+  },
+  {
+    "difficulty": "E",
+    "seed": 3,
+    "actions": "SUUUUSUUUUU",
+    "turns": 11,
+    "collisions": 0,
+    "goal": true,
+    "score": 89,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.0009747239964781329
+  },
+  {
+    "difficulty": "H",
+    "seed": 0,
+    "actions": "UDUUDDUUSUSDUUUUUUU",
+    "turns": 19,
+    "collisions": 0,
+    "goal": true,
+    "score": 81,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.0025594180060579674
+  },
+  {
+    "difficulty": "H",
+    "seed": 1,
+    "actions": "SUUUDUUSUSDUSDUUUUU",
+    "turns": 19,
+    "collisions": 0,
+    "goal": true,
+    "score": 81,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.0029422769985103514
+  },
+  {
+    "difficulty": "H",
+    "seed": 2,
+    "actions": "UDUUSDUUUUDSUUUDUSUU",
+    "turns": 20,
+    "collisions": 0,
+    "goal": true,
+    "score": 80,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.0024085940003715223
+  },
+  {
+    "difficulty": "H",
+    "seed": 3,
+    "actions": "SUUUDDUUDDUUUDUUUSUUU",
+    "turns": 21,
+    "collisions": 0,
+    "goal": true,
+    "score": 79,
+    "forecast_mismatches": 0,
+    "planning_seconds": 0.002336037001441582
+  }
+]

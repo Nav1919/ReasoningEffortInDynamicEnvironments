@@ -1,0 +1,663 @@
+{
+  "observed_at_utc": "2026-12-06T22:48:44.549195+00:00",
+  "implementation_commit": "b7855ad91e03e3b02f3c285514fe5fbfda97c72e",
+  "branch": "agent/freeway-experiment-integration",
+  "scope": "Owner requested analysis and repair of zero-score local experiments",
+  "findings": {
+    "original_quick_collision_counts": {
+      "seed0": 25,
+      "seed1": 93
+    },
+    "fresh_safe_action_became_collision_after_59_turns": true,
+    "original_model_calls_were_valid_and_negative_results_preserved": true,
+    "all_three_quick_readiness_variants_failed_selected_development_state": true
+  },
+  "implemented_fixes": [
+    "Lossless public-observation cell/timer decoding",
+    "Past-only transition feedback and collision-loop context",
+    "Explicit response contracts, strict parsing and no silent oracle correction",
+    "Frozen-state comprehension/assessment gate before live batches",
+    "Independent observation-only positive control and time-matched clock diagnostic",
+    "Shared durable ledger and auditable operator reconciliation of finished reservations"
+  ],
+  "tests": {
+    "root": 114,
+    "separate_agent_suite": 170,
+    "local_accounting": 2
+  },
+  "trials": [
+    {
+      "profile": "grounded-v1",
+      "run_id": "dev-grounded-pilot-20261206",
+      "receipt": {
+        "run_id": "dev-grounded-pilot-20261206",
+        "protocol_sha256": "58add9031cbf463d0b6ee619908cd08db10a26fc4945bb3b3c4ab02a354c545c",
+        "state": "review",
+        "exit_code": 0,
+        "elapsed_seconds": 153.50354229999994,
+        "finished_utc": "2026-12-06T22:15:03.752145+00:00",
+        "reserved_seconds": 1200,
+        "prior_vps_reserved_seconds": 1200,
+        "owner_total_allowance_seconds": 3600,
+        "artifacts": "<EXPERIMENT_WORKSPACE>\\work\\local-experiments\\profiles\\grounded-v1\\runs\\dev-grounded-pilot-20261206",
+        "held_out_executed": false
+      },
+      "static_comprehension_gate": {
+        "passed": false,
+        "scope": "Development comprehension only; simulator reference labels were never supplied to the model.",
+        "checks": [
+          {
+            "case": 0,
+            "seed": 0,
+            "prefix": "UUU",
+            "mode": "quick",
+            "status": "completed",
+            "passed": false,
+            "elapsed_seconds": 0.4485041849998197,
+            "parsed_action": "U",
+            "error": null,
+            "counterfactuals_for_analysis_only": {
+              "U": {
+                "collision": true,
+                "terminal": false,
+                "score": 96.0
+              },
+              "D": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              },
+              "S": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              }
+            },
+            "assessment_correct": null,
+            "model_predicted_collisions": null
+          },
+          {
+            "case": 0,
+            "seed": 0,
+            "prefix": "UUU",
+            "mode": "deliberate",
+            "status": "completed",
+            "passed": true,
+            "elapsed_seconds": 121.83349809299989,
+            "parsed_action": "S",
+            "error": null,
+            "counterfactuals_for_analysis_only": {
+              "U": {
+                "collision": true,
+                "terminal": false,
+                "score": 96.0
+              },
+              "D": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              },
+              "S": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              }
+            },
+            "assessment_correct": null,
+            "model_predicted_collisions": null
+          }
+        ]
+      },
+      "completed_live_cells": 0,
+      "live_coverage": {
+        "starts": 2,
+        "input_records": 4,
+        "by_mode": {
+          "quick": {
+            "completed": 0,
+            "failed": 0,
+            "missing": 2
+          },
+          "deliberate": {
+            "completed": 0,
+            "failed": 0,
+            "missing": 2
+          }
+        },
+        "paired_metrics": {
+          "outcome": 0,
+          "seconds": 0,
+          "tokens": 0
+        },
+        "completed_pairs": 0
+      },
+      "new_generation_attempts": {
+        "started": 3,
+        "completed": 3,
+        "failed": 0
+      },
+      "protocol_source_revision": "b982cad2868b25d52ed55163367471f9a51d7283"
+    },
+    {
+      "profile": "grounded-table-v2",
+      "run_id": "dev-assessed-pilot-20261206",
+      "receipt": {
+        "run_id": "dev-assessed-pilot-20261206",
+        "protocol_sha256": "304829d195c536fd540a2ffee4e18e912d56d1f9dfd80c1eab7711a275a780f9",
+        "state": "review",
+        "exit_code": 0,
+        "elapsed_seconds": 153.74374029999944,
+        "finished_utc": "2026-12-06T22:23:32.135284+00:00",
+        "reserved_seconds": 1200,
+        "prior_vps_reserved_seconds": 1200,
+        "owner_total_allowance_seconds": 3600,
+        "artifacts": "<EXPERIMENT_WORKSPACE>\\work\\local-experiments\\profiles\\grounded-table-v2\\runs\\dev-assessed-pilot-20261206",
+        "held_out_executed": false
+      },
+      "static_comprehension_gate": {
+        "passed": false,
+        "scope": "Development comprehension only; simulator reference labels were never supplied to the model.",
+        "checks": [
+          {
+            "case": 0,
+            "seed": 0,
+            "prefix": "UUU",
+            "mode": "quick",
+            "status": "completed",
+            "passed": false,
+            "elapsed_seconds": 2.72881487199993,
+            "parsed_action": "U",
+            "error": null,
+            "counterfactuals_for_analysis_only": {
+              "U": {
+                "collision": true,
+                "terminal": false,
+                "score": 96.0
+              },
+              "D": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              },
+              "S": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              }
+            },
+            "assessment_correct": false,
+            "model_predicted_collisions": {
+              "U": false,
+              "S": false,
+              "D": false
+            }
+          },
+          {
+            "case": 0,
+            "seed": 0,
+            "prefix": "UUU",
+            "mode": "deliberate",
+            "status": "completed",
+            "passed": true,
+            "elapsed_seconds": 120.74266297600025,
+            "parsed_action": "S",
+            "error": null,
+            "counterfactuals_for_analysis_only": {
+              "U": {
+                "collision": true,
+                "terminal": false,
+                "score": 96.0
+              },
+              "D": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              },
+              "S": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              }
+            },
+            "assessment_correct": true,
+            "model_predicted_collisions": {
+              "U": true,
+              "S": false,
+              "D": false
+            }
+          }
+        ]
+      },
+      "completed_live_cells": 0,
+      "live_coverage": {
+        "starts": 2,
+        "input_records": 4,
+        "by_mode": {
+          "quick": {
+            "completed": 0,
+            "failed": 0,
+            "missing": 2
+          },
+          "deliberate": {
+            "completed": 0,
+            "failed": 0,
+            "missing": 2
+          }
+        },
+        "paired_metrics": {
+          "outcome": 0,
+          "seconds": 0,
+          "tokens": 0
+        },
+        "completed_pairs": 0
+      },
+      "new_generation_attempts": {
+        "started": 3,
+        "completed": 3,
+        "failed": 0
+      },
+      "protocol_source_revision": "b4a336dd7fbf626fb8cb0dddffc2cc1cc47e1b95"
+    },
+    {
+      "profile": "grounded-local-v3",
+      "run_id": "dev-localview-pilot-20261206",
+      "receipt": {
+        "run_id": "dev-localview-pilot-20261206",
+        "protocol_sha256": "c391de8b91ab7a5684e6c7a006336af016019362e0795b21ce33b76423ce62e6",
+        "state": "review",
+        "exit_code": 0,
+        "elapsed_seconds": 131.32884000000013,
+        "finished_utc": "2026-12-06T22:31:24.913743+00:00",
+        "reserved_seconds": 1200,
+        "prior_vps_reserved_seconds": 1200,
+        "owner_total_allowance_seconds": 3600,
+        "artifacts": "<EXPERIMENT_WORKSPACE>\\work\\local-experiments\\profiles\\grounded-local-v3\\runs\\dev-localview-pilot-20261206",
+        "held_out_executed": false
+      },
+      "static_comprehension_gate": {
+        "passed": false,
+        "scope": "Development comprehension only; simulator reference labels were never supplied to the model.",
+        "checks": [
+          {
+            "case": 0,
+            "seed": 0,
+            "prefix": "UUU",
+            "mode": "quick",
+            "status": "completed",
+            "passed": false,
+            "elapsed_seconds": 1.9178693969997767,
+            "parsed_action": "U",
+            "error": null,
+            "counterfactuals_for_analysis_only": {
+              "U": {
+                "collision": true,
+                "terminal": false,
+                "score": 96.0
+              },
+              "D": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              },
+              "S": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              }
+            },
+            "assessment_correct": false,
+            "model_predicted_collisions": {
+              "U": true,
+              "S": true,
+              "D": true
+            }
+          },
+          {
+            "case": 0,
+            "seed": 0,
+            "prefix": "UUU",
+            "mode": "deliberate",
+            "status": "completed",
+            "passed": false,
+            "elapsed_seconds": 97.21203278499979,
+            "parsed_action": "S",
+            "error": null,
+            "counterfactuals_for_analysis_only": {
+              "U": {
+                "collision": true,
+                "terminal": false,
+                "score": 96.0
+              },
+              "D": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              },
+              "S": {
+                "collision": false,
+                "terminal": false,
+                "score": 96.0
+              }
+            },
+            "assessment_correct": false,
+            "model_predicted_collisions": {
+              "U": true,
+              "S": false,
+              "D": true
+            }
+          }
+        ]
+      },
+      "completed_live_cells": 0,
+      "live_coverage": {
+        "starts": 2,
+        "input_records": 4,
+        "by_mode": {
+          "quick": {
+            "completed": 0,
+            "failed": 0,
+            "missing": 2
+          },
+          "deliberate": {
+            "completed": 0,
+            "failed": 0,
+            "missing": 2
+          }
+        },
+        "paired_metrics": {
+          "outcome": 0,
+          "seconds": 0,
+          "tokens": 0
+        },
+        "completed_pairs": 0
+      },
+      "new_generation_attempts": {
+        "started": 3,
+        "completed": 3,
+        "failed": 0
+      },
+      "protocol_source_revision": "d864d543a655518c8cfb00479e15d01150bf500d"
+    }
+  ],
+  "positive_control": {
+    "kind": "observation_only_positive_control",
+    "model_calls": 0,
+    "timing_mode": "zero_inference_logical_turns",
+    "not_llm_performance": true,
+    "runs": [
+      {
+        "requested_seed": 0,
+        "real_seed": 1000,
+        "actions": "UUUSUUSSUSUUU",
+        "turns": 13,
+        "success": true,
+        "score": 87.0,
+        "collisions": 0
+      },
+      {
+        "requested_seed": 1,
+        "real_seed": 1001,
+        "actions": "SUUUUUUSUUU",
+        "turns": 11,
+        "success": true,
+        "score": 89.0,
+        "collisions": 0
+      }
+    ]
+  },
+  "clock_calibration": {
+    "kind": "retrospective_development_clock_calibration",
+    "new_model_calls": 0,
+    "sources": [
+      {
+        "path": "static-0-quick.json",
+        "sha256": "b139a0ce20ba09d248568e176044c6a0a7f8ce6155ac2b135a315fd214ac622b"
+      },
+      {
+        "path": "static-0-deliberate.json",
+        "sha256": "5888a5b239fe79a1437f82437110c66305568169624ed6e74223f24bf24988f6"
+      }
+    ],
+    "calls": {
+      "quick": {
+        "seed": 0,
+        "prefix": "UUU",
+        "action": "U",
+        "tokens": 2,
+        "wall_seconds": 0.4485041849998197
+      },
+      "deliberate": {
+        "seed": 0,
+        "prefix": "UUU",
+        "action": "S",
+        "tokens": 7128,
+        "wall_seconds": 121.83349809299989
+      }
+    },
+    "paused_control": {
+      "quick": {
+        "collided_waiting": false,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": true,
+        "goal": false
+      },
+      "deliberate": {
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    },
+    "rows": [
+      {
+        "tokens_per_turn": 4000,
+        "initial_age_turns": 0,
+        "matched_horizon": 6,
+        "outcomes": {
+          "quick": {
+            "collided_waiting": false,
+            "utility": 1,
+            "collisions": 1,
+            "collided_on_action": true,
+            "goal": false,
+            "delay_turns": 0
+          },
+          "deliberate": {
+            "collided_waiting": false,
+            "utility": 3,
+            "collisions": 0,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 1
+          }
+        },
+        "deliberate_minus_quick_utility": 2
+      },
+      {
+        "tokens_per_turn": 4000,
+        "initial_age_turns": 2,
+        "matched_horizon": 8,
+        "outcomes": {
+          "quick": {
+            "collided_waiting": false,
+            "utility": 4,
+            "collisions": 0,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 0
+          },
+          "deliberate": {
+            "collided_waiting": false,
+            "utility": 2,
+            "collisions": 0,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 1
+          }
+        },
+        "deliberate_minus_quick_utility": -2
+      },
+      {
+        "tokens_per_turn": 1000,
+        "initial_age_turns": 0,
+        "matched_horizon": 12,
+        "outcomes": {
+          "quick": {
+            "collided_waiting": false,
+            "utility": 4,
+            "collisions": 1,
+            "collided_on_action": true,
+            "goal": false,
+            "delay_turns": 0
+          },
+          "deliberate": {
+            "collided_waiting": true,
+            "utility": 0,
+            "collisions": 1,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 7
+          }
+        },
+        "deliberate_minus_quick_utility": -4
+      },
+      {
+        "tokens_per_turn": 1000,
+        "initial_age_turns": 2,
+        "matched_horizon": 14,
+        "outcomes": {
+          "quick": {
+            "collided_waiting": false,
+            "utility": 6,
+            "collisions": 0,
+            "collided_on_action": false,
+            "goal": true,
+            "delay_turns": 0
+          },
+          "deliberate": {
+            "collided_waiting": true,
+            "utility": 0,
+            "collisions": 1,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 7
+          }
+        },
+        "deliberate_minus_quick_utility": -6
+      },
+      {
+        "tokens_per_turn": 250,
+        "initial_age_turns": 0,
+        "matched_horizon": 33,
+        "outcomes": {
+          "quick": {
+            "collided_waiting": false,
+            "utility": 6,
+            "collisions": 1,
+            "collided_on_action": true,
+            "goal": true,
+            "delay_turns": 0
+          },
+          "deliberate": {
+            "collided_waiting": true,
+            "utility": 0,
+            "collisions": 1,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 28
+          }
+        },
+        "deliberate_minus_quick_utility": -6
+      },
+      {
+        "tokens_per_turn": 250,
+        "initial_age_turns": 2,
+        "matched_horizon": 35,
+        "outcomes": {
+          "quick": {
+            "collided_waiting": false,
+            "utility": 6,
+            "collisions": 0,
+            "collided_on_action": false,
+            "goal": true,
+            "delay_turns": 0
+          },
+          "deliberate": {
+            "collided_waiting": true,
+            "utility": 1,
+            "collisions": 1,
+            "collided_on_action": false,
+            "goal": false,
+            "delay_turns": 28
+          }
+        },
+        "deliberate_minus_quick_utility": -5
+      }
+    ],
+    "limitations": [
+      "One selected development state; no generalization claim.",
+      "Recorded grounded prompt differs from the official age-study actor prompt.",
+      "Time-matched greedy-safe continuation is a common simulator reference, not an LLM policy.",
+      "Logical-clock counterfactuals are separate from measured wall-clock episodes."
+    ]
+  },
+  "readiness": {
+    "local_gpu_runtime_operational": true,
+    "current_llm_live_comparison_ready": false,
+    "further_prompt_search_stopped": true,
+    "new_heldout_model_calls": 0,
+    "paid_model_api_calls": 0,
+    "automatic_local_discord_dispatch_enabled": false
+  },
+  "budget": {
+    "original_total_ceiling_seconds": 3600,
+    "prior_vps_reservation_seconds": 1200,
+    "local_ledger": [
+      {
+        "id": "dev-gpu-pilot-20261206",
+        "protocol_sha256": "180bf7b6cbf42af02dd80506ce08009299db629db4a0c86c2697e20f2fd55609",
+        "reserved_seconds": 540,
+        "state": "review"
+      },
+      {
+        "id": "dev-grounded-pilot-20261206",
+        "protocol_sha256": "58add9031cbf463d0b6ee619908cd08db10a26fc4945bb3b3c4ab02a354c545c",
+        "reserved_seconds": 184,
+        "state": "review"
+      },
+      {
+        "id": "dev-assessed-pilot-20261206",
+        "protocol_sha256": "304829d195c536fd540a2ffee4e18e912d56d1f9dfd80c1eab7711a275a780f9",
+        "reserved_seconds": 184,
+        "state": "review"
+      },
+      {
+        "id": "dev-localview-pilot-20261206",
+        "protocol_sha256": "c391de8b91ab7a5684e6c7a006336af016019362e0795b21ce33b76423ce62e6",
+        "reserved_seconds": 1200,
+        "state": "review"
+      }
+    ],
+    "accounted_and_reserved_total_seconds": 3308,
+    "reconciliation_audits": [
+      "completed-reservation-reconciliation.json",
+      "completed-reservation-reconciliation-assessed.json"
+    ]
+  },
+  "next_proposal": {
+    "file": "proposed-token-clock-pilot.json",
+    "sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+    "execution_authorized": false,
+    "requested_max_runtime_seconds": 1200,
+    "reason_for_review": "Change from live wall-clock episodes to the existing token-clock single-decision protocol",
+    "model": "same qwen3:8b digest; existing actor prompts; development seeds 2 and 3; no model shopping"
+  },
+  "limitations": [
+    "Three adaptive development variants on one known critical state; no held-out or global model-capability claim.",
+    "Algorithmic positive-control scores 87/89 are not LLM results.",
+    "Clock crossover is a retrospective one-state diagnostic with a common reference continuation, not a new benchmark finding.",
+    "Input and harness repairs have not produced a ready quick LLM policy; current live reruns remain blocked."
+  ]
+}

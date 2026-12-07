@@ -1,0 +1,28 @@
+{
+  "revision": "f8fe917f1187f19e6030c677a91b5bbc408b34e9",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "difficulties": [
+    "E",
+    "H"
+  ],
+  "radii": [
+    null,
+    2,
+    1
+  ],
+  "policies": [
+    "memoryless",
+    "history"
+  ],
+  "horizon": 24,
+  "max_turns": 100,
+  "max_episodes": 48,
+  "paid_calls": 0,
+  "paid_cost_usd": 0,
+  "heldout": false
+}

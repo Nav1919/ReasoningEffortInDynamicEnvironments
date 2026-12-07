@@ -1,0 +1,107 @@
+{
+  "observed_at_utc": "2026-12-06T21:15:02.850168+00:00",
+  "commit": "1908c59a5a5c56280544c55a4d10a893cbceb346",
+  "branch": "agent/freeway-experiment-integration",
+  "base": "e4bdc86feafa9779c5dc2cccafda95d612fd23e9",
+  "receipt": {
+    "run_id": "dev-pilot-20261206",
+    "protocol_sha256": "76a1858b667695ed7080497fd636f3149163faa4cffe1834076cc618982c3669",
+    "state": "review",
+    "exit_code": 0,
+    "elapsed_seconds": 303.42797105107456,
+    "reserved_seconds": 1200,
+    "finished_utc": "2026-12-06T21:09:40.746501+00:00",
+    "artifacts": "/var/lib/hermes-experiments/runs/dev-pilot-20261206",
+    "held_out_authorized": false
+  },
+  "cells": [
+    {
+      "start": "0",
+      "mode": "quick",
+      "status": "completed",
+      "error": "",
+      "seconds": 141.27952375402674,
+      "tokens": 4,
+      "outcome": 0.0
+    },
+    {
+      "start": "0",
+      "mode": "deliberate",
+      "status": "failed",
+      "error": "Recorded inference failure; no retry",
+      "seconds": 120.354844086105,
+      "tokens": null,
+      "outcome": 0.0
+    },
+    {
+      "start": "1",
+      "mode": "deliberate",
+      "status": "missing",
+      "error": "Not attempted after stop",
+      "seconds": null,
+      "tokens": null,
+      "outcome": null
+    },
+    {
+      "start": "1",
+      "mode": "quick",
+      "status": "missing",
+      "error": "Not attempted after stop",
+      "seconds": null,
+      "tokens": null,
+      "outcome": null
+    }
+  ],
+  "generation_attempts_started": 4,
+  "generation_attempts_completed": 3,
+  "generation_attempts_failed": 1,
+  "generation_failures": [
+    {
+      "error": "TimeoutError: timed out",
+      "elapsed_seconds": 120.10180309601128
+    }
+  ],
+  "tests": {
+    "root_discovery": 102,
+    "tests_directory": 170,
+    "supervisor_accounting": 3,
+    "owner_approval_boundary": 4
+  },
+  "completed_matched_pairs": 0,
+  "held_out_executed": false,
+  "incremental_inference_spending_usd": 0,
+  "research_blocker": "CPU Qwen3:8b latency is unsuitable for this one-second clock; no completed comparison pair. Deliberate call hit frozen 120s timeout. No rescue retry or model/config change.",
+  "automatic_overnight_dispatch_enabled": false,
+  "review_task_id": "t_cb15327e",
+  "local_recovery_verification": {
+    "branch": "refs/heads/agent/freeway-experiment-integration",
+    "verified_commit": "1908c59a5a5c56280544c55a4d10a893cbceb346",
+    "duplicate_protocol_refused": true,
+    "duplicate_started_no_new_requests": true,
+    "local_backup_sqlite_restore_verified": true,
+    "restored_ledger_rows": [
+      [
+        "dev-pilot-20261206",
+        "76a1858b667695ed7080497fd636f3149163faa4cffe1834076cc618982c3669",
+        1200,
+        "review"
+      ]
+    ],
+    "no_model_calls": true
+  },
+  "offsite_recovery_verification": {
+    "verified_utc": "2026-12-06T21:18:12.956336+00:00",
+    "offsite_snapshot": "a9d8cf56",
+    "experiment_ledger_restored_and_integrity_checked": true,
+    "run_rows": [
+      [
+        "dev-pilot-20261206",
+        "76a1858b667695ed7080497fd636f3149163faa4cffe1834076cc618982c3669",
+        1200,
+        "review"
+      ]
+    ],
+    "scope": "Targeted SQLite ledger restore; no full repository scan or spending-cap increase"
+  },
+  "review_task_status": "blocked on measured CPU throughput; review evidence retained"
+}

@@ -2,8 +2,25 @@
 
 An LLM can improve a decision by thinking longer, but its observation can become
 stale while the world changes. We investigate when an agent should act, think
-longer, or look again. Current work is a preliminary Freeway pilot, not an
-implemented freshness-aware controller or a validated routing benchmark.
+longer, or look again. The December 6 study now includes fixed and adaptive
+reasoning experiments, observation history, partial-observation planning,
+matched validation and held-out snapshot comparisons, and a supplementary
+closed-loop evaluation. Adaptive reasoning did not consistently outperform
+the strongest fixed baseline; negative results are preserved.
+
+## December 6 research handoff
+
+- [Research synthesis and evidence index](evidence/20261206-adaptive-effort/README.md)
+- [Frozen held-out result and figure](evidence/20261206-adaptive-effort/runs/clock-policy-heldout-20261206/REPORT.md)
+- [Supplementary full-game result](evidence/20261206-adaptive-effort/runs/frozen-closed-loop-20261206/REPORT.md)
+- [Archived experiment collectors and offline verification](scripts/research_runs/README.md)
+
+This study is a partial-observation extension of the original Freeway
+benchmark. It uses a measured-inference logical clock and GPT-6 Luna with
+native effort levels, optionally routed by local Qwen3:8B. The frozen
+snapshot evaluation and supplemental game results are reported separately;
+see the evidence for limitations, including seed counts and the absence of
+consistent adaptive or gameplay superiority.
 
 ## Install
 

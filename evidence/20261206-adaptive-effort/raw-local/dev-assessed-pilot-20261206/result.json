@@ -1,0 +1,11 @@
+{
+  "status": "review",
+  "protocol_sha256": "304829d195c536fd540a2ffee4e18e912d56d1f9dfd80c1eab7711a275a780f9",
+  "episodes": [],
+  "recorded_cells": 4,
+  "completed_cells": 0,
+  "static_comprehension_gate_passed": false,
+  "held_out_executed": false,
+  "inference_charge_usd": 0,
+  "limitation": "Development pilot only; no adaptive-policy or held-out gain claim."
+}

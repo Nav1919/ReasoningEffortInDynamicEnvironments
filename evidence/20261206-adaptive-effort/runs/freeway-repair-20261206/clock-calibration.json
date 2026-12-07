@@ -1,0 +1,198 @@
+{
+  "kind": "retrospective_development_clock_calibration",
+  "new_model_calls": 0,
+  "sources": [
+    {
+      "path": "static-0-quick.json",
+      "sha256": "b139a0ce20ba09d248568e176044c6a0a7f8ce6155ac2b135a315fd214ac622b"
+    },
+    {
+      "path": "static-0-deliberate.json",
+      "sha256": "5888a5b239fe79a1437f82437110c66305568169624ed6e74223f24bf24988f6"
+    }
+  ],
+  "calls": {
+    "quick": {
+      "seed": 0,
+      "prefix": "UUU",
+      "action": "U",
+      "tokens": 2,
+      "wall_seconds": 0.4485041849998197
+    },
+    "deliberate": {
+      "seed": 0,
+      "prefix": "UUU",
+      "action": "S",
+      "tokens": 7128,
+      "wall_seconds": 121.83349809299989
+    }
+  },
+  "paused_control": {
+    "quick": {
+      "collided_waiting": false,
+      "utility": 0,
+      "collisions": 1,
+      "collided_on_action": true,
+      "goal": false
+    },
+    "deliberate": {
+      "collided_waiting": false,
+      "utility": 2,
+      "collisions": 0,
+      "collided_on_action": false,
+      "goal": false
+    }
+  },
+  "rows": [
+    {
+      "tokens_per_turn": 4000,
+      "initial_age_turns": 0,
+      "matched_horizon": 6,
+      "outcomes": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 1,
+          "collisions": 1,
+          "collided_on_action": true,
+          "goal": false,
+          "delay_turns": 0
+        },
+        "deliberate": {
+          "collided_waiting": false,
+          "utility": 3,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 1
+        }
+      },
+      "deliberate_minus_quick_utility": 2
+    },
+    {
+      "tokens_per_turn": 4000,
+      "initial_age_turns": 2,
+      "matched_horizon": 8,
+      "outcomes": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 4,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 0
+        },
+        "deliberate": {
+          "collided_waiting": false,
+          "utility": 2,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 1
+        }
+      },
+      "deliberate_minus_quick_utility": -2
+    },
+    {
+      "tokens_per_turn": 1000,
+      "initial_age_turns": 0,
+      "matched_horizon": 12,
+      "outcomes": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 4,
+          "collisions": 1,
+          "collided_on_action": true,
+          "goal": false,
+          "delay_turns": 0
+        },
+        "deliberate": {
+          "collided_waiting": true,
+          "utility": 0,
+          "collisions": 1,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 7
+        }
+      },
+      "deliberate_minus_quick_utility": -4
+    },
+    {
+      "tokens_per_turn": 1000,
+      "initial_age_turns": 2,
+      "matched_horizon": 14,
+      "outcomes": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 6,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": true,
+          "delay_turns": 0
+        },
+        "deliberate": {
+          "collided_waiting": true,
+          "utility": 0,
+          "collisions": 1,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 7
+        }
+      },
+      "deliberate_minus_quick_utility": -6
+    },
+    {
+      "tokens_per_turn": 250,
+      "initial_age_turns": 0,
+      "matched_horizon": 33,
+      "outcomes": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 6,
+          "collisions": 1,
+          "collided_on_action": true,
+          "goal": true,
+          "delay_turns": 0
+        },
+        "deliberate": {
+          "collided_waiting": true,
+          "utility": 0,
+          "collisions": 1,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 28
+        }
+      },
+      "deliberate_minus_quick_utility": -6
+    },
+    {
+      "tokens_per_turn": 250,
+      "initial_age_turns": 2,
+      "matched_horizon": 35,
+      "outcomes": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 6,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": true,
+          "delay_turns": 0
+        },
+        "deliberate": {
+          "collided_waiting": true,
+          "utility": 1,
+          "collisions": 1,
+          "collided_on_action": false,
+          "goal": false,
+          "delay_turns": 28
+        }
+      },
+      "deliberate_minus_quick_utility": -5
+    }
+  ],
+  "limitations": [
+    "One selected development state; no generalization claim.",
+    "Recorded grounded prompt differs from the official age-study actor prompt.",
+    "Time-matched greedy-safe continuation is a common simulator reference, not an LLM policy.",
+    "Logical-clock counterfactuals are separate from measured wall-clock episodes."
+  ]
+}

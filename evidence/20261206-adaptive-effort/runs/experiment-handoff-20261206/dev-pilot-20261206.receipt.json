@@ -1,0 +1,11 @@
+{
+  "run_id": "dev-pilot-20261206",
+  "protocol_sha256": "76a1858b667695ed7080497fd636f3149163faa4cffe1834076cc618982c3669",
+  "state": "review",
+  "exit_code": 0,
+  "elapsed_seconds": 303.42797105107456,
+  "reserved_seconds": 1200,
+  "finished_utc": "2026-12-06T21:09:40.746501+00:00",
+  "artifacts": "/var/lib/hermes-experiments/runs/dev-pilot-20261206",
+  "held_out_authorized": false
+}

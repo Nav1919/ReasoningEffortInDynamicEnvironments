@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "proposal_sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+  "source": "Owner approval in this Codex chat",
+  "decision": "Approve the token-clock pilot",
+  "recorded_utc": "2026-12-06T23:07:09.667758+00:00",
+  "max_runtime_seconds": 1200,
+  "paid_model_api_cap_usd": 0
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "comparison_allowed": false,
+  "issues": [
+    {
+      "code": "unexpected_episode",
+      "location": "episodes[0]",
+      "detail": "episode is not an expected held-out cell"
+    },
+    {
+      "code": "unexpected_episode",
+      "location": "episodes[1]",
+      "detail": "episode is not an expected held-out cell"
+    },
+    {
+      "code": "unexpected_episode",
+      "location": "episodes[2]",
+      "detail": "episode is not an expected held-out cell"
+    },
+    {
+      "code": "unexpected_episode",
+      "location": "episodes[3]",
+      "detail": "episode is not an expected held-out cell"
+    },
+    {
+      "code": "missing_episode",
+      "location": "5/wall-clock/deliberate",
+      "detail": "no episode recorded"
+    },
+    {
+      "code": "missing_episode",
+      "location": "5/wall-clock/quick",
+      "detail": "no episode recorded"
+    },
+    {
+      "code": "missing_episode",
+      "location": "6/wall-clock/deliberate",
+      "detail": "no episode recorded"
+    },
+    {
+      "code": "missing_episode",
+      "location": "6/wall-clock/quick",
+      "detail": "no episode recorded"
+    },
+    {
+      "code": "missing_episode",
+      "location": "7/wall-clock/deliberate",
+      "detail": "no episode recorded"
+    },
+    {
+      "code": "missing_episode",
+      "location": "7/wall-clock/quick",
+      "detail": "no episode recorded"
+    },
+    {
+      "code": "development_only",
+      "location": "protocol",
+      "detail": "No held-out start was run. Development evidence cannot pass the held-out gate."
+    }
+  ],
+  "expected_episodes": 6,
+  "recorded_episodes": 4,
+  "coverage": [
+    {
+      "start_id": "5",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "recorded": 0,
+      "completed": 0
+    },
+    {
+      "start_id": "5",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "recorded": 0,
+      "completed": 0
+    },
+    {
+      "start_id": "6",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "recorded": 0,
+      "completed": 0
+    },
+    {
+      "start_id": "6",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "recorded": 0,
+      "completed": 0
+    },
+    {
+      "start_id": "7",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "recorded": 0,
+      "completed": 0
+    },
+    {
+      "start_id": "7",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "recorded": 0,
+      "completed": 0
+    }
+  ]
+}

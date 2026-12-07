@@ -1,0 +1,143 @@
+{
+  "snapshot_id": "H-s0-t27-244",
+  "age": 2,
+  "seconds_per_turn": 2,
+  "router": {
+    "request": {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The ultimate goal is to reach y=9 by making forward progress. You are at y=4.\nBalance that progress against avoiding cars. Avoiding a car keeps lanes already gained. It does not replace reaching y=9. While you are below y=9, U is the only move that gains a lane toward y=9, so choose it when the lane above is open. U into a block throws away the lanes already gained and makes the goal harder.\nD spends one lane of that progress to get out of the way. Choose D when U would hit a block and stepping back avoids it; the lane you give up is the cost of keeping the rest. Use S when U would hit and the current lane stays clear, because D would spend progress you do not need to give up. Waiting below y=9 until the episode ends loses.\nU increases y by 1. D decreases y by 1. S leaves y unchanged.\nWhen the context contains Advice, take that advice into account. It describes which gaps open, which gaps close, and which cars wrap onto x=0. The JSON is the current board. If the advice and the JSON disagree about a position, follow the JSON for this turn.\nHow to read the JSON:\nstate.player_states is the player's current y. 0 is the start below the road, 1 through 8 are the lanes from bottom to top, and 9 is the goal above the road. The player stays at x=0.\nEach state.car_states entry is one block: [lane_y, head_x, direction, speed, length].\nlane_y is the block's lane. head_x is its front, in units of 1/12 of a board column, not a column of the text drawing. x=0 is the player's crossing point. Positive head_x is to the right of the player. Negative head_x is to the left.\ndirection is \"right\" or \"left\". speed is how far the block moves each turn, given as a positive distance. length is how far the body extends behind the head.\nThe tail is head_x-length for \"right\" and head_x+length for \"left\". The body covers the span from the tail to the head. A block hits the player when that span covers x=0 in the player's lane after the blocks move.\nIn state_string the first line is y=9 and the last line is y=0. P marks the player. The drawing and the numbers are the same moment.\ngame_turn is how many turns have already been played. The episode ends on reaching y=9 or after 100 turns.\nThe player moves first. Reaching y=9 ends the episode before the blocks move. Otherwise each block then moves by its speed in its direction and can wrap around the board, and the hit is checked after that move. A head on x=0 now can leave x=0 after it moves. A head far from x=0 can wrap onto x=0.\nUse the JSON to see where each block will go in the future, and base the decision on that.\nChoose U, D, or S.\n\nContext:\nObservation:\n{\"state_string\": \".    .    .    .    .    .    .    .    .    \\n/2>  .    .    .    /2>  .    .    .    .    \\n.    .    .    .    /2>  .    .    .    .    \\n.    .    .    .    /2>  .    .    .    .    \\n.    .    .    /1>  .    .    /1>  .    .    \\n.    .    .    /1>  P    .    /1>  .    .    \\n.    .    .    /1>  .    .    /1>  .    .    \\nx    x    .    .    .    .    .    .    .    \\nx    x    .    .    .    .    .    .    .    \\n.    .    .    .    .    .    .    .    .    \\n\", \"game_turn\": 27, \"state\": {\"player_states\": 4, \"car_states\": [[1, -60, \"left\", 36, 35], [2, -60, \"left\", 36, 35], [3, 60, \"right\", 12, 11], [3, 24, \"right\", 12, 11], [3, -12, \"right\", 12, 11], [4, 60, \"right\", 12, 11], [4, 24, \"right\", 12, 11], [4, -12, \"right\", 12, 11], [5, 60, \"right\", 12, 11], [5, 24, \"right\", 12, 11], [5, -12, \"right\", 12, 11], [6, 0, \"right\", 6, 11], [7, 0, \"right\", 6, 11], [8, 0, \"right\", 6, 11], [8, -48, \"right\", 6, 11]], \"game_turn\": 27}}\n\nInstead of choosing a move, select the reasoning effort for a separate Freeway decision model. Consider ambiguity, collision risk, observation age and the cost of waiting while cars move. Low is quickest; high may improve accuracy but risks stale information. Reply with exactly low, medium or high.\nObservation age: 2 turns. Seconds per turn: 2.\n"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    "status": "completed",
+    "response": {
+      "model": "qwen3:8b",
+      "created_at": "2026-12-06T23:49:48.020954155Z",
+      "message": {
+        "role": "assistant",
+        "content": "medium"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 660433441,
+      "load_duration": 21662705,
+      "prompt_eval_count": 1252,
+      "prompt_eval_cached_count": 22,
+      "prompt_eval_duration": 415097000,
+      "eval_count": 2,
+      "eval_duration": 17772000
+    },
+    "value": "medium",
+    "elapsed_seconds": 1.1347731999994721
+  },
+  "policies": [
+    {
+      "policy": "low",
+      "effort": "low",
+      "status": "completed",
+      "action": "U",
+      "usage": {
+        "input_tokens": 1136,
+        "input_tokens_details": {
+          "cache_write_tokens": 1133,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1133
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 272,
+        "output_tokens_details": {
+          "reasoning_tokens": 265
+        },
+        "total_tokens": 1408
+      },
+      "reported_model": "gpt-6-luna",
+      "elapsed_seconds": 2.191116599999077
+    },
+    {
+      "policy": "medium",
+      "effort": "medium",
+      "status": "completed",
+      "action": "U",
+      "usage": {
+        "input_tokens": 1136,
+        "input_tokens_details": {
+          "cache_write_tokens": 1133,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1133
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 438,
+        "output_tokens_details": {
+          "reasoning_tokens": 431
+        },
+        "total_tokens": 1574
+      },
+      "reported_model": "gpt-6-luna",
+      "elapsed_seconds": 3.891954700000497
+    },
+    {
+      "policy": "high",
+      "effort": "high",
+      "status": "completed",
+      "action": "U",
+      "usage": {
+        "input_tokens": 1136,
+        "input_tokens_details": {
+          "cache_write_tokens": 1133,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1133
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1166,
+        "output_tokens_details": {
+          "reasoning_tokens": 1159
+        },
+        "total_tokens": 2302
+      },
+      "reported_model": "gpt-6-luna",
+      "elapsed_seconds": 7.57315650000055
+    },
+    {
+      "policy": "adaptive",
+      "effort": "medium",
+      "status": "completed",
+      "action": "U",
+      "usage": {
+        "input_tokens": 1136,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 1133
+        },
+        "output_tokens": 753,
+        "output_tokens_details": {
+          "reasoning_tokens": 746
+        },
+        "total_tokens": 1889
+      },
+      "reported_model": "gpt-6-luna",
+      "elapsed_seconds": 6.614026699999158
+    }
+  ]
+}

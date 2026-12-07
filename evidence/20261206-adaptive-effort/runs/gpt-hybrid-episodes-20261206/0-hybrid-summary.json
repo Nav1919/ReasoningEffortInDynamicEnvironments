@@ -1,0 +1,24 @@
+{
+  "seed": 0,
+  "policy": "hybrid",
+  "termination": "goal",
+  "calls": 12,
+  "invalid": 0,
+  "refreshes": 0,
+  "stale_applied": 8,
+  "overrides": 0,
+  "guard_seconds": 0.0039027000002533896,
+  "efforts": {
+    "low": 12
+  },
+  "inference_seconds": 14.363179000003583,
+  "input_tokens": 13737,
+  "output_tokens": 1248,
+  "reasoning_tokens": 1164,
+  "turns": 21,
+  "collisions": 1,
+  "goal": true,
+  "y": 0,
+  "score": 79.0,
+  "actual_seed": 1000
+}

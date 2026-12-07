@@ -1,0 +1,162 @@
+{
+  "order": [
+    [
+      5,
+      1,
+      "history_medium"
+    ],
+    [
+      5,
+      4,
+      "clock_state"
+    ],
+    [
+      5,
+      1,
+      "qwen_gated"
+    ],
+    [
+      5,
+      4,
+      "history_medium"
+    ],
+    [
+      5,
+      1,
+      "clock_state"
+    ],
+    [
+      5,
+      4,
+      "qwen_gated"
+    ],
+    [
+      6,
+      4,
+      "qwen_gated"
+    ],
+    [
+      6,
+      1,
+      "clock_state"
+    ],
+    [
+      6,
+      4,
+      "history_medium"
+    ],
+    [
+      6,
+      1,
+      "qwen_gated"
+    ],
+    [
+      6,
+      4,
+      "clock_state"
+    ],
+    [
+      6,
+      1,
+      "history_medium"
+    ]
+  ],
+  "seeds": [
+    5,
+    6
+  ],
+  "difficulty": "H",
+  "radius": 1,
+  "clocks": [
+    1,
+    4
+  ],
+  "model": "gpt-6-luna",
+  "router_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "config": {
+    "clock_only": {
+      "1": [
+        "memoryless",
+        "medium"
+      ],
+      "4": [
+        "history",
+        "medium"
+      ]
+    },
+    "clock_and_state": {
+      "1:0": [
+        "history",
+        "low"
+      ],
+      "1:1": [
+        "memoryless",
+        "medium"
+      ],
+      "4:0": [
+        "history",
+        "low"
+      ],
+      "4:1": [
+        "history",
+        "medium"
+      ]
+    },
+    "group_counts": {
+      "1:0": 6,
+      "1:1": 18,
+      "4:0": 6,
+      "4:1": 18
+    },
+    "development_mean_utility": {
+      "1": {
+        "memoryless:low": 0.125,
+        "memoryless:medium": 0.20833333333333334,
+        "history:low": 0.16666666666666666,
+        "history:medium": -0.08333333333333333
+      },
+      "1:0": {
+        "memoryless:low": -0.8333333333333334,
+        "memoryless:medium": -1.1666666666666667,
+        "history:low": 0.5,
+        "history:medium": -1.8333333333333333
+      },
+      "1:1": {
+        "memoryless:low": 0.4444444444444444,
+        "memoryless:medium": 0.6666666666666666,
+        "history:low": 0.05555555555555555,
+        "history:medium": 0.5
+      },
+      "4": {
+        "memoryless:low": 0.7083333333333334,
+        "memoryless:medium": 1.0833333333333333,
+        "history:low": 0.6666666666666666,
+        "history:medium": 1.25
+      },
+      "4:0": {
+        "memoryless:low": 0.6666666666666666,
+        "memoryless:medium": 0.6666666666666666,
+        "history:low": 0.6666666666666666,
+        "history:medium": 0.6666666666666666
+      },
+      "4:1": {
+        "memoryless:low": 0.7222222222222222,
+        "memoryless:medium": 1.2222222222222223,
+        "history:low": 0.6666666666666666,
+        "history:medium": 1.4444444444444444
+      }
+    }
+  },
+  "frozen_policy_sha256": "1bbd5f3414bc768d48296084b0ba1c0dfa38e5d79efd90c4a664eb91b7b03311",
+  "revision": "f1f978fdb0460787dda754eac6248fe109e18846",
+  "max_turns": 100,
+  "max_calls_per_episode": 100,
+  "max_runtime_per_seed": 1200,
+  "paid_cap_usd": 2.0,
+  "prior_conservative_usd": 0.8085870000000001,
+  "max_input_bytes_plus_overhead": 10000,
+  "max_output_tokens": 2048,
+  "max_next_request_cost_usd": 0.007048,
+  "budget": "Reserve conservative bound before every request; reconcile metered usage immediately, no retries; stop if unmapped or incomplete billing evidence.",
+  "scope": "Supplementary closed-loop reuse of two prior test seeds, not a second independent held-out set. No tuning."
+}

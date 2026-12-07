@@ -1,0 +1,90 @@
+{
+  "config": {
+    "clock_only": {
+      "1": [
+        "memoryless",
+        "medium"
+      ],
+      "4": [
+        "history",
+        "medium"
+      ]
+    },
+    "clock_and_state": {
+      "1:0": [
+        "history",
+        "low"
+      ],
+      "1:1": [
+        "memoryless",
+        "medium"
+      ],
+      "4:0": [
+        "history",
+        "low"
+      ],
+      "4:1": [
+        "history",
+        "medium"
+      ]
+    },
+    "group_counts": {
+      "1:0": 6,
+      "1:1": 18,
+      "4:0": 6,
+      "4:1": 18
+    },
+    "development_mean_utility": {
+      "1": {
+        "memoryless:low": 0.125,
+        "memoryless:medium": 0.20833333333333334,
+        "history:low": 0.16666666666666666,
+        "history:medium": -0.08333333333333333
+      },
+      "1:0": {
+        "memoryless:low": -0.8333333333333334,
+        "memoryless:medium": -1.1666666666666667,
+        "history:low": 0.5,
+        "history:medium": -1.8333333333333333
+      },
+      "1:1": {
+        "memoryless:low": 0.4444444444444444,
+        "memoryless:medium": 0.6666666666666666,
+        "history:low": 0.05555555555555555,
+        "history:medium": 0.5
+      },
+      "4": {
+        "memoryless:low": 0.7083333333333334,
+        "memoryless:medium": 1.0833333333333333,
+        "history:low": 0.6666666666666666,
+        "history:medium": 1.25
+      },
+      "4:0": {
+        "memoryless:low": 0.6666666666666666,
+        "memoryless:medium": 0.6666666666666666,
+        "history:low": 0.6666666666666666,
+        "history:medium": 0.6666666666666666
+      },
+      "4:1": {
+        "memoryless:low": 0.7222222222222222,
+        "memoryless:medium": 1.2222222222222223,
+        "history:low": 0.6666666666666666,
+        "history:medium": 1.4444444444444444
+      }
+    }
+  },
+  "validation_policy_sha256": "8813f70b609f7507b9e8a92c51ccb9707e5240d32bdae8874fcc33fa8bbd161e",
+  "validation_seed": 4,
+  "heldout_seeds": [
+    5,
+    6,
+    7
+  ],
+  "qwen_rule": "Only slow complex cases invoke Qwen. Its effort choice overrides the calibrated effort; memory choice remains calibrated. No routing call on fast/simple cases.",
+  "revision": "a6a7b8a3e28a52a8476e48c2c811faa476879ea7",
+  "model": "gpt-6-luna",
+  "max_actor_calls": 144,
+  "max_router_calls": 36,
+  "selection": "12 trajectories per seed, deterministic RNG 100*seed+i, physical state deduplication, up to 4 per category per seed",
+  "acceptance": "Report every result, no refitting, no retry, no additional held-out collection; 1s and 4s clocks."
+}

@@ -1,0 +1,48 @@
+{
+  "order": [
+    [
+      2,
+      "memoryless"
+    ],
+    [
+      2,
+      "history"
+    ],
+    [
+      2,
+      "selective"
+    ],
+    [
+      3,
+      "selective"
+    ],
+    [
+      3,
+      "history"
+    ],
+    [
+      3,
+      "memoryless"
+    ]
+  ],
+  "seeds": [
+    2,
+    3
+  ],
+  "difficulty": "H",
+  "radius": 1,
+  "seconds_per_turn": 4,
+  "max_calls_per_episode": 30,
+  "max_actor_calls": 180,
+  "model": "gpt-6-luna",
+  "router": "qwen3:8b",
+  "router_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "paid_cap_usd": 2,
+  "previous_conservative_usd": 0.5808405,
+  "estimated_upper_bound_usd": 1.26864,
+  "max_input_bytes_plus_overhead": 10000,
+  "max_runtime_seconds": 1200,
+  "revision": "4e205b3d1944e66d3d58fa4528d8ea8bc4b81959",
+  "gate": "Invoke Qwen only if a public next-step risk is fractional, or U and S both risky, and 2.3s actor + .7s router budget fits the 4s turn.",
+  "interpretation": "Same actor prompt and native low effort for memory ablation, identical observation projection; selective arm uses history plus gate and measured Qwen overhead."
+}

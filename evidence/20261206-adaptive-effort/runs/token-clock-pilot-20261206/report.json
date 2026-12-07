@@ -1,0 +1,288 @@
+{
+  "run_id": "dev-token-clock-20261206",
+  "proposal_sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+  "collector_revision": "ceaebcd30f08a56397fef7f7e1604cb5e500c2c3",
+  "receipt": {
+    "run_id": "dev-token-clock-20261206",
+    "protocol_sha256": "ef4e1cfbf00d13ea73e5504dde281b0ad33511d0d676f1c45168836a0311981e",
+    "proposal_sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+    "state": "review",
+    "exit_code": 0,
+    "elapsed_seconds": 197.65400690000024,
+    "reserved_seconds": 1200,
+    "finished_utc": "2026-12-06T23:10:30.180107+00:00",
+    "collector_revision": "ceaebcd30f08a56397fef7f7e1604cb5e500c2c3",
+    "artifacts": "<EXPERIMENT_WORKSPACE>\\work\\local-experiments\\profiles\\token-clock-v1\\runs\\dev-token-clock-20261206",
+    "heldout_executed": false,
+    "paid_model_api_used": false
+  },
+  "result": {
+    "status": "review",
+    "proposal_sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+    "planned_calls": 4,
+    "call_status_counts": {
+      "completed": 4,
+      "invalid": 0,
+      "unmetered": 0,
+      "failed": 0,
+      "missing": 0
+    },
+    "completed_pairs": 2,
+    "scored_rows": 24,
+    "statistical_units": 2,
+    "runtime_after_verified": true,
+    "generation_attempts_started": 5,
+    "heldout_executed": false,
+    "paid_model_api_used": false,
+    "automatic_retries": 0,
+    "limitation": "Two development snapshots; correlated counterfactual rows and common reference continuation, not full-policy or held-out results."
+  },
+  "calls": [
+    {
+      "seed": 2,
+      "real_seed": 1002,
+      "prefix": "UUU",
+      "mode": "quick",
+      "status": "completed",
+      "action": "U",
+      "output_tokens": 2,
+      "prompt_tokens": 1256,
+      "elapsed_seconds": 0.4227566270001262,
+      "error": null
+    },
+    {
+      "seed": 2,
+      "real_seed": 1002,
+      "prefix": "UUU",
+      "mode": "deliberate",
+      "status": "completed",
+      "action": "D",
+      "output_tokens": 4325,
+      "prompt_tokens": 1250,
+      "elapsed_seconds": 67.99069060500005,
+      "error": null
+    },
+    {
+      "seed": 3,
+      "real_seed": 1003,
+      "prefix": "UUU",
+      "mode": "quick",
+      "status": "completed",
+      "action": "U",
+      "output_tokens": 2,
+      "prompt_tokens": 1121,
+      "elapsed_seconds": 0.8708033980001346,
+      "error": null
+    },
+    {
+      "seed": 3,
+      "real_seed": 1003,
+      "prefix": "UUU",
+      "mode": "deliberate",
+      "status": "completed",
+      "action": "D",
+      "output_tokens": 6282,
+      "prompt_tokens": 1115,
+      "elapsed_seconds": 100.48009219899996,
+      "error": null
+    }
+  ],
+  "paused_controls": [
+    {
+      "seed": 2,
+      "prefix": "UUU",
+      "paired_valid_calls": true,
+      "paused_control": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 1,
+          "collisions": 1,
+          "collided_on_action": true,
+          "goal": false
+        },
+        "deliberate": {
+          "collided_waiting": false,
+          "utility": 3,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": false
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "prefix": "UUU",
+      "paired_valid_calls": true,
+      "paused_control": {
+        "quick": {
+          "collided_waiting": false,
+          "utility": 3,
+          "collisions": 1,
+          "collided_on_action": true,
+          "goal": false
+        },
+        "deliberate": {
+          "collided_waiting": false,
+          "utility": 4,
+          "collisions": 0,
+          "collided_on_action": false,
+          "goal": false
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "seed": 2,
+      "tokens_per_world_turn": 4000,
+      "age_turns": 0,
+      "quick_utility": 2,
+      "deliberate_utility": 2,
+      "deliberate_minus_quick": 0
+    },
+    {
+      "seed": 2,
+      "tokens_per_world_turn": 4000,
+      "age_turns": 2,
+      "quick_utility": 2,
+      "deliberate_utility": 3,
+      "deliberate_minus_quick": 1
+    },
+    {
+      "seed": 2,
+      "tokens_per_world_turn": 1000,
+      "age_turns": 0,
+      "quick_utility": 5,
+      "deliberate_utility": 1,
+      "deliberate_minus_quick": -4
+    },
+    {
+      "seed": 2,
+      "tokens_per_world_turn": 1000,
+      "age_turns": 2,
+      "quick_utility": 5,
+      "deliberate_utility": 3,
+      "deliberate_minus_quick": -2
+    },
+    {
+      "seed": 2,
+      "tokens_per_world_turn": 250,
+      "age_turns": 0,
+      "quick_utility": 8,
+      "deliberate_utility": 1,
+      "deliberate_minus_quick": -7
+    },
+    {
+      "seed": 2,
+      "tokens_per_world_turn": 250,
+      "age_turns": 2,
+      "quick_utility": 8,
+      "deliberate_utility": 3,
+      "deliberate_minus_quick": -5
+    },
+    {
+      "seed": 3,
+      "tokens_per_world_turn": 4000,
+      "age_turns": 0,
+      "quick_utility": 4,
+      "deliberate_utility": 3,
+      "deliberate_minus_quick": -1
+    },
+    {
+      "seed": 3,
+      "tokens_per_world_turn": 4000,
+      "age_turns": 2,
+      "quick_utility": 5,
+      "deliberate_utility": 3,
+      "deliberate_minus_quick": -2
+    },
+    {
+      "seed": 3,
+      "tokens_per_world_turn": 1000,
+      "age_turns": 0,
+      "quick_utility": 8,
+      "deliberate_utility": 4,
+      "deliberate_minus_quick": -4
+    },
+    {
+      "seed": 3,
+      "tokens_per_world_turn": 1000,
+      "age_turns": 2,
+      "quick_utility": 9,
+      "deliberate_utility": 4,
+      "deliberate_minus_quick": -5
+    },
+    {
+      "seed": 3,
+      "tokens_per_world_turn": 250,
+      "age_turns": 0,
+      "quick_utility": 9,
+      "deliberate_utility": 4,
+      "deliberate_minus_quick": -5
+    },
+    {
+      "seed": 3,
+      "tokens_per_world_turn": 250,
+      "age_turns": 2,
+      "quick_utility": 9,
+      "deliberate_utility": 3,
+      "deliberate_minus_quick": -6
+    }
+  ],
+  "integrity": {
+    "exact_approved_request_sequence_verified": true,
+    "generation_attempts_including_warmup": 5,
+    "model_calls_completed": 5,
+    "raw_requests_sha256": "73e1098038e022b613a221f074437f4a0bfd0bab40eb4e22759a57d30727398a",
+    "gpu_and_model_identity_verified_before_and_after": true
+  },
+  "budget": {
+    "total_ceiling_seconds": 3600,
+    "prior_vps_reservation_seconds": 1200,
+    "local_ledger": [
+      {
+        "id": "dev-gpu-pilot-20261206",
+        "protocol_sha256": "180bf7b6cbf42af02dd80506ce08009299db629db4a0c86c2697e20f2fd55609",
+        "reserved_seconds": 540,
+        "state": "review"
+      },
+      {
+        "id": "dev-grounded-pilot-20261206",
+        "protocol_sha256": "58add9031cbf463d0b6ee619908cd08db10a26fc4945bb3b3c4ab02a354c545c",
+        "reserved_seconds": 184,
+        "state": "review"
+      },
+      {
+        "id": "dev-assessed-pilot-20261206",
+        "protocol_sha256": "304829d195c536fd540a2ffee4e18e912d56d1f9dfd80c1eab7711a275a780f9",
+        "reserved_seconds": 184,
+        "state": "review"
+      },
+      {
+        "id": "dev-localview-pilot-20261206",
+        "protocol_sha256": "c391de8b91ab7a5684e6c7a006336af016019362e0795b21ce33b76423ce62e6",
+        "reserved_seconds": 162,
+        "state": "review"
+      },
+      {
+        "id": "dev-token-clock-20261206",
+        "protocol_sha256": "ef4e1cfbf00d13ea73e5504dde281b0ad33511d0d676f1c45168836a0311981e",
+        "reserved_seconds": 1200,
+        "state": "review"
+      }
+    ],
+    "accounted_and_reserved_total_seconds": 3470
+  },
+  "tests": {
+    "root": 118,
+    "separate_agent_suite_prior_to_collector": 170,
+    "collector_targeted": 4
+  },
+  "limitations": [
+    "Two development snapshots, not 24 independent experimental units.",
+    "Counterfactual single-decision utilities use a common simulator-reference continuation, not whole-policy LLM crossing performance.",
+    "Local Q4_K_M runtime remains separate from historical vLLM/BF16 data.",
+    "No held-out testing, learned routing, interruption experiments, model substitution, publication or merge."
+  ],
+  "next_action": "Human review of the actual pilot before any expanded collection."
+}

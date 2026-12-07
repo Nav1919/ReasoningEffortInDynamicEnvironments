@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "frozen_config": {
+    "model": {
+      "name": "qwen3:8b",
+      "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "settings": {
+      "common": {
+        "history_delay_turns": 0,
+        "prompt": "source_grounded",
+        "board": "structured",
+        "routing": {
+          "policy": "fixed",
+          "options": {}
+        },
+        "model_options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "seed": 7,
+          "num_predict": 8192,
+          "num_ctx": 16384
+        },
+        "execution_context": {
+          "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+          "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+          "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+          "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+          "platform": "Windows Docker Desktop Linux / GPU",
+          "scientific_environment": {
+            "verified_simulator_files": 10,
+            "numpy": "2.2.6",
+            "pygame": "2.6.1"
+          }
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      }
+    },
+    "modes": {
+      "quick": {
+        "think": false
+      },
+      "deliberate": {
+        "think": true
+      }
+    }
+  },
+  "frozen_config_digest": "d7075ec55982221735b0dfcc2a8440a366f767876422c85301f3d907e72cb461",
+  "policies": {
+    "quick": {
+      "policy": "fixed",
+      "mode": "quick"
+    },
+    "deliberate": {
+      "policy": "fixed",
+      "mode": "deliberate"
+    }
+  },
+  "policy_digests": {
+    "quick": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914",
+    "deliberate": "d35b26e6455d6a8ec5c38a0dc4f04fa869e73ceb53448282e6d5df7e8fb1c270"
+  },
+  "conditions": {
+    "wall-clock": {
+      "environment": {
+        "name": "Freeway-v0",
+        "difficulty": {
+          "variant": "native-default"
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      }
+    }
+  },
+  "starts": {
+    "0": {
+      "seed": 0,
+      "environment": "Freeway-v0"
+    },
+    "1": {
+      "seed": 1,
+      "environment": "Freeway-v0"
+    },
+    "2": {
+      "seed": 2,
+      "environment": "Freeway-v0"
+    },
+    "3": {
+      "seed": 3,
+      "environment": "Freeway-v0"
+    },
+    "5": {
+      "seed": 5,
+      "environment": "Freeway-v0"
+    },
+    "6": {
+      "seed": 6,
+      "environment": "Freeway-v0"
+    },
+    "7": {
+      "seed": 7,
+      "environment": "Freeway-v0"
+    }
+  },
+  "splits": {
+    "development": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "held_out": [
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "sources": {
+    "runner": {
+      "path": "sources/runner",
+      "sha256": "2bc6c924de70ff8a1dc29a855a1320fb6186850ffa1609637e1a787bc1dc71cc",
+      "revision": "b982cad2868b25d52ed55163367471f9a51d7283"
+    },
+    "simulator": {
+      "path": "sources/simulator",
+      "sha256": "d95e8d34667905d8bbedc5e89629541c467c2be8f53da564962b8be2a8de3d90",
+      "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+    },
+    "policies": {
+      "path": "sources/policies",
+      "sha256": "94a5ae3926049edd6e17f25cb2c4a4d9ce98d737659fb4022af1f08042ed8272",
+      "revision": "b982cad2868b25d52ed55163367471f9a51d7283"
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": "dev-0-quick",
+      "start_id": "0",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "status": "missing",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "0",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "quick",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": false
+        },
+        "status": "missing",
+        "error": "Not attempted: fresh-state comprehension gate failed",
+        "evidence_kind": "measured",
+        "outcome": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "d7075ec55982221735b0dfcc2a8440a366f767876422c85301f3d907e72cb461",
+      "start": {
+        "seed": 0,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "5ebc6e01d9c1d2914489550913d360469010102ce753153a3563ea9dc052352f",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "quick"
+      },
+      "policy_digest": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914",
+      "source": {
+        "path": "dev-0-quick.evaluation.json",
+        "sha256": "2becbc0c1bc5e0eac1631e7d09289e62143137d6fa4d5f84494a5d314b3b2dbc"
+      }
+    },
+    {
+      "episode_id": "dev-0-deliberate",
+      "start_id": "0",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "status": "missing",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "0",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "deliberate",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": true
+        },
+        "status": "missing",
+        "error": "Not attempted: fresh-state comprehension gate failed",
+        "evidence_kind": "measured",
+        "outcome": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "d7075ec55982221735b0dfcc2a8440a366f767876422c85301f3d907e72cb461",
+      "start": {
+        "seed": 0,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "5ebc6e01d9c1d2914489550913d360469010102ce753153a3563ea9dc052352f",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "deliberate"
+      },
+      "policy_digest": "d35b26e6455d6a8ec5c38a0dc4f04fa869e73ceb53448282e6d5df7e8fb1c270",
+      "source": {
+        "path": "dev-0-deliberate.evaluation.json",
+        "sha256": "a5b84c39e505b1a1bb87eb34d4010e4848c324e938b4a0d03ea71cbe06d658fe"
+      }
+    },
+    {
+      "episode_id": "dev-1-deliberate",
+      "start_id": "1",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "status": "missing",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "1",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "deliberate",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": true
+        },
+        "status": "missing",
+        "error": "Not attempted: fresh-state comprehension gate failed",
+        "evidence_kind": "measured",
+        "outcome": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "d7075ec55982221735b0dfcc2a8440a366f767876422c85301f3d907e72cb461",
+      "start": {
+        "seed": 1,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "f7f881828ff351e1976caba79aecf7f846408ef42b53f3b7f08ba382997a191b",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "deliberate"
+      },
+      "policy_digest": "d35b26e6455d6a8ec5c38a0dc4f04fa869e73ceb53448282e6d5df7e8fb1c270",
+      "source": {
+        "path": "dev-1-deliberate.evaluation.json",
+        "sha256": "51029f026c2af4982fb99b9d46d6a0ee821a68a2cb1eceb43663e01ede72c673"
+      }
+    },
+    {
+      "episode_id": "dev-1-quick",
+      "start_id": "1",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "status": "missing",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "1",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "quick",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": false
+        },
+        "status": "missing",
+        "error": "Not attempted: fresh-state comprehension gate failed",
+        "evidence_kind": "measured",
+        "outcome": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "source_grounded",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 8192,
+              "num_ctx": 16384
+            },
+            "execution_context": {
+              "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+              "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c",
+              "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+              "runner_revision": "b982cad2868b25d52ed55163367471f9a51d7283",
+              "platform": "Windows Docker Desktop Linux / GPU",
+              "scientific_environment": {
+                "verified_simulator_files": 10,
+                "numpy": "2.2.6",
+                "pygame": "2.6.1"
+              }
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "d7075ec55982221735b0dfcc2a8440a366f767876422c85301f3d907e72cb461",
+      "start": {
+        "seed": 1,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "f7f881828ff351e1976caba79aecf7f846408ef42b53f3b7f08ba382997a191b",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "quick"
+      },
+      "policy_digest": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914",
+      "source": {
+        "path": "dev-1-quick.evaluation.json",
+        "sha256": "736762518e6940c7363b7bda8c3e685caa5ac164a2ee6de59f46c77884cdd81d"
+      }
+    }
+  ]
+}

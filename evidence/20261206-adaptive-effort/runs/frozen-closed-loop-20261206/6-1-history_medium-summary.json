@@ -1,0 +1,20 @@
+{
+  "seed": 6,
+  "tick": 1,
+  "policy": "history_medium",
+  "calls": 29,
+  "router_calls": 0,
+  "invalid": 0,
+  "termination": "game_timeout",
+  "efforts": {
+    "medium": 29
+  },
+  "inference_seconds": 87.06678899999315,
+  "input_tokens": 12552,
+  "output_tokens": 10020,
+  "turns": 100,
+  "collisions": 9,
+  "goal": false,
+  "score": 0.0,
+  "y": 1
+}

@@ -1,0 +1,114 @@
+{
+  "actor_inputs": 751,
+  "router_inputs": 35,
+  "episodes": [
+    {
+      "seed": 5,
+      "tick": 1,
+      "policy": "clock_state",
+      "verified_turns": 100,
+      "wait_collisions": 8,
+      "action_collisions": 4,
+      "unavoidable_at_collision": 12
+    },
+    {
+      "seed": 5,
+      "tick": 1,
+      "policy": "history_medium",
+      "verified_turns": 100,
+      "wait_collisions": 7,
+      "action_collisions": 3,
+      "unavoidable_at_collision": 9
+    },
+    {
+      "seed": 5,
+      "tick": 1,
+      "policy": "qwen_gated",
+      "verified_turns": 100,
+      "wait_collisions": 8,
+      "action_collisions": 4,
+      "unavoidable_at_collision": 12
+    },
+    {
+      "seed": 5,
+      "tick": 4,
+      "policy": "clock_state",
+      "verified_turns": 100,
+      "wait_collisions": 1,
+      "action_collisions": 11,
+      "unavoidable_at_collision": 12
+    },
+    {
+      "seed": 5,
+      "tick": 4,
+      "policy": "history_medium",
+      "verified_turns": 100,
+      "wait_collisions": 4,
+      "action_collisions": 8,
+      "unavoidable_at_collision": 12
+    },
+    {
+      "seed": 5,
+      "tick": 4,
+      "policy": "qwen_gated",
+      "verified_turns": 46,
+      "wait_collisions": 1,
+      "action_collisions": 4,
+      "unavoidable_at_collision": 5
+    },
+    {
+      "seed": 6,
+      "tick": 1,
+      "policy": "clock_state",
+      "verified_turns": 100,
+      "wait_collisions": 10,
+      "action_collisions": 5,
+      "unavoidable_at_collision": 10
+    },
+    {
+      "seed": 6,
+      "tick": 1,
+      "policy": "history_medium",
+      "verified_turns": 100,
+      "wait_collisions": 8,
+      "action_collisions": 1,
+      "unavoidable_at_collision": 5
+    },
+    {
+      "seed": 6,
+      "tick": 1,
+      "policy": "qwen_gated",
+      "verified_turns": 100,
+      "wait_collisions": 10,
+      "action_collisions": 6,
+      "unavoidable_at_collision": 9
+    },
+    {
+      "seed": 6,
+      "tick": 4,
+      "policy": "clock_state",
+      "verified_turns": 100,
+      "wait_collisions": 2,
+      "action_collisions": 12,
+      "unavoidable_at_collision": 12
+    },
+    {
+      "seed": 6,
+      "tick": 4,
+      "policy": "history_medium",
+      "verified_turns": 100,
+      "wait_collisions": 2,
+      "action_collisions": 12,
+      "unavoidable_at_collision": 12
+    },
+    {
+      "seed": 6,
+      "tick": 4,
+      "policy": "qwen_gated",
+      "verified_turns": 100,
+      "wait_collisions": 7,
+      "action_collisions": 10,
+      "unavoidable_at_collision": 11
+    }
+  ]
+}

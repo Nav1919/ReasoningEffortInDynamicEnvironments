@@ -1,0 +1,59 @@
+Explored start 1/1: 45 situations
+Checking 16 scenarios before saving...
+Saved 16 scenarios to /tmp/tmpjcci_z7x/first.json
+Scenario 0 — safe advance
+Player: lane 1
+Up: no collision on the next tick
+Down: no collision on the next tick
+Stay: collision on the next tick
+Best first moves over 3 ticks: U, D
+Example starting with U: UUD
+Example starting with D: DUU
+Verified 1 scenarios and 6 saved sequences.
+Verified 8 scenarios and 63 saved sequences.
+Explored start 1/1: 45 situations
+Checking 16 scenarios before saving...
+Saved 16 scenarios to /tmp/tmpjcci_z7x/second.json
+Scenario 0 — safe advance
+Player: lane 1
+Up: no collision on the next tick
+Down: no collision on the next tick
+Stay: collision on the next tick
+Best first moves over 3 ticks: U, D
+Example starting with U: UUD
+Example starting with D: DUU
+Verified 1 scenarios and 6 saved sequences.
+Verified 8 scenarios and 63 saved sequences.
+Total: 16 scenarios
+Safe advance: 8
+Waiting helps: 7
+Must retreat: 1
+Other dangerous advances: 0
+Scenario 0 — safe advance
+Player: lane 1
+Up: no collision on the next tick
+Down: no collision on the next tick
+Stay: collision on the next tick
+Best first moves over 3 ticks: U, D
+Example starting with U: UUD
+Example starting with D: DUU
+Verified 1 scenarios and 6 saved sequences.
+Verified 16 scenarios and 105 saved sequences.
+Verified 8 scenarios and 63 saved sequences.
+Decision 0 | saw turn 0 | collected at turn 0 | action U | valid True
+Turn   1 | U | model | Score 99 | Collision False
+Decision 1 | saw turn 1 | collected at turn 1 | action U | valid True
+Turn   2 | U | model | Score 98 | Collision False
+Decision 2 | saw turn 2 | collected at turn 2 | action U | valid True
+Turn   3 | U | model | Score 97 | Collision False
+Decision 3 | saw turn 3 | collected at turn 3 | action U | valid True
+Turn   4 | U | model | Score 96 | Collision True
+Decision 4 | saw turn 4 | collected at turn 4 | action U | valid True
+Turn   5 | U | model | Score 95 | Collision False
+
+Episode log saved to: /tmp/tmpl16idhg8/episode.json
+Seed 1000 position: 1, turn: 5, reward: 95
+----------------------------------------------------------------------
+Ran 102 tests in 25.950s
+
+OK

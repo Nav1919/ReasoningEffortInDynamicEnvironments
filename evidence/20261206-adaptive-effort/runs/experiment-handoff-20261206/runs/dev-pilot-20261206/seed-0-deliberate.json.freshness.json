@@ -1,0 +1,32 @@
+{
+  "decision_count": 1,
+  "decisions_field_present": true,
+  "steps_field_present": true,
+  "missing_counts": {
+    "observation_age_turns": 1,
+    "observation_age_seconds": 1,
+    "pre_request_seconds": 0,
+    "inference_seconds": 0,
+    "alignment_wait_seconds": 1,
+    "traffic_changed": 1
+  },
+  "decisions": [
+    {
+      "decision_id": 0,
+      "status": "discarded_after_episode",
+      "action_tick_found": false,
+      "observation_age_turns": null,
+      "observation_age_seconds": null,
+      "pre_request_seconds": 0.0010678120888769627,
+      "inference_seconds": 120.17656029690988,
+      "alignment_wait_seconds": null,
+      "traffic_changed": null,
+      "missing_metrics": [
+        "observation_age_turns",
+        "observation_age_seconds",
+        "alignment_wait_seconds",
+        "traffic_changed"
+      ]
+    }
+  ]
+}

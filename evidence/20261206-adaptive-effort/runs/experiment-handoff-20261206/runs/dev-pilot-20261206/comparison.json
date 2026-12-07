@@ -1,0 +1,378 @@
+{
+  "evidence_kind": "measured",
+  "difference_direction": "deliberate-minus-quick",
+  "records": [
+    {
+      "scenario": "Freeway-wall-clock-development-v1",
+      "start": "0",
+      "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+      "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+      "observation_condition": "delay-turns-0",
+      "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "mode": "quick",
+      "shared_settings": {
+        "frozen_model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "simulator": {
+          "name": "Freeway",
+          "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+        },
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        },
+        "common_settings": {
+          "history_delay_turns": 0,
+          "prompt": "progress_source",
+          "board": "structured",
+          "routing": {
+            "policy": "fixed",
+            "options": {}
+          },
+          "model_options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "seed": 7,
+            "num_predict": 512,
+            "num_ctx": 4096
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        },
+        "seeds": {
+          "development": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "held_out": [
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "mode_settings": {
+        "think": false
+      },
+      "status": "completed",
+      "error": "",
+      "evidence_kind": "measured",
+      "outcome": 0.0,
+      "seconds": 141.27952375402674,
+      "tokens": 4
+    },
+    {
+      "scenario": "Freeway-wall-clock-development-v1",
+      "start": "0",
+      "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+      "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+      "observation_condition": "delay-turns-0",
+      "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "mode": "deliberate",
+      "shared_settings": {
+        "frozen_model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "simulator": {
+          "name": "Freeway",
+          "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+        },
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        },
+        "common_settings": {
+          "history_delay_turns": 0,
+          "prompt": "progress_source",
+          "board": "structured",
+          "routing": {
+            "policy": "fixed",
+            "options": {}
+          },
+          "model_options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "seed": 7,
+            "num_predict": 512,
+            "num_ctx": 4096
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        },
+        "seeds": {
+          "development": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "held_out": [
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "mode_settings": {
+        "think": true
+      },
+      "status": "failed",
+      "error": "Recorded inference failure; no retry",
+      "evidence_kind": "measured",
+      "outcome": 0.0,
+      "seconds": 120.354844086105,
+      "tokens": null
+    },
+    {
+      "scenario": "Freeway-wall-clock-development-v1",
+      "start": "1",
+      "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+      "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+      "observation_condition": "delay-turns-0",
+      "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "mode": "deliberate",
+      "shared_settings": {
+        "frozen_model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "simulator": {
+          "name": "Freeway",
+          "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+        },
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        },
+        "common_settings": {
+          "history_delay_turns": 0,
+          "prompt": "progress_source",
+          "board": "structured",
+          "routing": {
+            "policy": "fixed",
+            "options": {}
+          },
+          "model_options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "seed": 7,
+            "num_predict": 512,
+            "num_ctx": 4096
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        },
+        "seeds": {
+          "development": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "held_out": [
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "mode_settings": {
+        "think": true
+      },
+      "status": "missing",
+      "error": "Not attempted after stop",
+      "evidence_kind": "measured",
+      "outcome": null,
+      "seconds": null,
+      "tokens": null
+    },
+    {
+      "scenario": "Freeway-wall-clock-development-v1",
+      "start": "1",
+      "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+      "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+      "observation_condition": "delay-turns-0",
+      "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "mode": "quick",
+      "shared_settings": {
+        "frozen_model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "simulator": {
+          "name": "Freeway",
+          "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+        },
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        },
+        "common_settings": {
+          "history_delay_turns": 0,
+          "prompt": "progress_source",
+          "board": "structured",
+          "routing": {
+            "policy": "fixed",
+            "options": {}
+          },
+          "model_options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "seed": 7,
+            "num_predict": 512,
+            "num_ctx": 4096
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        },
+        "seeds": {
+          "development": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "held_out": [
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "mode_settings": {
+        "think": false
+      },
+      "status": "missing",
+      "error": "Not attempted after stop",
+      "evidence_kind": "measured",
+      "outcome": null,
+      "seconds": null,
+      "tokens": null
+    }
+  ],
+  "pairs": [
+    {
+      "scenario": "Freeway-wall-clock-development-v1",
+      "start": "0",
+      "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+      "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+      "observation_condition": "delay-turns-0",
+      "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_kind": "measured",
+      "quick_status": "completed",
+      "quick_outcome": 0.0,
+      "quick_seconds": 141.27952375402674,
+      "quick_tokens": 4,
+      "deliberate_status": "failed",
+      "deliberate_outcome": 0.0,
+      "deliberate_seconds": 120.354844086105,
+      "deliberate_tokens": null,
+      "outcome_difference": null,
+      "seconds_difference": null,
+      "tokens_difference": null
+    },
+    {
+      "scenario": "Freeway-wall-clock-development-v1",
+      "start": "1",
+      "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+      "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+      "observation_condition": "delay-turns-0",
+      "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "evidence_kind": "measured",
+      "quick_status": "missing",
+      "quick_outcome": null,
+      "quick_seconds": null,
+      "quick_tokens": null,
+      "deliberate_status": "missing",
+      "deliberate_outcome": null,
+      "deliberate_seconds": null,
+      "deliberate_tokens": null,
+      "outcome_difference": null,
+      "seconds_difference": null,
+      "tokens_difference": null
+    }
+  ],
+  "coverage": {
+    "starts": 2,
+    "input_records": 4,
+    "by_mode": {
+      "quick": {
+        "completed": 1,
+        "failed": 0,
+        "missing": 1
+      },
+      "deliberate": {
+        "completed": 0,
+        "failed": 1,
+        "missing": 1
+      }
+    },
+    "paired_metrics": {
+      "outcome": 0,
+      "seconds": 0,
+      "tokens": 0
+    },
+    "completed_pairs": 0
+  }
+}

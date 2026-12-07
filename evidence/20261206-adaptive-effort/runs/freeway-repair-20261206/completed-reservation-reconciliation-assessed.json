@@ -1,0 +1,17 @@
+{
+  "action": "Operator reconciliation of completed runs only",
+  "runs": [
+    {
+      "run_id": "dev-assessed-pilot-20261206",
+      "original_reserved_seconds": 1200,
+      "accounted_seconds": 184,
+      "receipt_sha256": "3f9a2bf1ed1895a29bd70c991ab03d5324e6dbfc99ee48ca054652773076eba4",
+      "original_receipt_unchanged": true
+    }
+  ],
+  "total_ceiling_seconds": 3600,
+  "prior_vps_reservation_seconds": 1200,
+  "accounted_total_seconds": 2108,
+  "remaining_seconds": 1492,
+  "no_duplicate_protocol_or_auto_retry_enabled": true
+}

@@ -1,0 +1,198 @@
+{
+  "run_id": "dev-gpu-pilot-20261206",
+  "receipt": {
+    "run_id": "dev-gpu-pilot-20261206",
+    "protocol_sha256": "180bf7b6cbf42af02dd80506ce08009299db629db4a0c86c2697e20f2fd55609",
+    "state": "review",
+    "exit_code": 0,
+    "elapsed_seconds": 509.69566380000015,
+    "finished_utc": "2026-12-06T21:54:13.697447+00:00",
+    "reserved_seconds": 1200,
+    "prior_vps_reserved_seconds": 1200,
+    "owner_total_allowance_seconds": 3600,
+    "artifacts": "<EXPERIMENT_WORKSPACE>\\work\\local-experiments\\runs\\dev-gpu-pilot-20261206",
+    "held_out_executed": false
+  },
+  "result": {
+    "status": "review",
+    "protocol_sha256": "180bf7b6cbf42af02dd80506ce08009299db629db4a0c86c2697e20f2fd55609",
+    "episodes": [
+      "seed-0-quick.json",
+      "seed-0-deliberate.json",
+      "seed-1-deliberate.json",
+      "seed-1-quick.json"
+    ],
+    "recorded_cells": 4,
+    "completed_cells": 4,
+    "held_out_executed": false,
+    "inference_charge_usd": 0,
+    "limitation": "Development pilot only; no adaptive-policy or held-out gain claim."
+  },
+  "failure": null,
+  "recorded_cells": [
+    {
+      "start": "0",
+      "mode": "quick",
+      "status": "completed",
+      "error": "",
+      "outcome": 0.0,
+      "seconds": 102.26052761100004,
+      "tokens": 200
+    },
+    {
+      "start": "0",
+      "mode": "deliberate",
+      "status": "completed",
+      "error": "",
+      "outcome": 0.0,
+      "seconds": 127.31659854400004,
+      "tokens": 8129
+    },
+    {
+      "start": "1",
+      "mode": "deliberate",
+      "status": "completed",
+      "error": "",
+      "outcome": 0.0,
+      "seconds": 174.98513632200002,
+      "tokens": 10994
+    },
+    {
+      "start": "1",
+      "mode": "quick",
+      "status": "completed",
+      "error": "",
+      "outcome": 0.0,
+      "seconds": 101.91009268599987,
+      "tokens": 198
+    }
+  ],
+  "comparison_coverage": {
+    "starts": 2,
+    "input_records": 4,
+    "by_mode": {
+      "quick": {
+        "completed": 2,
+        "failed": 0,
+        "missing": 0
+      },
+      "deliberate": {
+        "completed": 2,
+        "failed": 0,
+        "missing": 0
+      }
+    },
+    "paired_metrics": {
+      "outcome": 2,
+      "seconds": 2,
+      "tokens": 2
+    },
+    "completed_pairs": 2
+  },
+  "episodes": [
+    {
+      "file": "seed-0-deliberate.json",
+      "seed": 0,
+      "mode": "deliberate",
+      "episode_ended": true,
+      "turns": 100,
+      "score": 0.0,
+      "crossed": false,
+      "decisions": 2,
+      "valid_responses": 2,
+      "invalid_responses": 0,
+      "truncated_responses": 0,
+      "applied_model_actions": 1,
+      "waiting_steps": 99,
+      "median_response_seconds": 63.36436835399991,
+      "first_response_seconds": 59.91798055899994,
+      "median_applied_age_turns": 59
+    },
+    {
+      "file": "seed-0-quick.json",
+      "seed": 0,
+      "mode": "quick",
+      "episode_ended": true,
+      "turns": 100,
+      "score": 0.0,
+      "crossed": false,
+      "decisions": 100,
+      "valid_responses": 100,
+      "invalid_responses": 0,
+      "truncated_responses": 0,
+      "applied_model_actions": 100,
+      "waiting_steps": 0,
+      "median_response_seconds": 0.15382885099984378,
+      "first_response_seconds": 0.26917459199989935,
+      "median_applied_age_turns": 0.0
+    },
+    {
+      "file": "seed-1-deliberate.json",
+      "seed": 1,
+      "mode": "deliberate",
+      "episode_ended": true,
+      "turns": 100,
+      "score": 0.0,
+      "crossed": false,
+      "decisions": 2,
+      "valid_responses": 2,
+      "invalid_responses": 0,
+      "truncated_responses": 0,
+      "applied_model_actions": 1,
+      "waiting_steps": 99,
+      "median_response_seconds": 87.06174325100005,
+      "first_response_seconds": 79.78895625200016,
+      "median_applied_age_turns": 79
+    },
+    {
+      "file": "seed-1-quick.json",
+      "seed": 1,
+      "mode": "quick",
+      "episode_ended": true,
+      "turns": 100,
+      "score": 0.0,
+      "crossed": false,
+      "decisions": 99,
+      "valid_responses": 99,
+      "invalid_responses": 0,
+      "truncated_responses": 0,
+      "applied_model_actions": 99,
+      "waiting_steps": 1,
+      "median_response_seconds": 0.1449696470001527,
+      "first_response_seconds": 1.4087024089999431,
+      "median_applied_age_turns": 0
+    }
+  ],
+  "generation_attempts": {
+    "started": 204,
+    "completed": 204,
+    "failed": 0
+  },
+  "generation_failures": [],
+  "gpu_placement": {
+    "models": [
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "size": 7520177356,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-06T21:51:24.50358981Z",
+        "size_vram": 7520177356,
+        "context_length": 16384
+      }
+    ]
+  },
+  "held_out_executed": false,
+  "paid_model_api_used": false,
+  "limitation": "Bounded reused-development-seed pilot. No held-out claim, CPU/GPU matched comparison or research-direction change."
+}

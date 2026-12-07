@@ -1,0 +1,27 @@
+{
+  "seeds": [
+    0,
+    1
+  ],
+  "difficulty": "H",
+  "radius": 1,
+  "seconds_per_turn": 4,
+  "max_calls_per_episode": 35,
+  "max_actor_calls": 140,
+  "model": "gpt-6-luna",
+  "router": "qwen3:8b",
+  "router_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "policy": [
+    "fixed-low",
+    "qwen-adaptive"
+  ],
+  "paid_cap_usd": 2,
+  "previous_conservative_usd": 0.5245985,
+  "estimated_upper_bound_usd": 0.98672,
+  "max_input_bytes_plus_overhead": 10000,
+  "max_runtime_seconds": 1200,
+  "horizon": 12,
+  "unknown_prior": 0.25,
+  "revision": "ca15c15f744598ea5b51821bcef5170674ec5848",
+  "interpretation": "Two previously failed hard development seeds; identical public belief summary, one action per call, no hidden state sent to either model."
+}

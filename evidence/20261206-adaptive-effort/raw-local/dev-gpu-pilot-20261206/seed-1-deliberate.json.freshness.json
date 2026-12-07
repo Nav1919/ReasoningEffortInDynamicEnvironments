@@ -1,0 +1,44 @@
+{
+  "decision_count": 2,
+  "decisions_field_present": true,
+  "steps_field_present": true,
+  "missing_counts": {
+    "observation_age_turns": 1,
+    "observation_age_seconds": 1,
+    "pre_request_seconds": 0,
+    "inference_seconds": 0,
+    "alignment_wait_seconds": 1,
+    "traffic_changed": 1
+  },
+  "decisions": [
+    {
+      "decision_id": 0,
+      "status": "applied",
+      "action_tick_found": true,
+      "observation_age_turns": 79,
+      "observation_age_seconds": 80.54461078700001,
+      "pre_request_seconds": 0.00046357099995475437,
+      "inference_seconds": 79.78895625200016,
+      "alignment_wait_seconds": 0.7551909639998939,
+      "traffic_changed": true,
+      "missing_metrics": []
+    },
+    {
+      "decision_id": 1,
+      "status": "discarded_after_episode",
+      "action_tick_found": false,
+      "observation_age_turns": null,
+      "observation_age_seconds": null,
+      "pre_request_seconds": 0.03836796800010234,
+      "inference_seconds": 94.33453024999994,
+      "alignment_wait_seconds": null,
+      "traffic_changed": null,
+      "missing_metrics": [
+        "observation_age_turns",
+        "observation_age_seconds",
+        "alignment_wait_seconds",
+        "traffic_changed"
+      ]
+    }
+  ]
+}

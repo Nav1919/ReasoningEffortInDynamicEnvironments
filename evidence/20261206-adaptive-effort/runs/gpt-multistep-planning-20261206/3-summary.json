@@ -1,0 +1,14 @@
+{
+  "seed": 3,
+  "termination": "invalid_plan",
+  "calls": 1,
+  "inference_seconds": 12.58251349999955,
+  "input_tokens": 701,
+  "output_tokens": 2048,
+  "discarded_plan_actions": 0,
+  "turns": 3,
+  "collisions": 0,
+  "goal": false,
+  "score": 97.0,
+  "y": 0
+}

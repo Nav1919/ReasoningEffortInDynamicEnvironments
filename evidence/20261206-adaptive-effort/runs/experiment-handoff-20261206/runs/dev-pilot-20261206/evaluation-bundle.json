@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "frozen_config": {
+    "model": {
+      "name": "qwen3:8b",
+      "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "settings": {
+      "common": {
+        "history_delay_turns": 0,
+        "prompt": "progress_source",
+        "board": "structured",
+        "routing": {
+          "policy": "fixed",
+          "options": {}
+        },
+        "model_options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "seed": 7,
+          "num_predict": 512,
+          "num_ctx": 4096
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      }
+    },
+    "modes": {
+      "quick": {
+        "think": false
+      },
+      "deliberate": {
+        "think": true
+      }
+    }
+  },
+  "frozen_config_digest": "b415f7fbe3967368ac691e50edb951927b9bd3b88c4d87d1c15f86e277cf714c",
+  "policies": {
+    "quick": {
+      "policy": "fixed",
+      "mode": "quick"
+    },
+    "deliberate": {
+      "policy": "fixed",
+      "mode": "deliberate"
+    }
+  },
+  "policy_digests": {
+    "quick": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914",
+    "deliberate": "d35b26e6455d6a8ec5c38a0dc4f04fa869e73ceb53448282e6d5df7e8fb1c270"
+  },
+  "conditions": {
+    "wall-clock": {
+      "environment": {
+        "name": "Freeway-v0",
+        "difficulty": {
+          "variant": "native-default"
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      }
+    }
+  },
+  "starts": {
+    "0": {
+      "seed": 0,
+      "environment": "Freeway-v0"
+    },
+    "1": {
+      "seed": 1,
+      "environment": "Freeway-v0"
+    },
+    "2": {
+      "seed": 2,
+      "environment": "Freeway-v0"
+    },
+    "3": {
+      "seed": 3,
+      "environment": "Freeway-v0"
+    },
+    "5": {
+      "seed": 5,
+      "environment": "Freeway-v0"
+    },
+    "6": {
+      "seed": 6,
+      "environment": "Freeway-v0"
+    },
+    "7": {
+      "seed": 7,
+      "environment": "Freeway-v0"
+    }
+  },
+  "splits": {
+    "development": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "held_out": [
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "sources": {
+    "runner": {
+      "path": "sources/runner",
+      "sha256": "fa0c63e36560bee29b0315e6d3e1a569f815368747f06d4b1b0dd3ff745c89b7",
+      "revision": "1908c59a5a5c56280544c55a4d10a893cbceb346"
+    },
+    "simulator": {
+      "path": "sources/simulator",
+      "sha256": "d95e8d34667905d8bbedc5e89629541c467c2be8f53da564962b8be2a8de3d90",
+      "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+    },
+    "policies": {
+      "path": "sources/policies",
+      "sha256": "94a5ae3926049edd6e17f25cb2c4a4d9ce98d737659fb4022af1f08042ed8272",
+      "revision": "1908c59a5a5c56280544c55a4d10a893cbceb346"
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": "dev-0-quick",
+      "start_id": "0",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "status": "completed",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "0",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "quick",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": false
+        },
+        "status": "completed",
+        "error": "",
+        "evidence_kind": "measured",
+        "outcome": 0.0,
+        "seconds": 141.27952375402674,
+        "tokens": 4
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "b415f7fbe3967368ac691e50edb951927b9bd3b88c4d87d1c15f86e277cf714c",
+      "start": {
+        "seed": 0,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "5ebc6e01d9c1d2914489550913d360469010102ce753153a3563ea9dc052352f",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "quick"
+      },
+      "policy_digest": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914",
+      "source": {
+        "path": "dev-0-quick.evaluation.json",
+        "sha256": "875480c05f2249b7ab263c91103b19885c5bf82f0fe755f6eedbc2aa454faff7"
+      }
+    },
+    {
+      "episode_id": "dev-0-deliberate",
+      "start_id": "0",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "status": "failed",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "0",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "deliberate",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": true
+        },
+        "status": "failed",
+        "error": "Recorded inference failure; no retry",
+        "evidence_kind": "measured",
+        "outcome": 0.0,
+        "seconds": 120.354844086105,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "b415f7fbe3967368ac691e50edb951927b9bd3b88c4d87d1c15f86e277cf714c",
+      "start": {
+        "seed": 0,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "5ebc6e01d9c1d2914489550913d360469010102ce753153a3563ea9dc052352f",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "deliberate"
+      },
+      "policy_digest": "d35b26e6455d6a8ec5c38a0dc4f04fa869e73ceb53448282e6d5df7e8fb1c270",
+      "source": {
+        "path": "dev-0-deliberate.evaluation.json",
+        "sha256": "9fa76ce6a35622d6011fe758ce9e34866ae3d7dd53bd2be0d2cc1d88841f4c55"
+      }
+    },
+    {
+      "episode_id": "dev-1-deliberate",
+      "start_id": "1",
+      "condition_id": "wall-clock",
+      "policy_id": "deliberate",
+      "status": "missing",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "1",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "deliberate",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": true
+        },
+        "status": "missing",
+        "error": "Not attempted after stop",
+        "evidence_kind": "measured",
+        "outcome": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "b415f7fbe3967368ac691e50edb951927b9bd3b88c4d87d1c15f86e277cf714c",
+      "start": {
+        "seed": 1,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "f7f881828ff351e1976caba79aecf7f846408ef42b53f3b7f08ba382997a191b",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "deliberate"
+      },
+      "policy_digest": "d35b26e6455d6a8ec5c38a0dc4f04fa869e73ceb53448282e6d5df7e8fb1c270",
+      "source": {
+        "path": "dev-1-deliberate.evaluation.json",
+        "sha256": "cc4865494749d362173984539789e0052d51eb5909c5db56eb88588455883fc5"
+      }
+    },
+    {
+      "episode_id": "dev-1-quick",
+      "start_id": "1",
+      "condition_id": "wall-clock",
+      "policy_id": "quick",
+      "status": "missing",
+      "development_record": {
+        "scenario": "Freeway-wall-clock-development-v1",
+        "start": "1",
+        "difficulty": "08613d1fdd705f3e564e3f1f4174d7adf655008f6c81ee6ce4938dec62d85824",
+        "pressure": "dc3d405946d609370b0a26437029254e1fb1406e1acb740b2efa254b468722d3",
+        "observation_condition": "delay-turns-0",
+        "model_identity": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "mode": "quick",
+        "shared_settings": {
+          "frozen_model": {
+            "name": "qwen3:8b",
+            "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+          },
+          "simulator": {
+            "name": "Freeway",
+            "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+          },
+          "environment": {
+            "name": "Freeway-v0",
+            "difficulty": {
+              "variant": "native-default"
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          },
+          "common_settings": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "modes": {
+            "quick": {
+              "think": false
+            },
+            "deliberate": {
+              "think": true
+            }
+          },
+          "seeds": {
+            "development": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "held_out": [
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "mode_settings": {
+          "think": false
+        },
+        "status": "missing",
+        "error": "Not attempted after stop",
+        "evidence_kind": "measured",
+        "outcome": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "frozen_config": {
+        "model": {
+          "name": "qwen3:8b",
+          "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+        },
+        "settings": {
+          "common": {
+            "history_delay_turns": 0,
+            "prompt": "progress_source",
+            "board": "structured",
+            "routing": {
+              "policy": "fixed",
+              "options": {}
+            },
+            "model_options": {
+              "temperature": 0.6,
+              "top_p": 0.95,
+              "seed": 7,
+              "num_predict": 512,
+              "num_ctx": 4096
+            }
+          },
+          "pressure": {
+            "control": "tick_seconds",
+            "value": 1,
+            "units": "seconds",
+            "semantics": "wall clock; waiting action S"
+          }
+        },
+        "modes": {
+          "quick": {
+            "think": false
+          },
+          "deliberate": {
+            "think": true
+          }
+        }
+      },
+      "frozen_config_digest": "b415f7fbe3967368ac691e50edb951927b9bd3b88c4d87d1c15f86e277cf714c",
+      "start": {
+        "seed": 1,
+        "environment": "Freeway-v0"
+      },
+      "start_digest": "f7f881828ff351e1976caba79aecf7f846408ef42b53f3b7f08ba382997a191b",
+      "condition": {
+        "environment": {
+          "name": "Freeway-v0",
+          "difficulty": {
+            "variant": "native-default"
+          }
+        },
+        "pressure": {
+          "control": "tick_seconds",
+          "value": 1,
+          "units": "seconds",
+          "semantics": "wall clock; waiting action S"
+        }
+      },
+      "condition_digest": "ba851a565a1d4b68bdff16efc9c40da706e029bb5a8fe7f8f6135fa91e8536e9",
+      "policy": {
+        "policy": "fixed",
+        "mode": "quick"
+      },
+      "policy_digest": "755d02b45320e662a03b3a3c4014f28c166a0f34e0cfa05d188c6f9707e09914",
+      "source": {
+        "path": "dev-1-quick.evaluation.json",
+        "sha256": "d26bcbbc7f3d2ee9cd6384c4b5c29920ad7748ea99d2d5ce3ef29a4725a2b49a"
+      }
+    }
+  ]
+}

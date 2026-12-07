@@ -1,0 +1,18 @@
+{
+  "proposal_sha256": "be00c3410eade0dd2e8eeb62a6b11a8f13f7f4a0a941d01ba40d864090e1fb82",
+  "collector_revision": "ceaebcd30f08a56397fef7f7e1604cb5e500c2c3",
+  "runner_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+  "accelerator": "NVIDIA GeForce RTX 4070, 12282 MiB, 610.88",
+  "sources": {
+    "runner": {
+      "sha256": "778ad640e50781ab77fb6010c13eb72fe94edb292a2fc6e3803eaf94977df22f"
+    },
+    "simulator": {
+      "sha256": "d95e8d34667905d8bbedc5e89629541c467c2be8f53da564962b8be2a8de3d90"
+    },
+    "policies": {
+      "sha256": "7e8906212ce4d258aa406a02e1c3b6cd6477a32220a25e1087803162d92ef3d3"
+    }
+  },
+  "ollama_image": "ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c"
+}

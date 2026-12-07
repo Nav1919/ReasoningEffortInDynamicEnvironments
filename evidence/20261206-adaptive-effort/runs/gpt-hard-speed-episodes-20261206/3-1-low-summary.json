@@ -1,0 +1,26 @@
+{
+  "seed": 3,
+  "seconds_per_turn": 1,
+  "difficulty": "H",
+  "policy": "low",
+  "termination": "call_cap",
+  "calls": 30,
+  "invalid": 0,
+  "refreshes": 0,
+  "stale_applied": 26,
+  "overrides": 0,
+  "guard_seconds": 0,
+  "efforts": {
+    "low": 30
+  },
+  "inference_seconds": 41.422356899995066,
+  "input_tokens": 32299,
+  "output_tokens": 3790,
+  "reasoning_tokens": 3580,
+  "turns": 58,
+  "collisions": 16,
+  "goal": false,
+  "y": 0,
+  "score": 42.0,
+  "actual_seed": 2661
+}

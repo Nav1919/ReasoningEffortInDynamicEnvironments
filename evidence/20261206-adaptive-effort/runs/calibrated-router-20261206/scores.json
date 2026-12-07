@@ -1,0 +1,794 @@
+[
+  {
+    "status": "scored",
+    "horizon": 6,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 1.365143099999841,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 1.332420299999285,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 1.362014000000272,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 1.3651465000002645,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 1.9164446999984648,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 10,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 2.191116599999077,
+        "collided_waiting": true,
+        "utility": -3,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 3.891954700000497,
+        "collided_waiting": true,
+        "utility": -3,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 5,
+        "elapsed_seconds": 7.57315650000055,
+        "collided_waiting": true,
+        "utility": -2,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 2.1911179999988235,
+        "collided_waiting": true,
+        "utility": -3,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 2.7693717000001925,
+        "collided_waiting": true,
+        "utility": -3,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 5,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.042654599999878,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.903315699999439,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.118726800001241,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.0426566999994975,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.6224042999983794,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 7,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 0.8901646999984223,
+        "collided_waiting": false,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 1.0000041000002966,
+        "collided_waiting": false,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 1.1051601999988634,
+        "collided_waiting": false,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 0.890166399998634,
+        "collided_waiting": false,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 1.4925944999977219,
+        "collided_waiting": false,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 5,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "S",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.647086400000262,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "S",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.6896829999986949,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "S",
+        "wait_turns": 0,
+        "elapsed_seconds": 2.1066648999985773,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "medium",
+        "action": "S",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.6896859999997105,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "S",
+        "wait_turns": 0,
+        "elapsed_seconds": 2.2439962000007654,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 14,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 4,
+        "elapsed_seconds": 2.894663999999466,
+        "collided_waiting": true,
+        "utility": -5,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 4,
+        "elapsed_seconds": 2.822432499999195,
+        "collided_waiting": true,
+        "utility": -5,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 9,
+        "elapsed_seconds": 7.565281700000924,
+        "collided_waiting": true,
+        "utility": -3,
+        "collisions": 2,
+        "collided_on_action": true,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 4,
+        "elapsed_seconds": 2.894665600000735,
+        "collided_waiting": true,
+        "utility": -5,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 5,
+        "elapsed_seconds": 3.478986399999485,
+        "collided_waiting": true,
+        "utility": -5,
+        "collisions": 2,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 5,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.4161902999985614,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 2.005856199999471,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.0990488000006735,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.4161924999989424,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.9944344999985333,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 8,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.1008591000008892,
+        "collided_waiting": true,
+        "utility": -2,
+        "collisions": 2,
+        "collided_on_action": true,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.352771699999721,
+        "collided_waiting": true,
+        "utility": -2,
+        "collisions": 2,
+        "collided_on_action": true,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.4919393000000127,
+        "collided_waiting": true,
+        "utility": -2,
+        "collisions": 2,
+        "collided_on_action": true,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.1008600000004662,
+        "collided_waiting": true,
+        "utility": -2,
+        "collisions": 2,
+        "collided_on_action": true,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.680483500000264,
+        "collided_waiting": true,
+        "utility": -2,
+        "collisions": 2,
+        "collided_on_action": true,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 6,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 2.011754300001485,
+        "collided_waiting": true,
+        "utility": -4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 2.6863064000008308,
+        "collided_waiting": true,
+        "utility": -4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.3232723000000988,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 2.011757400001443,
+        "collided_waiting": true,
+        "utility": -4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 1,
+        "elapsed_seconds": 2.606453900001725,
+        "collided_waiting": true,
+        "utility": -4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 8,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "S",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.310045700000046,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "S",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.0749291000010999,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "S",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.5563105999990512,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "S",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.310046800001146,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "S",
+        "wait_turns": 3,
+        "elapsed_seconds": 1.9829282000009698,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 5,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 0.8423295000011422,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.2492175999996107,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.3475736000000325,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 0.8423326000011002,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 0,
+        "elapsed_seconds": 1.4383874000013748,
+        "collided_waiting": false,
+        "utility": 3,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 7,
+    "rows": [
+      {
+        "policy": "low",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 1.417437100000825,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "medium",
+        "effort": "medium",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 1.0016030999995564,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "high",
+        "effort": "high",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 0.9476771999998164,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "deterministic",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 1.4174381000011635,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "qwen_rubric",
+        "effort": "low",
+        "action": "U",
+        "wait_turns": 2,
+        "elapsed_seconds": 2.0325510000020586,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      }
+    ]
+  }
+]

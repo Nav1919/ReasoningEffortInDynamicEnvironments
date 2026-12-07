@@ -1,0 +1,19 @@
+{
+  "seed": 3,
+  "policy": "history",
+  "calls": 30,
+  "router_calls": 0,
+  "invalid": 0,
+  "termination": "call_cap",
+  "efforts": {
+    "low": 30
+  },
+  "inference_seconds": 51.996922699992865,
+  "input_tokens": 12200,
+  "output_tokens": 5471,
+  "turns": 30,
+  "collisions": 5,
+  "goal": false,
+  "score": 70.0,
+  "y": 0
+}

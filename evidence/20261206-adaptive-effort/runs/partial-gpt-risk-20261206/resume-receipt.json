@@ -1,0 +1,35 @@
+{
+  "recovered": {
+    "seed": 0,
+    "policy": "fixed-low",
+    "calls": 22,
+    "invalid": 0,
+    "termination": "goal",
+    "efforts": {
+      "low": 22
+    },
+    "inference_seconds": 39.41696890000094,
+    "input_tokens": 12792,
+    "output_tokens": 4156,
+    "turns": 22,
+    "collisions": 0,
+    "goal": true,
+    "score": 78.0,
+    "y": 0
+  },
+  "reason": "Terminal observation lacks state; no further projection needed after game ends.",
+  "remaining": [
+    [
+      0,
+      "qwen-adaptive"
+    ],
+    [
+      1,
+      "qwen-adaptive"
+    ],
+    [
+      1,
+      "fixed-low"
+    ]
+  ]
+}

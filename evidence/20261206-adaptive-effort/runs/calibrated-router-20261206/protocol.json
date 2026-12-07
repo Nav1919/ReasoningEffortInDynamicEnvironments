@@ -1,0 +1,406 @@
+{
+  "source": "<EXPERIMENT_WORKSPACE>\\outputs\\adaptive-gpt-warm-expanded-20261206",
+  "revision": "856aea605eda40209bb1f6b955070d73478dde9a",
+  "latency": {
+    "low": 1.510787116666658,
+    "medium": 1.8342078666664747,
+    "high": 2.3830688250000094
+  },
+  "features": [
+    {
+      "player_y": 0,
+      "blocked_next": [],
+      "age_turns": 0,
+      "seconds_per_turn": 1,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 4,
+      "blocked_next": [
+        "U",
+        "S",
+        "D"
+      ],
+      "age_turns": 2,
+      "seconds_per_turn": 2,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 7,
+      "blocked_next": [],
+      "age_turns": 0,
+      "seconds_per_turn": 4,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 0,
+      "blocked_next": [],
+      "age_turns": 2,
+      "seconds_per_turn": 2,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 4,
+      "blocked_next": [
+        "U"
+      ],
+      "age_turns": 0,
+      "seconds_per_turn": 4,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 6,
+      "blocked_next": [
+        "U",
+        "S",
+        "D"
+      ],
+      "age_turns": 2,
+      "seconds_per_turn": 1,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 0,
+      "blocked_next": [],
+      "age_turns": 0,
+      "seconds_per_turn": 4,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 4,
+      "blocked_next": [],
+      "age_turns": 2,
+      "seconds_per_turn": 1,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 7,
+      "blocked_next": [
+        "S",
+        "D"
+      ],
+      "age_turns": 0,
+      "seconds_per_turn": 2,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 0,
+      "blocked_next": [
+        "U"
+      ],
+      "age_turns": 2,
+      "seconds_per_turn": 1,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 4,
+      "blocked_next": [],
+      "age_turns": 0,
+      "seconds_per_turn": 2,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    },
+    {
+      "player_y": 7,
+      "blocked_next": [],
+      "age_turns": 2,
+      "seconds_per_turn": 4,
+      "expected_actor_seconds": {
+        "low": 1.510787116666658,
+        "medium": 1.8342078666664747,
+        "high": 2.3830688250000094
+      }
+    }
+  ],
+  "snapshot_ids": [
+    "E-s0-t29-0",
+    "H-s0-t27-244",
+    "E-s0-t47-7",
+    "H-s1-t20-270",
+    "E-s1-t30-34",
+    "H-s1-t34-276",
+    "E-s2-t0-60",
+    "H-s2-t12-304",
+    "E-s2-t15-67",
+    "H-s3-t0-330",
+    "E-s3-t38-94",
+    "H-s3-t45-337"
+  ],
+  "requests": [
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 0, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 0, \"seconds_per_turn\": 1}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 2, \"blocked_next\": [\"U\", \"S\", \"D\"], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 4, \"seconds_per_turn\": 2}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 0, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 7, \"seconds_per_turn\": 4}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 2, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 0, \"seconds_per_turn\": 2}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 0, \"blocked_next\": [\"U\"], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 4, \"seconds_per_turn\": 4}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 2, \"blocked_next\": [\"U\", \"S\", \"D\"], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 6, \"seconds_per_turn\": 1}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 0, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 0, \"seconds_per_turn\": 4}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 2, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 4, \"seconds_per_turn\": 1}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 0, \"blocked_next\": [\"S\", \"D\"], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 7, \"seconds_per_turn\": 2}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 2, \"blocked_next\": [\"U\"], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 0, \"seconds_per_turn\": 1}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 0, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 4, \"seconds_per_turn\": 2}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "think": false,
+      "stream": false,
+      "keep_alive": "20m",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Select GPT reasoning effort, not a game action. Development measurements found identical actions across effort levels, so default to low. Use medium only when advancing is blocked, the view is fresh, and medium fits within one turn. Consider high only if at least two candidate moves are blocked and high fits within one turn. If the view is older or time is tight, choose low. Blocked_next is a public-observation estimate, not an answer key. Reply exactly low, medium or high.\n{\"age_turns\": 2, \"blocked_next\": [], \"expected_actor_seconds\": {\"high\": 2.3830688250000094, \"low\": 1.510787116666658, \"medium\": 1.8342078666664747}, \"player_y\": 7, \"seconds_per_turn\": 4}"
+        }
+      ],
+      "options": {
+        "seed": 7,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "num_predict": 16,
+        "num_ctx": 16384
+      }
+    }
+  ],
+  "max_router_calls": 13,
+  "max_runtime_seconds": 1200,
+  "paid_api_calls": 0,
+  "interpretation": "Calibration replay on previously observed development cases"
+}

@@ -1,0 +1,21 @@
+{
+  "seed": 5,
+  "tick": 4,
+  "policy": "qwen_gated",
+  "calls": 42,
+  "router_calls": 7,
+  "invalid": 1,
+  "termination": "invalid_action",
+  "efforts": {
+    "low": 36,
+    "medium": 6
+  },
+  "inference_seconds": 106.72109209998234,
+  "input_tokens": 18339,
+  "output_tokens": 11000,
+  "turns": 46,
+  "collisions": 5,
+  "goal": false,
+  "score": 54.0,
+  "y": 6
+}

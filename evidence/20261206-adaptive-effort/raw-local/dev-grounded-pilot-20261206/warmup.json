@@ -1,0 +1,38 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return only S."
+      }
+    ],
+    "think": false,
+    "stream": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "seed": 7,
+      "num_predict": 8,
+      "num_ctx": 16384
+    }
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-12-06T22:13:10.653222889Z",
+    "message": {
+      "role": "assistant",
+      "content": "S"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 43650419682,
+    "load_duration": 22455438922,
+    "prompt_eval_count": 20,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 13276676000,
+    "eval_count": 2,
+    "eval_duration": 7914288000
+  }
+}

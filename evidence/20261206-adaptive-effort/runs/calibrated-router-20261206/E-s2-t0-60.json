@@ -1,0 +1,25 @@
+{
+  "id": "E-s2-t0-60",
+  "deterministic": "low",
+  "deterministic_seconds": 2.200000380980782e-06,
+  "qwen": "low",
+  "qwen_seconds": 0.5782441999999719,
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-12-06T23:54:31.835516614Z",
+    "message": {
+      "role": "assistant",
+      "content": "low"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 132121730,
+    "load_duration": 22241395,
+    "prompt_eval_count": 215,
+    "prompt_eval_cached_count": 113,
+    "prompt_eval_duration": 52493000,
+    "eval_count": 2,
+    "eval_duration": 30318000
+  },
+  "error": null
+}

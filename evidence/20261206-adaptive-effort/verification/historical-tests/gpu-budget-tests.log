@@ -1,0 +1,17 @@
+Decision 0 | saw turn 0 | collected at turn 0 | action U | valid True
+Turn   1 | U | model | Score 99 | Collision False
+Decision 1 | saw turn 1 | collected at turn 1 | action U | valid True
+Turn   2 | U | model | Score 98 | Collision False
+Decision 2 | saw turn 2 | collected at turn 2 | action U | valid True
+Turn   3 | U | model | Score 97 | Collision False
+Decision 3 | saw turn 3 | collected at turn 3 | action U | valid True
+Turn   4 | U | model | Score 96 | Collision True
+Decision 4 | saw turn 4 | collected at turn 4 | action U | valid True
+Turn   5 | U | model | Score 95 | Collision False
+
+Episode log saved to: /tmp/tmprxyb95jk/episode.json
+Seed 1000 position: 1, turn: 5, reward: 95
+----------------------------------------------------------------------
+Ran 9 tests in 0.295s
+
+OK

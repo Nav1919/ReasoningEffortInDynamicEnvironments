@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "kind": "development",
+  "manifests": [
+    {
+      "frozen_model": {
+        "name": "qwen3:8b",
+        "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      "simulator": {
+        "name": "Freeway",
+        "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+      },
+      "environment": {
+        "name": "Freeway-v0",
+        "difficulty": {
+          "variant": "native-default"
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      },
+      "common_settings": {
+        "history_delay_turns": 0,
+        "prompt": "progress_source",
+        "board": "structured",
+        "routing": {
+          "policy": "fixed",
+          "options": {}
+        },
+        "model_options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "seed": 7,
+          "num_predict": 512,
+          "num_ctx": 4096
+        }
+      },
+      "modes": {
+        "quick": {
+          "think": false
+        },
+        "deliberate": {
+          "think": true
+        }
+      },
+      "active_mode": "quick",
+      "seeds": {
+        "development": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "held_out": [
+          5,
+          6,
+          7
+        ]
+      },
+      "output_path": "quick"
+    },
+    {
+      "frozen_model": {
+        "name": "qwen3:8b",
+        "revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      "simulator": {
+        "name": "Freeway",
+        "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+      },
+      "environment": {
+        "name": "Freeway-v0",
+        "difficulty": {
+          "variant": "native-default"
+        }
+      },
+      "pressure": {
+        "control": "tick_seconds",
+        "value": 1,
+        "units": "seconds",
+        "semantics": "wall clock; waiting action S"
+      },
+      "common_settings": {
+        "history_delay_turns": 0,
+        "prompt": "progress_source",
+        "board": "structured",
+        "routing": {
+          "policy": "fixed",
+          "options": {}
+        },
+        "model_options": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "seed": 7,
+          "num_predict": 512,
+          "num_ctx": 4096
+        }
+      },
+      "modes": {
+        "quick": {
+          "think": false
+        },
+        "deliberate": {
+          "think": true
+        }
+      },
+      "active_mode": "deliberate",
+      "seeds": {
+        "development": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "held_out": [
+          5,
+          6,
+          7
+        ]
+      },
+      "output_path": "deliberate"
+    }
+  ],
+  "reserved_seeds": [
+    5,
+    6,
+    7
+  ],
+  "run_seeds": [
+    0,
+    1
+  ],
+  "order": [
+    [
+      0,
+      "quick"
+    ],
+    [
+      0,
+      "deliberate"
+    ],
+    [
+      1,
+      "deliberate"
+    ],
+    [
+      1,
+      "quick"
+    ]
+  ],
+  "limits": {
+    "batch_seconds": 1200,
+    "request_seconds": 120,
+    "max_requests": 64,
+    "max_steps": 100
+  },
+  "spending_cap_usd": 0,
+  "held_out_authorized": false,
+  "runner_revision": "1908c59a5a5c56280544c55a4d10a893cbceb346",
+  "sources": {
+    "runner": {
+      "path": "sources/runner",
+      "sha256": "fa0c63e36560bee29b0315e6d3e1a569f815368747f06d4b1b0dd3ff745c89b7",
+      "revision": "1908c59a5a5c56280544c55a4d10a893cbceb346"
+    },
+    "simulator": {
+      "path": "sources/simulator",
+      "sha256": "d95e8d34667905d8bbedc5e89629541c467c2be8f53da564962b8be2a8de3d90",
+      "revision": "3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b"
+    },
+    "policies": {
+      "path": "sources/policies",
+      "sha256": "94a5ae3926049edd6e17f25cb2c4a4d9ce98d737659fb4022af1f08042ed8272",
+      "revision": "1908c59a5a5c56280544c55a4d10a893cbceb346"
+    }
+  },
+  "runtime_image": "sha256:4d6347e8ee170d12fc564469c02985b79d1a89d5c34e21a561ccda34d216712b",
+  "authorization": {
+    "source": "Owner request in Codex: can you do this",
+    "scope": "One zero-inference-charge development pilot; no overnight or held-out execution"
+  },
+  "interpretation": {
+    "model_context": "Local CPU Q4_K_M; separate from historical 4b / BF16 age study",
+    "split": "Previously used development seeds 0 and 1; validation seed 4 untouched; reserved 5,6,7 untouched",
+    "stop": "One batch then review; invalid and truncated responses retained without rescue calls"
+  }
+}

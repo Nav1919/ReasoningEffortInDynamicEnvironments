@@ -1,0 +1,18 @@
+{
+  "seed": 1,
+  "policy": "qwen-adaptive",
+  "calls": 35,
+  "invalid": 0,
+  "termination": "call_cap",
+  "efforts": {
+    "low": 35
+  },
+  "inference_seconds": 97.5696941999995,
+  "input_tokens": 17045,
+  "output_tokens": 7657,
+  "turns": 39,
+  "collisions": 6,
+  "goal": false,
+  "score": 61.0,
+  "y": 0
+}

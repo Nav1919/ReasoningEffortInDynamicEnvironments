@@ -1,0 +1,122 @@
+{
+  "episodes": [
+    {
+      "seed": 2,
+      "policy": "memoryless",
+      "calls": 27,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "goal",
+      "efforts": {
+        "low": 27
+      },
+      "inference_seconds": 47.00016100000357,
+      "input_tokens": 10687,
+      "output_tokens": 4721,
+      "turns": 27,
+      "collisions": 1,
+      "goal": true,
+      "score": 73.0,
+      "y": 0
+    },
+    {
+      "seed": 2,
+      "policy": "history",
+      "calls": 30,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 30
+      },
+      "inference_seconds": 52.89181450000251,
+      "input_tokens": 13851,
+      "output_tokens": 5635,
+      "turns": 30,
+      "collisions": 2,
+      "goal": false,
+      "score": 70.0,
+      "y": 7
+    },
+    {
+      "seed": 2,
+      "policy": "selective",
+      "calls": 30,
+      "router_calls": 10,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 25,
+        "medium": 5
+      },
+      "inference_seconds": 61.945087399974,
+      "input_tokens": 10254,
+      "output_tokens": 5590,
+      "turns": 32,
+      "collisions": 4,
+      "goal": false,
+      "score": 68.0,
+      "y": 2
+    },
+    {
+      "seed": 3,
+      "policy": "selective",
+      "calls": 30,
+      "router_calls": 5,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 25,
+        "medium": 5
+      },
+      "inference_seconds": 71.07853859999886,
+      "input_tokens": 12200,
+      "output_tokens": 8006,
+      "turns": 35,
+      "collisions": 10,
+      "goal": false,
+      "score": 65.0,
+      "y": 0
+    },
+    {
+      "seed": 3,
+      "policy": "history",
+      "calls": 30,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 30
+      },
+      "inference_seconds": 51.996922699992865,
+      "input_tokens": 12200,
+      "output_tokens": 5471,
+      "turns": 30,
+      "collisions": 5,
+      "goal": false,
+      "score": 70.0,
+      "y": 0
+    },
+    {
+      "seed": 3,
+      "policy": "memoryless",
+      "calls": 30,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 30
+      },
+      "inference_seconds": 52.40174139998999,
+      "input_tokens": 11165,
+      "output_tokens": 5861,
+      "turns": 30,
+      "collisions": 5,
+      "goal": false,
+      "score": 70.0,
+      "y": 0
+    }
+  ],
+  "elapsed_seconds": 386.66410610000094,
+  "fatal": false
+}

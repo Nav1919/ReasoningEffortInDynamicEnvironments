@@ -1,0 +1,26 @@
+{
+  "kind": "observation_only_positive_control",
+  "model_calls": 0,
+  "timing_mode": "zero_inference_logical_turns",
+  "not_llm_performance": true,
+  "runs": [
+    {
+      "requested_seed": 0,
+      "real_seed": 1000,
+      "actions": "UUUSUUSSUSUUU",
+      "turns": 13,
+      "success": true,
+      "score": 87.0,
+      "collisions": 0
+    },
+    {
+      "requested_seed": 1,
+      "real_seed": 1001,
+      "actions": "SUUUUUUSUUU",
+      "turns": 11,
+      "success": true,
+      "score": 89.0,
+      "collisions": 0
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "episodes": [
+    {
+      "seed": 0,
+      "policy": "fixed-low",
+      "calls": 22,
+      "invalid": 0,
+      "termination": "goal",
+      "efforts": {
+        "low": 22
+      },
+      "inference_seconds": 39.41696890000094,
+      "input_tokens": 12792,
+      "output_tokens": 4156,
+      "turns": 22,
+      "collisions": 0,
+      "goal": true,
+      "score": 78.0,
+      "y": 0
+    },
+    {
+      "seed": 0,
+      "policy": "qwen-adaptive",
+      "calls": 35,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 35
+      },
+      "inference_seconds": 91.8340191999996,
+      "input_tokens": 13609,
+      "output_tokens": 7166,
+      "turns": 40,
+      "collisions": 6,
+      "goal": false,
+      "score": 60.0,
+      "y": 2
+    },
+    {
+      "seed": 1,
+      "policy": "qwen-adaptive",
+      "calls": 35,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 35
+      },
+      "inference_seconds": 97.5696941999995,
+      "input_tokens": 17045,
+      "output_tokens": 7657,
+      "turns": 39,
+      "collisions": 6,
+      "goal": false,
+      "score": 61.0,
+      "y": 0
+    },
+    {
+      "seed": 1,
+      "policy": "fixed-low",
+      "calls": 35,
+      "invalid": 0,
+      "termination": "call_cap",
+      "efforts": {
+        "low": 35
+      },
+      "inference_seconds": 62.59267519999776,
+      "input_tokens": 17506,
+      "output_tokens": 6787,
+      "turns": 35,
+      "collisions": 3,
+      "goal": false,
+      "score": 65.0,
+      "y": 4
+    }
+  ],
+  "elapsed_seconds": 295.560517599999,
+  "fatal": false
+}

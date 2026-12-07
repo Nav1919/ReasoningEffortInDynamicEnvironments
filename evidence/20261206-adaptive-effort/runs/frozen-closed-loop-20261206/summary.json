@@ -1,0 +1,259 @@
+{
+  "episodes": [
+    {
+      "seed": 5,
+      "tick": 1,
+      "policy": "history_medium",
+      "calls": 41,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 41
+      },
+      "inference_seconds": 79.21194640000613,
+      "input_tokens": 16325,
+      "output_tokens": 9020,
+      "turns": 100,
+      "collisions": 10,
+      "goal": false,
+      "score": 0.0,
+      "y": 0
+    },
+    {
+      "seed": 5,
+      "tick": 4,
+      "policy": "clock_state",
+      "calls": 97,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "low": 75,
+        "medium": 22
+      },
+      "inference_seconds": 177.53121829998054,
+      "input_tokens": 45186,
+      "output_tokens": 18818,
+      "turns": 100,
+      "collisions": 12,
+      "goal": false,
+      "score": 0.0,
+      "y": 4
+    },
+    {
+      "seed": 5,
+      "tick": 1,
+      "policy": "qwen_gated",
+      "calls": 48,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "low": 37,
+        "medium": 11
+      },
+      "inference_seconds": 73.4559771000022,
+      "input_tokens": 17077,
+      "output_tokens": 7290,
+      "turns": 100,
+      "collisions": 12,
+      "goal": false,
+      "score": 0.0,
+      "y": 3
+    },
+    {
+      "seed": 5,
+      "tick": 4,
+      "policy": "history_medium",
+      "calls": 92,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 92
+      },
+      "inference_seconds": 207.2325535000091,
+      "input_tokens": 42021,
+      "output_tokens": 24689,
+      "turns": 100,
+      "collisions": 12,
+      "goal": false,
+      "score": 0.0,
+      "y": 4
+    },
+    {
+      "seed": 5,
+      "tick": 1,
+      "policy": "clock_state",
+      "calls": 47,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "low": 35,
+        "medium": 12
+      },
+      "inference_seconds": 73.76681129999633,
+      "input_tokens": 16662,
+      "output_tokens": 6784,
+      "turns": 100,
+      "collisions": 12,
+      "goal": false,
+      "score": 0.0,
+      "y": 2
+    },
+    {
+      "seed": 5,
+      "tick": 4,
+      "policy": "qwen_gated",
+      "calls": 42,
+      "router_calls": 7,
+      "invalid": 1,
+      "termination": "invalid_action",
+      "efforts": {
+        "low": 36,
+        "medium": 6
+      },
+      "inference_seconds": 106.72109209998234,
+      "input_tokens": 18339,
+      "output_tokens": 11000,
+      "turns": 46,
+      "collisions": 5,
+      "goal": false,
+      "score": 54.0,
+      "y": 6
+    },
+    {
+      "seed": 6,
+      "tick": 4,
+      "policy": "qwen_gated",
+      "calls": 88,
+      "router_calls": 28,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "low": 71,
+        "medium": 17
+      },
+      "inference_seconds": 203.99779760001184,
+      "input_tokens": 51262,
+      "output_tokens": 20322,
+      "turns": 100,
+      "collisions": 17,
+      "goal": false,
+      "score": 0.0,
+      "y": 5
+    },
+    {
+      "seed": 6,
+      "tick": 1,
+      "policy": "clock_state",
+      "calls": 43,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 16,
+        "low": 27
+      },
+      "inference_seconds": 79.58175689999553,
+      "input_tokens": 18708,
+      "output_tokens": 8123,
+      "turns": 100,
+      "collisions": 15,
+      "goal": false,
+      "score": 0.0,
+      "y": 0
+    },
+    {
+      "seed": 6,
+      "tick": 4,
+      "policy": "history_medium",
+      "calls": 91,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 91
+      },
+      "inference_seconds": 217.20428259998516,
+      "input_tokens": 51719,
+      "output_tokens": 25975,
+      "turns": 100,
+      "collisions": 14,
+      "goal": false,
+      "score": 0.0,
+      "y": 1
+    },
+    {
+      "seed": 6,
+      "tick": 1,
+      "policy": "qwen_gated",
+      "calls": 42,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 19,
+        "low": 23
+      },
+      "inference_seconds": 82.52647999998953,
+      "input_tokens": 17662,
+      "output_tokens": 8968,
+      "turns": 100,
+      "collisions": 16,
+      "goal": false,
+      "score": 0.0,
+      "y": 3
+    },
+    {
+      "seed": 6,
+      "tick": 4,
+      "policy": "clock_state",
+      "calls": 91,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 30,
+        "low": 61
+      },
+      "inference_seconds": 182.38125519999448,
+      "input_tokens": 52740,
+      "output_tokens": 20425,
+      "turns": 100,
+      "collisions": 14,
+      "goal": false,
+      "score": 0.0,
+      "y": 1
+    },
+    {
+      "seed": 6,
+      "tick": 1,
+      "policy": "history_medium",
+      "calls": 29,
+      "router_calls": 0,
+      "invalid": 0,
+      "termination": "game_timeout",
+      "efforts": {
+        "medium": 29
+      },
+      "inference_seconds": 87.06678899999315,
+      "input_tokens": 12552,
+      "output_tokens": 10020,
+      "turns": 100,
+      "collisions": 9,
+      "goal": false,
+      "score": 0.0,
+      "y": 1
+    }
+  ],
+  "expected_conditions": 12,
+  "actor_calls": 751,
+  "elapsed_seconds": 1639.7434833000007,
+  "fatal": false,
+  "stop": null,
+  "conservative_new_cost_usd": 0.3515605000000001,
+  "conservative_total_cost_usd": 1.1601475
+}

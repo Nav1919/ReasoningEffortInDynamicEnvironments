@@ -1,0 +1,558 @@
+Replay failed: Expected Freeway-v0
+{
+  "verification": "transitions verified",
+  "verified_steps": 4,
+  "collisions": 1,
+  "episode_error": null
+}
+{
+  "verification": "transitions verified",
+  "verified_steps": 4,
+  "collisions": 1,
+  "episode_error": null
+}
+Starting Freeway episode | mode advisor | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading advisor model qwen3:4b-q4_K_M...
+advisor model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+advisor cycle 0 | tokens 5 | prefixes 2
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+advisor cycle 1 | tokens 5 | prefixes 2
+Turn   3 | U | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | U | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /tmp/tmp0ze3gh23/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /tmp/tmplx4sey84/episode.json
+Starting Freeway episode | mode domain | actor d1 | x=10 (unused) | time_pressure=3
+Fetching observer metadata...
+Chat-model warmup skipped (domain mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+domain cycle 0 | tokens 5 | prefixes 2
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+domain cycle 1 | tokens 5 | prefixes 2
+Turn   3 | S | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | S | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /tmp/tmpuakmxwp1/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 0 | prefixes 0
+
+Episode log saved to: /tmp/tmp17zulg26/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /tmp/tmpa18g48cs/episode.json
+Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking off | reasoning_tokens=256 | time_pressure=3 (unused)
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False | retries 1
+
+Episode log saved to: /tmp/tmpuc9y87zu/episode.json
+Starting Freeway episode | mode generic | actor d1 | x=10 (unused) | time_pressure=3
+Fetching observer metadata...
+Chat-model warmup skipped (generic mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+generic cycle 0 | tokens 5 | prefixes 2
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+generic cycle 1 | tokens 5 | prefixes 2
+Turn   3 | S | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | S | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /tmp/tmptuwyfeks/episode.json
+Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking on | reasoning_tokens=8192 | time_pressure=3
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+reasoning cycle 0 | tokens 10 | prefixes 4
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /tmp/tmpfypxd3lc/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 5 | prefixes 2
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+observer cycle 1 | tokens 5 | prefixes 2
+Turn   3 | U | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | U | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /tmp/tmpvw25fcq4/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | fallback | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmp4ishz153/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+
+Episode log saved to: /tmp/tmpqnvzuxco/fail.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 0 | Score 98.0 | Collision False
+Turn   3 | S | actor | probabilities unavailable | revealed 0 | Score 97.0 | Collision False
+
+Episode log saved to: /tmp/tmpcybhydxr/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmp2pipv4kr/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmplafiwso1/episode.json
+Starting Freeway episode | mode observer | actor qwen3:4b-q4_K_M | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Decision-model warmup skipped (Qwen actor).
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmpv9qmzg8j/episode.json
+Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking on | reasoning_tokens=8192 | time_pressure=3 (unused)
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 0 | Score 98.0 | Collision False
+
+Episode log saved to: /tmp/tmp63xs1sga/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 3 | prefixes 1
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmp10pwg_t3/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmpe3cxu17m/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Opening Freeway window...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmpog_c6k5k/episode.json
+Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision True
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /tmp/tmprgo8xmgr/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmp75b4ul5p/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /tmp/tmp6wved38i/episode.json
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: argument --advisor: not allowed with argument --state
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: argument --domain: not allowed with argument --generic
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: --guidance is only valid with --reasoning
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: --guidance requires thinking on, because the token count includes reasoning
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: --time-pressure token guidance cannot exceed --reasoning-tokens
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: --qwen-actor is only valid with --observer
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: --qwen-actor is only valid with --observer
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: argument --state: not allowed with argument --reasoning
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: time pressure, observer tokens, and reasoning tokens must be positive
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: log path already exists; choose a new filename
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: one of the arguments --state --advisor --observer --generic --domain --reasoning is required
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 0 | Score 98 | Collision False
+
+Episode log saved to: /tmp/tmpb9x0qnk_/realtimegym.json
+Seed 1000 position: 0, turn: 2, reward: 98
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+time_pressure=8 turn 1 U
+time_pressure=256 turn 1 | turn 1: actor D != reference U
+time_pressure=256 matched 0/1 | turn 1: actor D != reference U
+time_pressure=8 turn 1 U
+time_pressure=8 turn 2 U
+time_pressure=8 matched 2/2 | matched reference
+time_pressure=8 turn 1 | actor reply was not a letter; source=fallback
+time_pressure=8 turn 1 U
+time_pressure=8 turn 2 | turn 2: actor D != reference U
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: log path already exists; choose a new filename
+usage: python3.13 -m unittest [-h]
+                              [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                              --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED]
+                              [--time-pressure TIME_PRESSURE]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-dir LOG_DIR]
+                              [--results-dir RESULTS_DIR]
+python3.13 -m unittest: error: each environment seed must appear once
+usage: python3.13 -m unittest [-h]
+                              [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                              --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED]
+                              [--time-pressure TIME_PRESSURE]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-dir LOG_DIR]
+                              [--results-dir RESULTS_DIR]
+python3.13 -m unittest: error: results directory already exists: /tmp/tmpo8tjmu9e/results
+usage: python3.13 -m unittest [-h]
+                              [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                              --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED]
+                              [--time-pressure TIME_PRESSURE]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-dir LOG_DIR]
+                              [--results-dir RESULTS_DIR]
+python3.13 -m unittest: error: argument --seeds: invalid choice: '99' (choose from 0, 1, 2, 3, 4, 5, 6, 7)
+Suite: 1 agents x 1 seeds = 1 episodes
+Episode logs: /tmp/tmpsn47dv8h/logs
+Results: /tmp/tmpsn47dv8h/results
+Running generic on environment seed 2
+Episode log: /tmp/tmpsn47dv8h/logs/decision_model_generic_seed2_shares.json
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 2
+  generic    40
+Results folder: /tmp/tmpsn47dv8h/results
+  /tmp/tmpsn47dv8h/results/figures/rewards_by_seed.svg
+  /tmp/tmpsn47dv8h/results/figures/player_y_seed_2.svg
+  /tmp/tmpsn47dv8h/results/figures/move_distribution_seed_2.svg
+usage: python3.13 -m unittest [-h]
+                              [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                              --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED]
+                              [--time-pressure TIME_PRESSURE]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-dir LOG_DIR]
+                              [--results-dir RESULTS_DIR]
+python3.13 -m unittest: error: results directory already exists: /tmp/tmpvzi7aofz/results
+usage: python3.13 -m unittest [-h] (--state | --advisor | --observer |
+                              --generic | --domain | --reasoning)
+                              [--time-pressure TIME_PRESSURE] [--guidance]
+                              [--observer-tokens OBSERVER_TOKENS]
+                              [--reasoning-tokens REASONING_TOKENS]
+                              [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                              [--model MODEL]
+                              [--decision-model DECISION_MODEL]
+                              [--model-seed MODEL_SEED] [--thinking {off,on}]
+                              [--board {full,structured}]
+                              [--render | --no-render] [--log-path LOG_PATH]
+python3.13 -m unittest: error: log path already exists; choose a new filename
+Suite: 3 agents x 1 seeds = 3 episodes
+Episode logs: /tmp/tmp8iw4564w/logs
+Results: /tmp/tmp8iw4564w/results
+Running state on environment seed 0
+Episode log: /tmp/tmp8iw4564w/logs/decision_model_state_seed0_failures.json
+Running advisor on environment seed 0
+Episode failed: advisor seed 0: model failed after the log was written
+Running observer on environment seed 0
+Episode failed: observer seed 0: no log
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      70
+  advisor    70 [failed]
+  observer   unavailable (no episode log)
+Results folder: /tmp/tmp8iw4564w/results
+  /tmp/tmp8iw4564w/results/figures/rewards_by_seed.svg
+  /tmp/tmp8iw4564w/results/figures/player_y_seed_0.svg
+  /tmp/tmp8iw4564w/results/figures/move_distribution_seed_0.svg
+Suite: 2 agents x 2 seeds = 4 episodes
+Episode logs: /tmp/tmp3eionsi2/logs
+Results: /tmp/tmp3eionsi2/results
+Running state on environment seed 0
+Episode log: /tmp/tmp3eionsi2/logs/decision_model_state_seed0_interrupt.json
+Running advisor on environment seed 0
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      15
+  advisor    15 [failed]
+Seed 1
+  state      unavailable (not run)
+  advisor    unavailable (not run)
+Results folder: /tmp/tmp3eionsi2/results
+  /tmp/tmp3eionsi2/results/figures/rewards_by_seed.svg
+  /tmp/tmp3eionsi2/results/figures/player_y_seed_0.svg
+  /tmp/tmp3eionsi2/results/figures/player_y_seed_1.svg
+  /tmp/tmp3eionsi2/results/figures/move_distribution_seed_0.svg
+  /tmp/tmp3eionsi2/results/figures/move_distribution_seed_1.svg
+Suite interrupted. Results cover the episodes that already finished.
+Suite: 1 agents x 1 seeds = 1 episodes
+Episode logs: /tmp/tmp6g15s79j/logs
+Results: /tmp/tmp6g15s79j/results
+Running state on environment seed 0
+Episode log: /tmp/tmp6g15s79j/logs/decision_model_state_seed0_gaps.json
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      70
+Results folder: /tmp/tmp6g15s79j/results
+  /tmp/tmp6g15s79j/results/figures/rewards_by_seed.svg
+  /tmp/tmp6g15s79j/results/figures/player_y_seed_0.svg
+  /tmp/tmp6g15s79j/results/figures/move_distribution_seed_0.svg
+Suite: 2 agents x 2 seeds = 4 episodes
+Episode logs: /tmp/tmpvpbpbd7a/logs
+Results: /tmp/tmpvpbpbd7a/results
+Running state on environment seed 0
+Episode log: /tmp/tmpvpbpbd7a/logs/decision_model_state_seed0_teststamp.json
+Running advisor on environment seed 0
+Episode log: /tmp/tmpvpbpbd7a/logs/decision_model_advisor_seed0_teststamp.json
+Running state on environment seed 1
+Episode log: /tmp/tmpvpbpbd7a/logs/decision_model_state_seed1_teststamp.json
+Running advisor on environment seed 1
+Episode log: /tmp/tmpvpbpbd7a/logs/decision_model_advisor_seed1_teststamp.json
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      10
+  advisor    10
+Seed 1
+  state      90
+  advisor    90
+Results folder: /tmp/tmpvpbpbd7a/results
+  /tmp/tmpvpbpbd7a/results/figures/rewards_by_seed.svg
+  /tmp/tmpvpbpbd7a/results/figures/player_y_seed_0.svg
+  /tmp/tmpvpbpbd7a/results/figures/player_y_seed_1.svg
+  /tmp/tmpvpbpbd7a/results/figures/move_distribution_seed_0.svg
+  /tmp/tmpvpbpbd7a/results/figures/move_distribution_seed_1.svg
+----------------------------------------------------------------------
+Ran 170 tests in 1.135s
+
+OK

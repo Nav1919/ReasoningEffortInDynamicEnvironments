@@ -1,0 +1,30 @@
+{
+  "index": 0,
+  "seed": 2,
+  "real_seed": 1002,
+  "prefix": "UUU",
+  "mode": "quick",
+  "status": "completed",
+  "action": "U",
+  "output_tokens": 2,
+  "elapsed_seconds": 0.4227566270001262,
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-12-06T23:07:54.966262363Z",
+    "message": {
+      "role": "assistant",
+      "content": "U"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 392826867,
+    "load_duration": 24387390,
+    "prompt_eval_count": 1256,
+    "prompt_eval_cached_count": 3,
+    "prompt_eval_duration": 342868000,
+    "eval_count": 2,
+    "eval_duration": 17262000
+  },
+  "error": null,
+  "prompt_tokens": 1256
+}

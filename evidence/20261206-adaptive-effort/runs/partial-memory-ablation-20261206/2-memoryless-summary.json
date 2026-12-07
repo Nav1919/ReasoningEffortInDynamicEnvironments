@@ -1,0 +1,19 @@
+{
+  "seed": 2,
+  "policy": "memoryless",
+  "calls": 27,
+  "router_calls": 0,
+  "invalid": 0,
+  "termination": "goal",
+  "efforts": {
+    "low": 27
+  },
+  "inference_seconds": 47.00016100000357,
+  "input_tokens": 10687,
+  "output_tokens": 4721,
+  "turns": 27,
+  "collisions": 1,
+  "goal": true,
+  "score": 73.0,
+  "y": 0
+}

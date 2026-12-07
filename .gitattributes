@@ -1,0 +1,3 @@
+# Preserve exact evidence and archived source bytes for SHA-256 verification.
+/evidence/20261206-adaptive-effort/** -text -whitespace
+/scripts/research_runs/archive/** -text -whitespace

@@ -1,0 +1,22 @@
+{
+  "seed": 1,
+  "policy": "low",
+  "termination": "call_cap",
+  "calls": 35,
+  "invalid": 0,
+  "refreshes": 0,
+  "stale_applied": 26,
+  "efforts": {
+    "low": 35
+  },
+  "inference_seconds": 52.10306409999794,
+  "input_tokens": 37644,
+  "output_tokens": 4765,
+  "reasoning_tokens": 4520,
+  "turns": 69,
+  "collisions": 8,
+  "goal": false,
+  "y": 0,
+  "score": 31.0,
+  "actual_seed": 1001
+}

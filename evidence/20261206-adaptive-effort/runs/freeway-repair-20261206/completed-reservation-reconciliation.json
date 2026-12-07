@@ -1,0 +1,24 @@
+{
+  "action": "Operator reconciliation of completed runs only",
+  "runs": [
+    {
+      "run_id": "dev-gpu-pilot-20261206",
+      "original_reserved_seconds": 1200,
+      "accounted_seconds": 540,
+      "receipt_sha256": "fee7183e4c377228cdc5a2bb4d5ac70d19954fa00aa2c499c3887f75e6f9c516",
+      "original_receipt_unchanged": true
+    },
+    {
+      "run_id": "dev-grounded-pilot-20261206",
+      "original_reserved_seconds": 1200,
+      "accounted_seconds": 184,
+      "receipt_sha256": "d314ed18b074400871fabc3e1e04a4faa14b64e42d438c3fe5f32d1932c7987a",
+      "original_receipt_unchanged": true
+    }
+  ],
+  "total_ceiling_seconds": 3600,
+  "prior_vps_reservation_seconds": 1200,
+  "accounted_total_seconds": 1924,
+  "remaining_seconds": 1676,
+  "no_duplicate_protocol_or_auto_retry_enabled": true
+}

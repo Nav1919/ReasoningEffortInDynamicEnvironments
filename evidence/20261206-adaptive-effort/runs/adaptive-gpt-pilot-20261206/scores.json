@@ -1,0 +1,170 @@
+[
+  {
+    "status": "scored",
+    "horizon": 48,
+    "rows": [
+      {
+        "policy": "low",
+        "wait_turns": 2,
+        "collided_waiting": false,
+        "utility": 6,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "medium",
+        "wait_turns": 2,
+        "collided_waiting": false,
+        "utility": 6,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "high",
+        "wait_turns": 1,
+        "collided_waiting": false,
+        "utility": 6,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": true
+      },
+      {
+        "policy": "adaptive",
+        "wait_turns": 43,
+        "collided_waiting": true,
+        "utility": 0,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 7,
+    "rows": [
+      {
+        "policy": "low",
+        "wait_turns": 1,
+        "collided_waiting": false,
+        "utility": 5,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "wait_turns": 1,
+        "collided_waiting": false,
+        "utility": 5,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "wait_turns": 2,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "adaptive",
+        "wait_turns": 2,
+        "collided_waiting": false,
+        "utility": 2,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 8,
+    "rows": [
+      {
+        "policy": "low",
+        "wait_turns": 1,
+        "collided_waiting": true,
+        "utility": 4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "wait_turns": 2,
+        "collided_waiting": true,
+        "utility": 4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "wait_turns": 2,
+        "collided_waiting": true,
+        "utility": 4,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "adaptive",
+        "wait_turns": 3,
+        "collided_waiting": true,
+        "utility": 3,
+        "collisions": 1,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  },
+  {
+    "status": "scored",
+    "horizon": 7,
+    "rows": [
+      {
+        "policy": "low",
+        "wait_turns": 1,
+        "collided_waiting": false,
+        "utility": 4,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "medium",
+        "wait_turns": 1,
+        "collided_waiting": false,
+        "utility": 4,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "high",
+        "wait_turns": 1,
+        "collided_waiting": false,
+        "utility": 4,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      },
+      {
+        "policy": "adaptive",
+        "wait_turns": 2,
+        "collided_waiting": false,
+        "utility": 4,
+        "collisions": 0,
+        "collided_on_action": false,
+        "goal": false
+      }
+    ]
+  }
+]

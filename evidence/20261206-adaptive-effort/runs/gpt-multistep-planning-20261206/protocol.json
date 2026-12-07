@@ -1,0 +1,22 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "difficulty": "H",
+  "seeds": [
+    2,
+    3
+  ],
+  "seconds_per_turn": 4,
+  "plan_length": 6,
+  "max_gpt_calls_per_episode": 12,
+  "max_gpt_calls": 24,
+  "max_turns": 100,
+  "estimated_upper_bound_usd": 0.062976,
+  "prior_upper_bounds_usd": 1.9258885,
+  "paid_cap_usd": 2,
+  "max_runtime_seconds": 1200,
+  "revision": "6b8ddffa11476ad283c5d0139d51ab0663988c4b",
+  "policy": "Public current board only. S while waiting; execute literal plan one move per turn, discard remainder on collision/reset. Invalid plan stops episode.",
+  "local": "Public traffic forecast and 24-turn layered search, receding-horizon; no model or private state.",
+  "scope": "Development seeds; new plan prompt, no claim of controlled effort-only effect"
+}
