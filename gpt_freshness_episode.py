@@ -15,9 +15,9 @@ def should_refresh(policy, waits, already_refreshed):
     return policy=='freshness' and waits>=1 and not already_refreshed
 
 
-def serve(seed):
-    if seed not in (0,1):raise ValueError('Development starts only')
-    env,actual=make_env('E',seed);turns=collisions=0;goal=False;trace=[];score=None
+def serve(seed,difficulty='E'):
+    if seed not in (0,1,2,3) or difficulty not in ('E','H'):raise ValueError('Development starts only')
+    env,actual=make_env(difficulty,seed);turns=collisions=0;goal=False;trace=[];score=None
     def snapshot():
         return dict(observation=plain(env.observe()),turns=turns,collisions=collisions,goal=goal,
                     terminal=bool(env.terminal),y=player_y(env),score=score,actual_seed=actual)
@@ -37,4 +37,4 @@ def serve(seed):
         print(json.dumps(dict(snapshot(),applied=applied)),flush=True)
 
 
-if __name__=='__main__':serve(int(sys.argv[1]))
+if __name__=='__main__':serve(int(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'E')
