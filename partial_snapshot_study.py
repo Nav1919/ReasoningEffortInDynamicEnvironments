@@ -12,10 +12,10 @@ def info(view,belief):
     return json.dumps(s,separators=(',',':'),sort_keys=True)
 
 
-def build(episodes,per_category=8):
+def build(episodes,per_category=8,*,validation=False):
     groups={c:[] for c in ('advance','wait','retreat')};counts=Counter();seen=set()
     for ep in episodes:
-        if ep['difficulty']!='H' or ep['seed'] not in range(4):raise ValueError('Hard development only')
+        if ep['difficulty']!='H' or ep['seed'] not in ((4,) if validation else range(4)):raise ValueError('Hard development/explicit validation only')
         env,_=make_env('H',ep['seed']);history=Belief(True);reset=False;prefix=''
         for row in ep['trace']:
             full=plain(env.observe());view=project(full,1)
