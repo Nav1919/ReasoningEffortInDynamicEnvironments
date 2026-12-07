@@ -2,7 +2,7 @@
 
 Five small modules implement a reasoning advisor, a non-thinking actor, a single
 episode, a matched 30-episode sweep, and offline figures. Both roles default to
-`qwen3:4b`; model names can be supplied independently. No training is implemented.
+`qwen3:8b`; model names can be supplied independently. No training is implemented.
 
 ## Quick start on your branch
 
@@ -22,7 +22,7 @@ folder under an unused name before merging. Keep any files you have edited.
 The agent has not merged or changed your branch for you.
 
 Then, **from the repository root**, with the Ollama application running and
-`qwen3:4b` installed, run:
+`qwen3:8b` installed, run:
 
 ```sh
 # Install plotting dependencies once; the project Freeway environment must exist.
@@ -30,8 +30,8 @@ Then, **from the repository root**, with the Ollama application running and
 
 # Start all 30 episodes. Choose a NEW output directory name.
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
-  --reasoner-model qwen3:4b \
-  --actor-model qwen3:4b \
+  --reasoner-model qwen3:8b \
+  --actor-model qwen3:8b \
   --output-dir train_efficient_reasoning/logs/baselines_my_run01
 ```
 
@@ -48,7 +48,7 @@ To continue that same run, including new attempts for interrupted/failed jobs:
 
 ```sh
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
-  --reasoner-model qwen3:4b --actor-model qwen3:4b \
+  --reasoner-model qwen3:8b --actor-model qwen3:8b \
   --output-dir train_efficient_reasoning/logs/baselines_my_run01 \
   --resume --retry-failed
 ```
@@ -141,12 +141,12 @@ Additional commands from the repository root:
 
 ```sh
 .venv/bin/python -m train_efficient_reasoning.run_single_experiment \
-  --reasoner-model qwen3:4b --actor-model qwen3:4b \
+  --reasoner-model qwen3:8b --actor-model qwen3:8b \
   --seed 1 --time-pressure 256 \
   --log-path train_efficient_reasoning/logs/single/seed_1_tp_256.json
 
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
-  --reasoner-model qwen3:4b --actor-model qwen3:4b \
+  --reasoner-model qwen3:8b --actor-model qwen3:8b \
   --output-dir train_efficient_reasoning/logs/baselines_run01
 
 .venv/bin/python -m train_efficient_reasoning.create_plots \

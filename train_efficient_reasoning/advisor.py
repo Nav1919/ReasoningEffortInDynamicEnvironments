@@ -1,6 +1,6 @@
 """Reasoning Qwen advisor with a frozen, cutoff-independent prompt.
 
-Import Advisor(model="qwen3:4b"); call think(observation, action_history) for
+Import Advisor(model="qwen3:8b"); call think(observation, action_history) for
 thinking plus final content. No move is executed here. last_result retains full
 evidence, including truncated or failed generations. The runner owns trace
 revelation. action_history is the actions already executed, not a suggestion.
