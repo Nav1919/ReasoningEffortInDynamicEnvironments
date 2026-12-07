@@ -15,8 +15,9 @@ def should_refresh(policy, waits, already_refreshed):
     return policy=='freshness' and waits>=1 and not already_refreshed
 
 
-def serve(seed,difficulty='E'):
-    if seed not in (0,1,2,3) or difficulty not in ('E','H'):raise ValueError('Development starts only')
+def serve(seed,difficulty='E',supplementary=False):
+    if (seed not in ((5,6) if supplementary else (0,1,2,3)) or difficulty not in ('E','H')
+            or (supplementary and difficulty!='H')):raise ValueError('Unexpected episode split')
     env,actual=make_env(difficulty,seed);turns=collisions=0;goal=False;trace=[];score=None
     def snapshot():
         return dict(observation=plain(env.observe()),turns=turns,collisions=collisions,goal=goal,
@@ -37,4 +38,4 @@ def serve(seed,difficulty='E'):
         print(json.dumps(dict(snapshot(),applied=applied)),flush=True)
 
 
-if __name__=='__main__':serve(int(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'E')
+if __name__=='__main__':serve(int(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'E',len(sys.argv)>3 and sys.argv[3]=='--supplementary')
