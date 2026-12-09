@@ -14,7 +14,8 @@ from age_study.worksheet.config import THINKING_VARIANTS
 
 PLAYER_MODES = (*THINKING_VARIANTS, "worksheet")
 DEFAULT_PLAYER = "thinking_budget"
-READING_BUDGET = 16
+READING_BUDGET = 256
+READING_NOTE = "\n\nYou have a hard limit of about 150 words for this reply. If you need to work something out, do it in a few short lines, then finish with the JSON answer line."
 
 
 @dataclass(frozen=True)
@@ -25,7 +26,7 @@ class Reply:
 
 
 def reading_payload(prompt, seed=7):
-    return dict(worksheet_payload(prompt, "worksheet", seed), max_tokens=READING_BUDGET)
+    return dict(worksheet_payload(prompt + READING_NOTE, "worksheet", seed), max_tokens=READING_BUDGET)
 
 
 def request_api(url, key, payload, route):

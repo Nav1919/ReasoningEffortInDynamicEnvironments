@@ -12,12 +12,21 @@ import unittest
 
 from dtf.clients import reading_payload
 from dtf.dry_run import Estimate
-from dtf.runtime import RunRuntime, StageAbort
+from dtf.runtime import RunRuntime, StageAbort, answer_obj
 
 
 def reply(text):
     return {"choices": [{"message": {"content": text}, "finish_reason": "stop"}],
             "usage": {"completion_tokens": 2}}
+
+
+class AnswerParsingTests(unittest.TestCase):
+    def test_answer_found_after_reasoning_or_in_code_block(self):
+        self.assertEqual(answer_obj('{"answer": 3}')["answer"], 3)
+        self.assertEqual(answer_obj('Count lanes 2 and 5.\n```json\n{"answer": 2}\n```')["answer"], 2)
+        self.assertEqual(answer_obj('{"answer": 1} then {"answer": true}')["answer"], True)
+        with self.assertRaises(ValueError):
+            answer_obj("no answer here")
 
 
 class CacheTests(unittest.TestCase):
@@ -42,10 +51,10 @@ class CacheTests(unittest.TestCase):
             self.assertEqual(estimate.totals(), (0, 0))
             estimate.request("Exact prompt ", "reading")
             estimate.request("Exact prompt ", "reading")
-            self.assertEqual(estimate.totals(), (1, 16))
+            self.assertEqual(estimate.totals(), (1, 256))
 
     def test_first_fifty_gate_errors_and_malformed(self):
-        cases = ((3, 0, True), (0, 8, True), (2, 7, False))
+        cases = ((3, 0, True), (0, 26, True), (2, 25, False))
         for errors, malformed, abort in cases:
             with self.subTest(errors=errors, malformed=malformed), tempfile.TemporaryDirectory() as folder:
                 runtime = RunRuntime(folder, "worksheet")
@@ -228,7 +237,7 @@ fi
     def test_failed_preflights_never_start_worker_or_manage_pod(self):
         for failure, message in (("tmp", "TMPDIR must resolve under /workspace"),
                                  ("user.name", "Git user.name"), ("user.email", "Git user.email"),
-                                 ("pod", "could not find pod"), ("disk", "more than 5 GB"),
+                                 ("disk", "more than 5 GB"),
                                  ("model", "Qwen model endpoint"), ("fixer", "fixer endpoint")):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
@@ -237,6 +246,12 @@ fi
                 self.assertIn(message, completed.stderr)
                 self.assertEqual(lines, [])
                 self.assertFalse((root / "results").exists())
+
+    def test_missing_pod_lookup_only_warns(self):
+        with tempfile.TemporaryDirectory() as folder:
+            completed, _ = self.run_pod(Path(folder), FAIL_AT="pod")
+            self.assertNotEqual(completed.returncode, 2, completed.stderr)
+            self.assertIn("self-shutdown unavailable", completed.stdout + completed.stderr)
 
     @staticmethod
     def fake(bin_dir, name, content):

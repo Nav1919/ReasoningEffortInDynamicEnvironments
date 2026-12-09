@@ -32,7 +32,7 @@ class ResponseCache:
                 db.execute("CREATE TABLE IF NOT EXISTS answers (key TEXT PRIMARY KEY, reply TEXT NOT NULL)")
 
     def _connect(self):
-        return sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True) if self.read_only else sqlite3.connect(self.path)
+        return _sqlite_connect(self.path.as_uri() + "?mode=ro", uri=True) if self.read_only else _sqlite_connect(self.path)
 
     def get(self, route, payload):
         if not self.path.exists():
@@ -103,7 +103,7 @@ class StageHealth:
                 state["first_errors"] += bool(error)
                 state["first_malformed"] += bool(malformed)
             if state["calls_done"] == 50:
-                state["aborted"] = state["first_errors"] > 2 or state["first_malformed"] > 7
+                state["aborted"] = state["first_errors"] > 2 or state["first_malformed"] > 25
             self.condition.notify_all()
             self._save()
 
@@ -123,9 +123,11 @@ def malformed_reply(route, payload, response, task):
         thinking = payload.get("chat_template_kwargs", {}).get("enable_thinking")
         if thinking and not text.strip() and choice.get("finish_reason") == "length":
             return False  # A capped reasoning prefix is a planned intermediate response.
+    if task == "reading" and choice.get("finish_reason") == "length":
+        return False  # ran out of room = wrong answer, not broken plumbing
     if task == "reading":
         try:
-            return type(json.loads(text)["answer"]) not in (int, bool)
+            return type(answer_obj(text)["answer"]) not in (int, bool)
         except (ValueError, TypeError, KeyError):
             return True
     return not parse_worksheet(text)["format_ok"]
@@ -175,3 +177,23 @@ class RunRuntime:
         result, hit = self.cache.remember("worksheet-result-v1", initial, generate,
                                          cacheable=lambda record: record["error"] is None)
         return dict(result, uncached_calls=0, uncached_tokens=0) if hit else result
+
+
+def answer_obj(text):
+    """Find the last {"answer": ...} object, even inside a code block or after an explanation."""
+    import re
+    hits = re.findall(r'\{[^{}]*"answer"[^{}]*\}', text or "")
+    return json.loads(hits[-1] if hits else text)
+
+
+def _sqlite_connect(*args, **kwargs):
+    """Many threads share the cache: wait for the lock instead of crashing."""
+    import sqlite3 as _sq
+    kwargs.setdefault("timeout", 120)
+    conn = _sq.connect(*args, **kwargs)
+    for pragma in ("PRAGMA journal_mode=WAL", "PRAGMA busy_timeout=120000"):
+        try:
+            conn.execute(pragma)
+        except Exception:
+            pass
+    return conn

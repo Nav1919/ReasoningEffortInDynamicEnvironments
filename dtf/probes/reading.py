@@ -120,7 +120,7 @@ def run(boards, model_client, setup, example=None):
         if metrics:
             generation.append(dict(metrics, id=board["id"], format=fmt, question=kind))
         try:
-            answer = json.loads(response.text)["answer"]
+            answer = answer_obj(response.text)["answer"]
         except (ValueError, TypeError, KeyError):
             answer = None
         correct = type(answer) is type(truth) and answer == truth
@@ -141,3 +141,5 @@ def run(boards, model_client, setup, example=None):
                                     for fmt, group in counts.items()},
                 examples=failures, boards=total, completion_tokens=usage, calls=calls, uncached_tokens=generated,
                 board_scores=board_scores, generation=generation)
+
+from dtf.runtime import answer_obj

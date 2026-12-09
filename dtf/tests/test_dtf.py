@@ -257,7 +257,7 @@ class CLITests(unittest.TestCase):
 
         def request(_url, _key, payload, route):
             calls.append((route, payload))
-            if payload["max_tokens"] == 16:
+            if payload["max_tokens"] == 256:
                 return {"choices": [dict(message=dict(content='{"answer": false}'))],
                         "usage": {"completion_tokens": 2}}
             if route == "/chat/completions":
@@ -271,7 +271,7 @@ class CLITests(unittest.TestCase):
         with patch("dtf.clients.request_api", side_effect=request):
             read = client.complete("Reading task", thinking=True)
             rows = list(forecast.collect([board], client, Setup()))
-        self.assertEqual(calls[0][1]["max_tokens"], 16)
+        self.assertEqual(calls[0][1]["max_tokens"], 256)
         self.assertEqual(calls[0][1]["chat_template_kwargs"], {"enable_thinking": False})
         self.assertTrue(calls[2][1]["prompt"].endswith("Wait." + FORCE_WORKSHEET))
         self.assertEqual(read.tokens, 2)

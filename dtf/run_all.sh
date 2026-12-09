@@ -133,7 +133,7 @@ cd "$root"
 git check-ref-format "refs/heads/$branch"
 git_name=$(git config --get user.name) && [[ -n $git_name ]] || preflight_error "Git user.name is unset"
 git_email=$(git config --get user.email) && [[ -n $git_email ]] || preflight_error "Git user.email is unset"
-runpodctl get pod "$RUNPOD_POD_ID" >/dev/null 2>&1 || preflight_error "runpodctl could not find pod $RUNPOD_POD_ID"
+runpodctl get pod "$RUNPOD_POD_ID" >/dev/null 2>&1 || echo "WARNING: self-shutdown unavailable - stop the pod manually"
 df -Pk "$TMPDIR" | awk 'NR == 2 {ok = $4 > 4882812} END {exit !ok}' ||
   preflight_error "the /workspace volume needs more than 5 GB free"
 check_endpoint model || preflight_error "Qwen model endpoint did not return a chat response"
