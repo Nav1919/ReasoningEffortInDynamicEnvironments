@@ -1,21 +1,36 @@
 # Check the saved Freeway experiments
 
-First follow the installation steps in the README. Then run:
+## Run every offline suite
+
+Activate the full Python 3.13.2 environment from the README. Install the
+historical smoke requirements separately with Python 3.13.5 and make the
+pinned RealtimeGym source available as described in the
+[smoke setup](freeway-setup.md). For example, with both Python runtimes
+available and a local checkout of the pinned revision:
 
 ```sh
-python -m unittest discover -v
+/path/to/python3.13.5 -m venv .venv-smoke
+.venv-smoke/bin/python -m pip install -r requirements-freeway-smoke.txt
+python scripts/verify_offline.py \
+  --smoke-python .venv-smoke/bin/python \
+  --smoke-pythonpath /path/to/pinned/RealtimeGym/src
 ```
 
-Also run the separate offline suite under `tests/`, including the Freeway
-smoke suite:
+The command runs the root, decision-model, observation-age, worksheet,
+anticipatory, Diagnose-then-Fix, frozen-baselines, and historical smoke suites.
+It prints counts by suite and returns a failing status for a failed suite or
+empty discovery. The smoke fixture compares the interpreter and dependency
+versions, so its Python 3.13.5, NumPy 2.2.6 and pygame 2.6.1 are required.
+The main suite uses the full dependency lock, including plotting libraries.
+CI provisions both runtimes and invokes this same command.
 
-```sh
-python -m unittest discover -s tests -v
-```
+See the [Phase 2B baseline](offline-verification-baseline.md) for measured
+counts, discovery omissions, and checks that require live infrastructure.
 
-Root-level discovery does not recurse into the non-package `tests/` folder,
-so both commands are needed. The Freeway smoke suite requires the
-[pinned headless runtime](freeway-setup.md).
+## Targeted offline checks
+
+Run `python -m unittest discover -v` for root and importable-package discovery.
+Use the complete command above for a full check.
 
 The saved-Freeway checks run without Ollama or model downloads. They check
 the game rules, action parsing, timing calculations, and all 15 saved game replays.
@@ -55,7 +70,7 @@ python -m unittest tests.test_decision_models tests.test_observer_agent tests.te
 
 For example, changing a saved collision from true to false must be detected.
 These checks confirm that the saved results can be checked. They do not show that
-the AI plays well. The same command runs automatically for each pull request.
+the AI plays well. The complete suite runs automatically for pull requests.
 
 
 Decision-model trace replay adds offline integrity and GUI checks:

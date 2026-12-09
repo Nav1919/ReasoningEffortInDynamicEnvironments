@@ -16,6 +16,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
+          python-version: '3.13.5'
+      - name: Prepare the historical smoke runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/freeway-smoke"
+          "$RUNNER_TEMP/freeway-smoke/bin/python" -m pip install -r requirements-freeway-smoke.txt
+          source_dir="$RUNNER_TEMP/freeway-realtimegym"
+          revision=3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b
+          git init --quiet "$source_dir"
+          git -C "$source_dir" fetch --quiet --depth 1 https://github.com/SALT-NLP/RealtimeGym.git "$revision"
+          git -C "$source_dir" checkout --quiet --detach "$revision"
+      - uses: actions/setup-python@v5
+        with:
           python-version: '3.13.2'
           cache: pip
           cache-dependency-path: |
@@ -23,5 +35,9 @@ jobs:
             requirements-lock.txt
       - run: python -m pip install -r requirements-freeway.txt
       - run: python -m pip check
-      - run: python -m unittest discover -v
+      - name: Run all offline suites
+        run: |
+          python scripts/verify_offline.py \
+            --smoke-python "$RUNNER_TEMP/freeway-smoke/bin/python" \
+            --smoke-pythonpath "$RUNNER_TEMP/freeway-realtimegym/src"
       - run: git diff --exit-code
