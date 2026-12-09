@@ -1,3 +1,9 @@
+# Manually probe the Ollama connection and native thinking controls.
+# Usage: python test_local_model.py with Ollama serving the documented model.
+# Live arithmetic requests report usage and responses; no unittest suite is defined.
+# Gap: no offline test for this live probe
+# Research PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 # imports
 import json
 import time

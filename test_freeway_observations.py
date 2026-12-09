@@ -1,3 +1,8 @@
+# Verify freeway_observations.py canonical state and six renderers.
+# Usage: python -m unittest test_freeway_observations -v.
+# Deterministic board and simulator observations without inference.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/50
+
 """Offline observable-state/rendering checks; no inference or bank mutation.
 
 Run python -m unittest test_freeway_observations -v. Exercises information

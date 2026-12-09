@@ -1,3 +1,8 @@
+# Verify routing_rules.py boundaries and isolation.
+# Usage: python -m unittest test_routing_rules -v.
+# Synthetic inputs without a model, simulator or external state.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/47
+
 """Offline behavior, validation and no-oracle checks for routing_rules.py.
 
 Run: /usr/bin/python3.13 -m unittest test_routing_rules -v (also root discovery).

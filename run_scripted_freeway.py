@@ -1,3 +1,9 @@
+# Run the always-advance control for the original pilot.
+# Usage: python run_scripted_freeway.py.
+# Uses the pinned simulator and writes a replayable trajectory without inference.
+# Gap: no direct automated entry-point test
+# Research PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 # imports
 import json
 from datetime import datetime, timezone

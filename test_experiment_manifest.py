@@ -1,3 +1,8 @@
+# Verify experiment_manifest.py schema and comparison boundaries.
+# Usage: python -m unittest test_experiment_manifest -v.
+# Synthetic manifests exercise invalid and incompatible inputs.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/46
+
 """Offline behavior/failure tests for experiment_manifest.py.
 
 Run: python -m unittest test_experiment_manifest -v (also root discovery).
