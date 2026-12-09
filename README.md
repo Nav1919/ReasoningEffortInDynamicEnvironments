@@ -276,6 +276,24 @@ for the board the player is forecast to face after thinking. Run
 and `python -m unittest -v anticipate.tests.test_planner` for unit tests.
 The checker writes per-case records under `anticipate/results/`.
 
+### Anticipatory reasoning timing
+
+The [timing experiment](anticipate/run_experiment.py) compares reflex, search,
+Think Now, and Think Earlier on matched starts using a logical token clock.
+Run a synthetic development pilot with
+`python -m anticipate.run_experiment --fake --pilot --variant A` and verify the timing
+and resume behavior with `python -m unittest discover -s anticipate/tests`.
+
+Development seeds 0–1 are used for the pilot. The final design reserves seeds
+2–7 for evaluation and uses budgets of 1,000 and 2,000 tokens, clock speeds of
+1,000 and 250 tokens per turn, and frozen and live simulator conditions.
+`--count` reports the planned case count and token upper bound.
+
+Use [offline summaries](anticipate/analysis/summarize_final.py) and
+[plots](anticipate/analysis/plot_final.py) with saved runs. The
+[replay script](anticipate/video/replay_freeway.py) renders recorded moves,
+and the [video script](anticipate/video/VIDEO_SCRIPT.md) describes the walkthrough.
+
 Stage A development inputs: `freeway_observations.py` previews six equivalent
 observable representations; `test_freeway_observations.py` checks them. See
 [Stage A protocol and commands](docs/stage-a.md). No model experiment has run.
