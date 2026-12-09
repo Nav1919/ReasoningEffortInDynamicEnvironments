@@ -1,3 +1,9 @@
+# Check the worksheet collection and scoring path on training examples before spending an
+# evaluation budget.
+# Run python -m age_study.worksheet.smoke_test --fake --variant all --out-dir PATH. Writes
+# per-variant JSONL, with a configured model endpoint needed for live mode.
+# Tests: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Smoke-test the worksheet collector on TRAIN boards.
 
 Run python -m age_study.worksheet.smoke_test --variant all [--fake] [--n 5].

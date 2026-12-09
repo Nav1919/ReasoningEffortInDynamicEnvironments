@@ -1,3 +1,9 @@
+# Render a paired recorded game so reviewers can see the relative timing of moves and crashes.
+# Run python anticipate/video/replay_freeway.py --help. Uses saved final JSONL, replay
+# verification in the pinned simulator, Pillow, and ffmpeg for video.
+# No direct tests. Phase 2D testing gap: corrupt-trace rejection and a small headless rendering
+# smoke.
+
 """Side-by-side replay: Think Now vs Think Earlier on one Freeway game.
 
 Re-simulates the game from the logged actions (the simulator is deterministic),

@@ -1,3 +1,10 @@
+# Share pinned Freeway setup, frozen observation features, and the logical token clock used to
+# compare reasoning modes.
+# Import make_env, complexity_features, or delay_turns. Inputs include simulator observations,
+# seeded action prefixes, and token counts.
+# Tests: age_study/tests/test_age_study.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62).
+# Phase 2D testing gap: dedicated coverage for the historical update-rate rescaling.
+
 """Shared pieces of the observation-age study.
 
 One frozen model (qwen3:8b), two reasoning modes:

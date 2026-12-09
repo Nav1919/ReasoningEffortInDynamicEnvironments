@@ -1,3 +1,10 @@
+# Estimate the consequences of reasoning delay by replaying saved actions at matched simulator end
+# turns.
+# Use python -m age_study.replay --help. Reads snapshots, paired replies, and cuts, then writes
+# scored JSONL with logical delay and progress.
+# Tests: age_study/tests/test_age_study.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62).
+# Phase 2D testing gap: full condition-grid and explicit common-end assertions.
+
 """Step 3: replay every saved answer under every (update rate, observation age).
 
 For one snapshot s0, rate R, age a, and a candidate answer (action, tokens):
@@ -74,6 +81,7 @@ def score_snapshot(task):
             delays = {k: delay_turns(t, rate) for k, (_, t) in cands.items()}
             cands["fast_plus_delay"] = (fast["executed_action"], delib["tokens"])
             delays["fast_plus_delay"] = delays["deliberate"]
+            # Extend every candidate to the same end turn so waiting costs remain comparable.
             total = age + max(delays.values()) + 1 + HORIZON_AFTER_ACTION
             results = {}
             for name, (act, tok) in cands.items():
@@ -102,6 +110,7 @@ def main():
     calls = defaultdict(dict)
     for c in load_jsonl(data / "calls.jsonl"):
         if c["rep"] == 0:
+            # Use the study's recorded missing-usage defaults only for historical replay.
             tok = c.get("completion_tokens")
             c["tokens"] = tok if tok is not None else (1 if c["mode"] == "fast" else 0)
             calls[c["id"]][c["mode"]] = c

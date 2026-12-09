@@ -1,3 +1,9 @@
+# Check U/S/D safety priority and path termination for the reflex policy.
+# Run python -m unittest -v anticipate.tests.test_reflex. Uses hand-built lane maps and mocks
+# forecast availability.
+# Covers anticipate/reflex.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67.
+
 """Exercise reflex priorities and stopping behavior with hand-made lane maps.
 
 Run python -m unittest -v anticipate.tests.test_reflex from the repo root.

@@ -1,3 +1,10 @@
+# Build per-condition and paired estimates from completed timing cases while keeping frozen and
+# live outcomes distinct.
+# Run python -m anticipate.analysis.summarize_final --results final.jsonl --out PATH. Writes a
+# per-case CSV and bootstrapped aggregate JSON.
+# No direct tests. Phase 2D testing gap: aggregation, missing-pair handling, and deterministic
+# bootstrap output.
+
 """Summarize the final Think Now vs. Think Earlier run.
 
 Reads the run's final.jsonl (one record per case) and writes:

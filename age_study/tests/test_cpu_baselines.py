@@ -1,3 +1,10 @@
+# Check CPU baseline prompt reconstruction, one-call fallback recording, and exclusion of
+# interrupted matched groups.
+# Run python -m unittest age_study.tests.test_cpu_baselines -v. Uses pinned Freeway
+# reconstruction, temporary JSONL, and mocked model calls.
+# Covers age_study/cpu_baselines.py, age_study/cpu_baselines_summary.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/68.
+
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory

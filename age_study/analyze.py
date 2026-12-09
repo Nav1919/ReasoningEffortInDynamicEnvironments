@@ -1,3 +1,10 @@
+# Compare decision selectors using an already-scored observation-age grid. Fit on train, select
+# settings on validation, and report the specified split.
+# Use python -m age_study.analyze --help. Reads scored JSONL and writes tables and figures using
+# pandas, scikit-learn, and Matplotlib.
+# No direct tests. Phase 2D testing gap: selector split isolation, paired estimates, and
+# deterministic summaries.
+
 """Step 4: fit selectors on train, tune on val, report on test. No LLM calls.
 
 Policies (each picks fast or deliberate per decision row):

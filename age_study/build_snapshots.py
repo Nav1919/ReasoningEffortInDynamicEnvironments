@@ -1,3 +1,10 @@
+# Create a reusable snapshot bank from deterministic simulator rollouts for paired reasoning
+# experiments.
+# Use python -m age_study.build_snapshots --help. Seeded Freeway inputs become JSONL observations
+# with replay prefixes, features, and split labels.
+# No direct tests. Phase 2D testing gap: small-bank determinism, cross-split isolation, and
+# deduplication.
+
 """Step 1: save decision states (no model calls).
 
 Scripted rollouts (greedy-safe with random exploration) on Freeway E and H,
@@ -64,6 +71,7 @@ def build(per_source, rollouts, every, max_turn, eps, seed, *,
                         chosen.append(by_y[y].pop())
             for rec in chosen:
                 rec.pop("dyn_key")
+                # All checkpoints from this initial world inherit its data split.
                 rec["split"] = split_for(env_seed)
                 rec["source"] = f"{difficulty}-s{env_seed}-r{rec['rollout']}"
                 rec["id"] = f"{difficulty}-s{env_seed}-t{rec['turn']}-{len(records)}"

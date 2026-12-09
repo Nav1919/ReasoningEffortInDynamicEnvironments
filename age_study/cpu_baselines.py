@@ -1,3 +1,11 @@
+# Run four matched CPU Freeway baselines with a measured pilot, a shared logical clock, and a
+# wall-clock deadline.
+# Use python -m age_study.cpu_baselines --help. Requires local Ollama for model calls and pinned
+# Freeway for replay. Writes a manifest and raw JSONL checkpoints.
+# Tests: age_study/tests/test_cpu_baselines.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/68).
+# Phase 2D testing gap: pilot budget selection, timeout/deadline enforcement, and served-model
+# identity.
+
 """CPU-only matched Freeway baselines using the observation-age study clock."""
 import argparse
 from datetime import datetime, timezone

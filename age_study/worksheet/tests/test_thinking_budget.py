@@ -1,3 +1,10 @@
+# Check frozen request bytes, generation caps, forced continuation, retry accounting, and
+# tokenizer preloading.
+# Run python -m unittest discover -s age_study/worksheet/tests -p test_thinking_budget.py -v. Uses
+# a saved request fixture, fake tokenizer, and canned replies.
+# Covers age_study/collect_calls.py, age_study/worksheet/config.py, dtf/clients.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67.
+
 """Test thinking caps and parser retries offline. Run worksheet unittest discovery.
 Inputs: canned chat/completion responses and a fake tokenizer. Output: test results.
 """

@@ -1,3 +1,8 @@
+# Turn the saved aggregate into figures for the frozen and live comparisons.
+# Run python -m anticipate.analysis.plot_final --agg final_agg.json --out PATH. Requires
+# Matplotlib and an existing summary, without inference.
+# No direct tests. Phase 2D testing gap: headless plotting from a small aggregate fixture.
+
 """Plot the final Think Now vs. Think Earlier results from final_agg.json.
 
 Writes three slide-sized PNGs (13.33 x 6.4-7 in):

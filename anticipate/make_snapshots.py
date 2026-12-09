@@ -1,3 +1,9 @@
+# Build a separate snapshot bank only from an explicit seed map disjoint from the pinned starts.
+# Run python -m anticipate.make_snapshots --seed-map PATH --out NEW.jsonl. Inputs map E/H
+# selectors 8–15 to simulator seeds.
+# No direct tests. Phase 2D testing gap: seed-map validation, existing-output refusal, and atomic
+# manifest creation.
+
 """Build held-out snapshot manifests without displaying observations.
 
 Run python -m anticipate.make_snapshots --seed-map PATH. PATH must enumerate
