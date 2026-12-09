@@ -199,3 +199,22 @@ The hypothesis was that source comments and companion documentation could improv
 - Bash syntax checks passed and the CI YAML parsed to the same data. Historical evidence, source snapshots, and published outputs were unchanged.
 - Run `python scripts/verify_offline.py` with the standard and [historical smoke environments](../testing.md#run-every-offline-suite). All 365 tests passed across eight suites, with zero skips or failures.
 - No live inference, deployment, or paid API calls were used.
+
+| Local suite | Passed |
+|---|---:|
+| Root Freeway and offline audits | 85 |
+| Decision models and general tests | 163 |
+| Observation age | 12 |
+| Worksheets | 21 |
+| Anticipatory reasoning | 37 |
+| Diagnose-then-Fix | 24 |
+| Frozen efficient-reasoning baselines | 16 |
+| Historical smoke | 7 |
+| **Total** | **365** |
+
+The historical smoke suite used Python 3.13.5, NumPy 2.2.6, pygame 2.6.1,
+and pinned RealtimeGym source. All other suites used the full local
+Python 3.13.2 runtime with the plotting dependencies available. Fifteen
+observation-age and anticipatory CLI help outputs matched the base
+byte-for-byte. The analysis module’s help still requires scikit-learn,
+which was absent in both local checkouts.
