@@ -1,0 +1,7 @@
+{
+  "_header": "Stage cutoffs. Loaded by dtf.report. Inputs: validation stage scores. Output: threshold comparison; timing uses the no-lane-loss fraction.",
+  "reading": 0.90,
+  "forecast": 0.90,
+  "decide": 0.90,
+  "timing": 0.90
+}

@@ -1,0 +1,59 @@
+{
+  "_header": "Fake validation diagnosis. Reproduce with the fake DTF validation loop in unit tests. Inputs: five validation boards. Output: first failing stage and examples.",
+  "scores": {
+    "reading": 0.0,
+    "forecast": 1.0,
+    "decide": 1,
+    "timing": 1
+  },
+  "overall_score": 0.75,
+  "first_failing_stage": "reading",
+  "weakest_category": "count",
+  "examples": [
+    {
+      "id": "E-s4-t23-123",
+      "split": "val",
+      "category": "count",
+      "format": "coordinates",
+      "prompt": "Reading question (count).\nPlayer lane 3, x=0. Goal lane 9. Columns are 12 units apart.\nCar 0: lane=1, head=-28, direction=right, speed=4, length=11\nCar 1: lane=1, head=36, direction=right, speed=4, length=11\nCar 2: lane=2, head=-24, direction=left, speed=24, length=23\nCar 3: lane=3, head=-12, direction=right, speed=36, length=35\nCar 4: lane=4, head=36, direction=right, speed=12, length=11\nCar 5: lane=5, head=36, direction=right, speed=12, length=11\nCar 6: lane=6, head=36, direction=right, speed=12, length=11\nCar 7: lane=7, head=-12, direction=right, speed=36, length=35\nCar 8: lane=8, head=-28, direction=right, speed=4, length=11\nCar 9: lane=8, head=48, direction=right, speed=4, length=11\nCar 10: lane=8, head=12, direction=right, speed=4, length=11\nHead values for speed <=12 encode phase. For occupancy recover the physical head by rounding toward the previous multiple of 12 in the direction of travel (floor head/12 for right, ceil for left), then extend the inclusive body opposite the direction by length. For faster cars use the displayed head directly. On-board cells have x in [-48,48] at multiples of 12.\nHow many cars have an on-board occupied cell within Manhattan distance 2 cells of the player?\nReply with JSON {\"answer\": ...}.",
+      "expected": 2,
+      "actual": 102
+    },
+    {
+      "id": "E-s4-t31-121",
+      "split": "val",
+      "category": "count",
+      "format": "coordinates",
+      "prompt": "Reading question (count).\nPlayer lane 1, x=0. Goal lane 9. Columns are 12 units apart.\nCar 0: lane=1, head=-20, direction=right, speed=4, length=11\nCar 1: lane=1, head=44, direction=right, speed=4, length=11\nCar 2: lane=2, head=-72, direction=left, speed=24, length=23\nCar 3: lane=3, head=60, direction=right, speed=36, length=35\nCar 4: lane=4, head=60, direction=right, speed=12, length=11\nCar 5: lane=5, head=60, direction=right, speed=12, length=11\nCar 6: lane=6, head=60, direction=right, speed=12, length=11\nCar 7: lane=7, head=60, direction=right, speed=36, length=35\nCar 8: lane=8, head=-20, direction=right, speed=4, length=11\nCar 9: lane=8, head=56, direction=right, speed=4, length=11\nCar 10: lane=8, head=20, direction=right, speed=4, length=11\nHead values for speed <=12 encode phase. For occupancy recover the physical head by rounding toward the previous multiple of 12 in the direction of travel (floor head/12 for right, ceil for left), then extend the inclusive body opposite the direction by length. For faster cars use the displayed head directly. On-board cells have x in [-48,48] at multiples of 12.\nHow many cars have an on-board occupied cell within Manhattan distance 2 cells of the player?\nReply with JSON {\"answer\": ...}.",
+      "expected": 1,
+      "actual": 101
+    },
+    {
+      "id": "E-s4-t32-122",
+      "split": "val",
+      "category": "count",
+      "format": "coordinates",
+      "prompt": "Reading question (count).\nPlayer lane 2, x=0. Goal lane 9. Columns are 12 units apart.\nCar 0: lane=1, head=-16, direction=right, speed=4, length=11\nCar 1: lane=1, head=48, direction=right, speed=4, length=11\nCar 2: lane=2, head=48, direction=left, speed=24, length=23\nCar 3: lane=3, head=-48, direction=right, speed=36, length=35\nCar 4: lane=4, head=-48, direction=right, speed=12, length=11\nCar 5: lane=5, head=-48, direction=right, speed=12, length=11\nCar 6: lane=6, head=-48, direction=right, speed=12, length=11\nCar 7: lane=7, head=-48, direction=right, speed=36, length=35\nCar 8: lane=8, head=-16, direction=right, speed=4, length=11\nCar 9: lane=8, head=60, direction=right, speed=4, length=11\nCar 10: lane=8, head=24, direction=right, speed=4, length=11\nHead values for speed <=12 encode phase. For occupancy recover the physical head by rounding toward the previous multiple of 12 in the direction of travel (floor head/12 for right, ceil for left), then extend the inclusive body opposite the direction by length. For faster cars use the displayed head directly. On-board cells have x in [-48,48] at multiples of 12.\nHow many cars have an on-board occupied cell within Manhattan distance 2 cells of the player?\nReply with JSON {\"answer\": ...}.",
+      "expected": 0,
+      "actual": 100
+    },
+    {
+      "id": "E-s4-t4-120",
+      "split": "val",
+      "category": "count",
+      "format": "coordinates",
+      "prompt": "Reading question (count).\nPlayer lane 0, x=0. Goal lane 9. Columns are 12 units apart.\nCar 0: lane=1, head=-48, direction=right, speed=4, length=11\nCar 1: lane=1, head=16, direction=right, speed=4, length=11\nCar 2: lane=2, head=-48, direction=left, speed=24, length=23\nCar 3: lane=3, head=-48, direction=right, speed=36, length=35\nCar 4: lane=4, head=-24, direction=right, speed=12, length=11\nCar 5: lane=5, head=-24, direction=right, speed=12, length=11\nCar 6: lane=6, head=-24, direction=right, speed=12, length=11\nCar 7: lane=7, head=-48, direction=right, speed=36, length=35\nCar 8: lane=8, head=-48, direction=right, speed=4, length=11\nCar 9: lane=8, head=28, direction=right, speed=4, length=11\nCar 10: lane=8, head=-8, direction=right, speed=4, length=11\nHead values for speed <=12 encode phase. For occupancy recover the physical head by rounding toward the previous multiple of 12 in the direction of travel (floor head/12 for right, ceil for left), then extend the inclusive body opposite the direction by length. For faster cars use the displayed head directly. On-board cells have x in [-48,48] at multiples of 12.\nHow many cars have an on-board occupied cell within Manhattan distance 2 cells of the player?\nReply with JSON {\"answer\": ...}.",
+      "expected": 1,
+      "actual": 101
+    },
+    {
+      "id": "E-s4-t44-124",
+      "split": "val",
+      "category": "count",
+      "format": "coordinates",
+      "prompt": "Reading question (count).\nPlayer lane 4, x=0. Goal lane 9. Columns are 12 units apart.\nCar 0: lane=1, head=-24, direction=right, speed=4, length=11\nCar 1: lane=1, head=40, direction=right, speed=4, length=11\nCar 2: lane=2, head=-48, direction=left, speed=24, length=23\nCar 3: lane=3, head=24, direction=right, speed=36, length=35\nCar 4: lane=4, head=48, direction=right, speed=12, length=11\nCar 5: lane=5, head=48, direction=right, speed=12, length=11\nCar 6: lane=6, head=48, direction=right, speed=12, length=11\nCar 7: lane=7, head=24, direction=right, speed=36, length=35\nCar 8: lane=8, head=-24, direction=right, speed=4, length=11\nCar 9: lane=8, head=52, direction=right, speed=4, length=11\nCar 10: lane=8, head=16, direction=right, speed=4, length=11\nHead values for speed <=12 encode phase. For occupancy recover the physical head by rounding toward the previous multiple of 12 in the direction of travel (floor head/12 for right, ceil for left), then extend the inclusive body opposite the direction by length. For faster cars use the displayed head directly. On-board cells have x in [-48,48] at multiples of 12.\nHow many cars have an on-board occupied cell within Manhattan distance 2 cells of the player?\nReply with JSON {\"answer\": ...}.",
+      "expected": 1,
+      "actual": 101
+    }
+  ]
+}

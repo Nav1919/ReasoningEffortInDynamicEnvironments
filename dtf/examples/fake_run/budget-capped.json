@@ -1,0 +1,14 @@
+{
+  "_header": "Fake capped worksheet. Reproduce with python -m age_study.worksheet.smoke_test --fake --variant thinking_budget. Input: canned train board reply. Output: forced continuation and token ledger.",
+  "id": "E-s0-t29-0",
+  "variant": "thinking_budget",
+  "reasoning_at_cut": "The U lane contains a right-moving car.",
+  "force_close": "\n\nTime is up. Write the worksheet now.\n</think>\n\n",
+  "worksheet": "U -> lane 1: car 1: [-60, -48] -> [-47, -36], covers 0? no; car 2: [13, 24] -> [25, 36], covers 0? no => SAFE\nS -> lane 0: no cars => SAFE\nD -> lane 0: no cars => SAFE\nAnswer: U",
+  "thinking_tokens": 2000,
+  "cap_hit": true,
+  "worksheet_tokens": 300,
+  "total_tokens": 2300,
+  "retried": false,
+  "format_ok": true
+}

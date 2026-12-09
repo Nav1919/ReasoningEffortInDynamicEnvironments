@@ -25,11 +25,19 @@ from urllib.request import Request, urlopen
 
 from age_study.common import INTERRUPT_CUTS, parse_action
 
+from age_study.worksheet.config import THINKING_BUDGET, THINKING_VARIANTS
 from age_study.worksheet.examples import pick_examples
 from age_study.worksheet.parse import parse_worksheet
 from age_study.worksheet.prompts import build_prompt as build_worksheet_prompt
 
-WORKSHEET_VARIANTS = ("worksheet", "worksheet_examples", "thinking", "thinking_examples")
+WORKSHEET_VARIANTS = tuple(
+    variant + suffix for variant in ("worksheet", *THINKING_VARIANTS)
+    for suffix in ("", "_examples")
+)
+LEGACY_WORKSHEET_VARIANTS = {"thinking": "thinking_unbudgeted",
+                             "thinking_examples": "thinking_unbudgeted_examples"}
+FORCE_WORKSHEET = "\n\nTime is up. Write the worksheet now.\n</think>\n\n"
+FORCE_JSON = "\n\nTime is up. Return only the requested JSON answer.\n</think>\n\n"
 WORKSHEET_MAX_TOKENS = 512
 MODEL = "Qwen/Qwen3-8B"
 TEMPERATURE, TOP_P = 0.6, 0.95       # same sampling for both modes
@@ -158,18 +166,29 @@ def execute(jobs, snaps, out, fn, base_url, workers):
     t0, n = time.time(), 0
     with ThreadPoolExecutor(workers) as pool, open(out, "a") as f:
         futures = [pool.submit(fn, j, snaps[j["id"]], base_url) for j in todo]
+        failure = None
         for fut in as_completed(futures):
-            rec = fut.result()
+            try:
+                rec = fut.result()
+            except Exception as exc:
+                failure = failure or exc
+                continue
             with _lock:
                 f.write(json.dumps(rec) + "\n")
                 f.flush()
             n += 1
             if n % 25 == 0 or n == len(todo):
                 print(f"  {n}/{len(todo)}  {time.time()-t0:.0f}s", flush=True)
+        if failure:
+            raise failure
 
 
 def worksheet_job(snapshot, variant, train, seed=7):
-    mode, _, use_examples = variant.partition("_")
+    variant = LEGACY_WORKSHEET_VARIANTS.get(variant, variant)
+    if variant not in WORKSHEET_VARIANTS:
+        raise ValueError(f"Unknown worksheet variant: {variant}")
+    use_examples = variant.endswith("_examples")
+    mode = variant.removesuffix("_examples")
     examples = None
     if use_examples:
         examples = pick_examples(row for row in train if row["id"] != snapshot["id"])
@@ -180,25 +199,134 @@ def worksheet_job(snapshot, variant, train, seed=7):
                 prompt=prompt, prompt_sha256=digest)
 
 
-def run_worksheet_job(job, _snap, base_url):
-    thinking = job["variant"].startswith("thinking")
-    max_tokens = DELIB_MAX_TOKENS if thinking else WORKSHEET_MAX_TOKENS
-    resp, error, latency = chat(base_url, job["prompt"], thinking, max_tokens, job["seed"])
-    choice = ((resp or {}).get("choices") or [{}])[0]
-    message = choice.get("message") or {}
+def worksheet_payload(prompt, variant, seed=7):
+    mode = LEGACY_WORKSHEET_VARIANTS.get(variant, variant).removesuffix("_examples")
+    thinking = mode in THINKING_VARIANTS
+    cap = {"thinking_budget": THINKING_BUDGET, "thinking_unbudgeted": DELIB_MAX_TOKENS}
+    return dict(model=MODEL, temperature=TEMPERATURE, top_p=TOP_P, seed=seed,
+                messages=[dict(role="user", content=prompt)], max_tokens=cap.get(mode, WORKSHEET_MAX_TOKENS),
+                chat_template_kwargs=dict(enable_thinking=thinking))
+
+
+def generate_variant(prompt, variant, seed, send, *, tok=None, worksheet=True):
+    """Execute a shared worksheet or reading request with auditable token accounting."""
+    mode = LEGACY_WORKSHEET_VARIANTS.get(variant, variant).removesuffix("_examples")
+    thinking = mode in THINKING_VARIANTS
+    budgeted = mode == "thinking_budget"
+    limit = (THINKING_BUDGET if budgeted else DELIB_MAX_TOKENS) if thinking else WORKSHEET_MAX_TOKENS
+    params = dict(model=MODEL, temperature=TEMPERATURE, top_p=TOP_P, seed=seed)
+    requests = []
+
+    def call(route, payload):
+        response, error, latency = send(route, payload)
+        requests.append(dict(route=route, response=response, error=error, latency_s=latency))
+        return response or {}
+
+    def chat_call(text, enable_thinking, max_tokens):
+        return call("/chat/completions", dict(
+            params, messages=[dict(role="user", content=text)], max_tokens=max_tokens,
+            chat_template_kwargs=dict(enable_thinking=enable_thinking),
+        ))
+
+    def choice(result):
+        return (result.get("choices") or [{}])[0]
+
+    def usage(result):
+        return result.get("usage") or {}
+
+    def token_count(result, text):
+        counted = usage(result).get("completion_tokens")
+        return counted if counted is not None else (len(tok.encode(text, add_special_tokens=False)) if tok else None)
+
+    first = call("/chat/completions", worksheet_payload(prompt, variant, seed))
+    initial = choice(first)
+    message = initial.get("message") or {}
+    raw_content = message.get("content")
+    raw_reasoning = message.get("reasoning_content") or message.get("reasoning")
+    generated_text = (raw_reasoning or "") + (raw_content or "")
     reasoning, content = split_reply(message)
-    usage = (resp or {}).get("usage") or {}
-    token_details = usage.get("completion_tokens_details") or {}
-    return dict(job, error=error, latency_s=latency, model=MODEL,
-                enable_thinking=thinking, max_tokens=max_tokens,
-                temperature=TEMPERATURE, top_p=TOP_P,
-                raw_content=message.get("content"),
-                raw_reasoning=message.get("reasoning_content") or message.get("reasoning"),
-                content=content, reasoning=reasoning, parse=parse_worksheet(content),
-                finish_reason=choice.get("finish_reason"),
-                prompt_tokens=usage.get("prompt_tokens"),
-                completion_tokens=usage.get("completion_tokens"),
-                reasoning_tokens=token_details.get("reasoning_tokens"))
+    if thinking and not raw_reasoning and raw_content and raw_content.lstrip().startswith("<think>"):
+        raw_reasoning, closed, _ = raw_content.lstrip().removeprefix("<think>").partition("</think>")
+        raw_reasoning = raw_reasoning.removeprefix("\n")
+        reasoning = raw_reasoning.strip()
+        if not closed:
+            content = ""
+    initial_tokens = token_count(first, generated_text) if first else 0
+    ledger = [initial_tokens]
+    details = usage(first).get("completion_tokens_details") or {}
+    reasoning_tokens = details.get("reasoning_tokens", None if thinking else 0)
+    if thinking and reasoning_tokens is None:
+        if not content:
+            reasoning_tokens = initial_tokens
+        elif tok is not None:
+            reasoning_tokens = min(initial_tokens, len(tok.encode(reasoning, add_special_tokens=False)))
+    cap_hit = budgeted and (initial.get("finish_reason") == "length" or (
+        initial_tokens is not None and initial_tokens >= THINKING_BUDGET))
+    forced_prompt = None
+    worksheet_tokens = (initial_tokens - reasoning_tokens
+                        if initial_tokens is not None and reasoning_tokens is not None else None)
+    if cap_hit and not content and "</think>" not in (raw_content or ""):
+        reasoning_tokens = initial_tokens
+        if tok is None:
+            raise ValueError("Budgeted generation requires a preloaded tokenizer")
+        templated = tok.apply_chat_template([dict(role="user", content=prompt)], tokenize=False,
+                                           add_generation_prompt=True, enable_thinking=True)
+        opening = "" if templated.rstrip().endswith("<think>") else "<think>\n"
+        forced_prompt = templated + opening + (raw_reasoning if raw_reasoning is not None else reasoning)
+        forced_prompt += FORCE_WORKSHEET if worksheet else FORCE_JSON
+        forced = call("/completions", dict(params, prompt=forced_prompt, max_tokens=WORKSHEET_MAX_TOKENS))
+        content = (choice(forced).get("text") or "").strip()
+        worksheet_tokens = token_count(forced, content) if forced else 0
+        ledger.append(worksheet_tokens)
+
+    parsed = parse_worksheet(content) if worksheet else None
+    answer_followup = thinking and not budgeted and not content and bool(first)
+    retried = bool(first) and ((worksheet and not parsed["format_ok"]) or answer_followup)
+    retry_prompt = None
+    if retried:
+        if worksheet:
+            complaint = "Your answer was missing the Answer line. " if parsed["answer"] is None else ""
+            error = " ".join(parsed["errors"])
+            direction = f"{complaint}Parser error: {error} Reply with only the four-line worksheet block."
+        else:
+            direction = "The reasoning produced no final answer. Reply with only the requested JSON."
+        retry_prompt = prompt + "\n\n" + direction
+        retry = chat_call(retry_prompt, False, WORKSHEET_MAX_TOKENS)
+        _, content = split_reply(choice(retry).get("message") or {})
+        retry_tokens = token_count(retry, content) if retry else 0
+        ledger.append(retry_tokens)
+        worksheet_tokens = (worksheet_tokens + retry_tokens
+                            if worksheet_tokens is not None and retry_tokens is not None else None)
+        parsed = parse_worksheet(content) if worksheet else None
+
+    total = sum(ledger) if None not in ledger else None
+    errors = [record["error"] for record in requests if record["error"]]
+    prompt_costs = [usage(record["response"] or {}).get("prompt_tokens") for record in requests]
+    return dict(error="; ".join(errors) if errors else None,
+                latency_s=sum(record["latency_s"] for record in requests), model=MODEL,
+                enable_thinking=thinking, max_tokens=limit, temperature=TEMPERATURE, top_p=TOP_P,
+                raw_content=raw_content, raw_reasoning=raw_reasoning, content=content, reasoning=reasoning,
+                finish_reason=initial.get("finish_reason"), parse=parsed, cap_hit=cap_hit,
+                prompt_tokens=sum(prompt_costs) if None not in prompt_costs else None,
+                completion_tokens=total, reasoning_tokens=reasoning_tokens, thinking_tokens=reasoning_tokens,
+                worksheet_tokens=worksheet_tokens, total_tokens=total, calls=len(requests),
+                retried=retried, answer_followup=answer_followup, format_ok=parsed["format_ok"] if worksheet else None,
+                category=("valid" if parsed["format_ok"] else "malformed") if worksheet else None,
+                forced_prompt=forced_prompt, retry_prompt=retry_prompt, requests=requests)
+
+
+def run_worksheet_job(job, _snap, base_url, *, runtime=None):
+    def transport(route, payload):
+        if route == "/chat/completions":
+            return chat(base_url, payload["messages"][0]["content"],
+                        payload["chat_template_kwargs"]["enable_thinking"], payload["max_tokens"], job["seed"])
+        return post(base_url, route, payload)
+
+    if runtime:
+        return dict(job, **runtime.worksheet(job["prompt"], job["variant"], job["seed"],
+                                             transport, _tokenizer))
+    return dict(job, **generate_variant(job["prompt"], job["variant"], job["seed"],
+                                       transport, tok=_tokenizer))
 
 
 def main():
@@ -208,10 +336,11 @@ def main():
     ap.add_argument("--calls", default="age_study/data/calls.jsonl")
     ap.add_argument("--out", required=True)
     ap.add_argument("--base-url", default="http://localhost:8000/v1")
+    ap.add_argument("--run-dir", type=Path)
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--limit", type=int, default=None, help="pilot: first N snapshots only")
     ap.add_argument("--seed", type=int, default=473)
-    ap.add_argument("--variant", choices=WORKSHEET_VARIANTS)
+    ap.add_argument("--variant", choices=(*WORKSHEET_VARIANTS, *LEGACY_WORKSHEET_VARIANTS))
     ap.add_argument("--split", choices=("train", "val", "test"), default="test")
     args = ap.parse_args()
     if args.phase == "worksheet":
@@ -234,7 +363,14 @@ def main():
             ap.error(f"no {args.split} snapshots selected")
         jobs = [worksheet_job(snap, args.variant, train) for snap in selected]
         rng.shuffle(jobs)
-        execute(jobs, snaps, args.out, run_worksheet_job, args.base_url, args.workers)
+        if args.variant.startswith("thinking"):
+            tokenizer()  # Preload before creating worksheet workers.
+        worker = run_worksheet_job
+        if args.run_dir:
+            from functools import partial
+            from dtf.runtime import RunRuntime
+            worker = partial(worker, runtime=RunRuntime(args.run_dir, "worksheet"))
+        execute(jobs, snaps, args.out, worker, args.base_url, args.workers)
     elif args.phase == "pairs":
         repeat_ids = set(rng.sample(ids, max(1, int(len(ids) * REPEAT_FRACTION))))
         jobs = []
