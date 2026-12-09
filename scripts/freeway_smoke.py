@@ -1,3 +1,8 @@
+# Run a short simulator sequence for repeatability and provenance checks.
+# Use pinned RealtimeGym, Python and dependency versions from docs/freeway-setup.md.
+# Example: python scripts/freeway_smoke.py --output NEW.jsonl
+# Tests: tests/test_freeway_smoke.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/37).
+
 """Bounded no-LLM Freeway recorder; run with --help for CLI inputs/outputs.
 
 Imports upstream via PYTHONPATH, never downloads dependencies. JSONL contains

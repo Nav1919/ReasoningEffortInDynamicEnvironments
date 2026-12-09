@@ -1,3 +1,7 @@
+# Provide comparable intervention selectors for the repair loop, including
+# diagnosis-aware, blinded, random, no-fix, and all-fixes controls.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Choose repairs via chat or deterministic controls. Import the five fixer classes.
 Inputs: a validation report, offered menu and history. Output: a proposed intervention.
 """

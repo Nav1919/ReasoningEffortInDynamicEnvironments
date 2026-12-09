@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# Prepare an optional local RealtimeGym source checkout for Freeway work.
+# Run: bash setup.sh. Requires Bash, Git, and network access for a new clone.
+# Writes external/RealtimeGym or verifies the origin of an existing checkout.
+# For pinned experiment dependencies use requirements-freeway.txt.
+# Testing gap: no direct offline test of the clone and origin-check paths.
+
 
 set -euo pipefail
 

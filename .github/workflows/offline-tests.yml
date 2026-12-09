@@ -1,3 +1,8 @@
+# GitHub Actions entry point for the complete offline research verification.
+# Run locally: python scripts/verify_offline.py --smoke-python PATH
+# with the environments and pinned RealtimeGym source in docs/testing.md.
+# Validation: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/70.
+
 name: Offline tests
 
 on:
@@ -17,6 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13.5'
+      # The published smoke fixture includes the exact interpreter and NumPy versions.
       - name: Prepare the historical smoke runtime
         run: |
           python -m venv "$RUNNER_TEMP/freeway-smoke"

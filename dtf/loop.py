@@ -1,3 +1,7 @@
+# Compare repairs on validation boards and save each proposal and decision.
+# The frozen output records the retained setup for a separate test evaluation.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Run the validation repair loop. Import run_loop(fixer, model_client, max_rounds=3).
 Inputs: fixer, model client, and optional new log path. Outputs: frozen setup and JSONL.
 """
@@ -104,6 +108,8 @@ def run_loop(fixer, model_client, max_rounds=3, *, log_path=None, env_factory=co
                         for name in bundle:
                             candidate = apply_fix(candidate, name, diagnosis["weakest_category"])
                         after, new_rows, new_quick = measure(boards, model_client, candidate, env_factory)
+                        # Score both setups against horizons that include the other
+                        # setup's token use, so a repair cannot win by moving the cutoff.
                         before["timing"] = timing.score(
                             base_rows, setup, base_quick, new_rows + new_quick, env_factory)
                         after["timing"] = timing.score(
