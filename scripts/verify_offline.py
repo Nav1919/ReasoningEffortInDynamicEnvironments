@@ -82,7 +82,10 @@ def main():
                         help="Python 3.13.5 interpreter with the historical smoke dependencies")
     parser.add_argument("--smoke-pythonpath",
                         help="override PYTHONPATH for smoke, for example the pinned upstream src directory")
-    parser.add_argument("--suite", choices=SUITES, help=argparse.SUPPRESS)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--suite", choices=SUITES)
+    selection.add_argument("--standard-only", action="store_true",
+                           help="run the standard suites after smoke has run separately")
     args = parser.parse_args()
     if args.suite:
         return run_suite(args.suite)
@@ -92,6 +95,8 @@ def main():
     failed = []
     for suite in SUITES:
         smoke = suite == "historical-smoke"
+        if smoke and args.standard_only:
+            continue
         interpreter = args.smoke_python if smoke else sys.executable
         suite_env = env.copy()
         if smoke and args.smoke_pythonpath is not None:

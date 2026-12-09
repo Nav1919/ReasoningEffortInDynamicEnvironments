@@ -44,7 +44,10 @@ and test remain unchanged.
 The [documented verification command](testing.md#run-every-offline-suite)
 reran all 365 tests after the change. Each suite matched its baseline count,
 with zero failures, errors, or skips. The workflow parsed and pins both
-interpreters. A GitHub-hosted run of the revised workflow is still pending.
+interpreters. The [first hosted run](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/actions/runs/48369650154/job/148538049575)
+passed the standard suites but failed one smoke provenance assertion. Its macOS
+runner replaced the Python 3.13.5 installation when setting up 3.13.2. The
+workflow now runs each suite while its pinned interpreter is active.
 CI uses NumPy 2.5.3 from the full lock. This phase uses existing test-selected seeds and
 fixtures. It adds no research configuration and allows local offline CPU work
 only. It stops after verifying discovery parity, results, and the code and

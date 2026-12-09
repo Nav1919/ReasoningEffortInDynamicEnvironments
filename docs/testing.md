@@ -22,7 +22,8 @@ It prints counts by suite and returns a failing status for a failed suite or
 empty discovery. The smoke fixture compares the interpreter and dependency
 versions, so its Python 3.13.5, NumPy 2.2.6 and pygame 2.6.1 are required.
 The main suite uses the full dependency lock, including plotting libraries.
-CI provisions both runtimes and invokes this same command.
+CI invokes the same verifier in two steps. It finishes historical smoke
+before switching to Python 3.13.2 for the remaining suites.
 
 See the [Phase 2B baseline](offline-verification-baseline.md) for measured
 counts, discovery omissions, and checks that require live infrastructure.

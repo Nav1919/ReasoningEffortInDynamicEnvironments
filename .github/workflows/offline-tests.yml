@@ -26,6 +26,18 @@ jobs:
           git init --quiet "$source_dir"
           git -C "$source_dir" fetch --quiet --depth 1 https://github.com/SALT-NLP/RealtimeGym.git "$revision"
           git -C "$source_dir" checkout --quiet --detach "$revision"
+      # The macOS setup action can replace another patch version of Python.
+      # Finish smoke before switching to the standard interpreter.
+      - name: Run the historical smoke suite
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+          PYGAME_HIDE_SUPPORT_PROMPT: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          export PYTHONPATH="$RUNNER_TEMP/freeway-realtimegym/src"
+          "$RUNNER_TEMP/freeway-smoke/bin/python" -c 'import sys; assert sys.version_info[:3] == (3, 13, 5), sys.version'
+          "$RUNNER_TEMP/freeway-smoke/bin/python" scripts/verify_offline.py --suite historical-smoke
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13.2'
@@ -35,9 +47,6 @@ jobs:
             requirements-lock.txt
       - run: python -m pip install -r requirements-freeway.txt
       - run: python -m pip check
-      - name: Run all offline suites
-        run: |
-          python scripts/verify_offline.py \
-            --smoke-python "$RUNNER_TEMP/freeway-smoke/bin/python" \
-            --smoke-pythonpath "$RUNNER_TEMP/freeway-realtimegym/src"
+      - name: Run the standard offline suites
+        run: python scripts/verify_offline.py --standard-only
       - run: git diff --exit-code
