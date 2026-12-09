@@ -267,6 +267,17 @@ speeds 1,000 and 250, frozen (10 turns) and live (up to 100 turns) modes.
 On the pod: `bash anticipate/run_all.sh HTTPS_REPO BRANCH RUN_DIR MAX_HOURS VARIANT`
 with `GITHUB_TOKEN` exported; it publishes results and never stops the pod.
 
+After the run, `python -m anticipate.analysis.summarize_final --results final.jsonl`
+writes per-condition summaries with 95% bootstrap intervals and paired
+think-earlier minus think-now differences; `python -m anticipate.analysis.plot_final
+--agg anticipate/results/final/final_agg.json` draws the three result figures, and
+`python -m anticipate.analysis.motivation_deadline` draws the thinking-time versus
+deadline figure from the age-study boards (CPU only, about 4 minutes). The pod
+scripts in `anticipate/pod/` (setup, prompt-variant check, final run, publishing)
+reproduce the final run on one A100. `anticipate/video/replay_freeway.py` renders a
+side-by-side replay of one game from the logged moves; see
+`anticipate/video/VIDEO_SCRIPT.md` and the general `SCIENTIFIC_VIDEO_GUIDE.md`.
+
 Stage A development inputs: `freeway_observations.py` previews six equivalent
 observable representations; `test_freeway_observations.py` checks them. See
 [Stage A protocol and commands](docs/stage-a.md). No model experiment has run.
@@ -300,8 +311,7 @@ calls or paid APIs, and stops after generation and replay checks. Acceptance:
 500 distinct physical situations, all player positions covered, and successful
 state and answer replay. These are related checkpoints from five development
 starts, not independent games or held-out tests. An early pilot also stepped
-selectors 5–7, so those cannot be called untouched test starts. Implementation
-and verification were AI-assisted; human review is required.
+selectors 5–7, so those cannot be called untouched test starts.
 
 ## Each Code File
 
