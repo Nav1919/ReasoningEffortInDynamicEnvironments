@@ -246,6 +246,12 @@ comparison and `python -m unittest -v anticipate.tests.test_reflex` for unit
 tests. Run `python -m anticipate.visualize` in the existing Matplotlib
 environment to print sample paths and render PNGs in `anticipate/figures/`.
 
+[Freeway landing-state planner](anticipate/planner.py) builds a plan prompt
+for the board the player is forecast to face after thinking. Run
+`python -m anticipate.check_planner --fake` for the CPU-only pipeline check
+and `python -m unittest -v anticipate.tests.test_planner` for unit tests.
+The checker writes per-case records under `anticipate/results/`.
+
 Stage A development inputs: `freeway_observations.py` previews six equivalent
 observable representations; `test_freeway_observations.py` checks them. See
 [Stage A protocol and commands](docs/stage-a.md). No model experiment has run.

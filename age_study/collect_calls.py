@@ -208,12 +208,17 @@ def worksheet_payload(prompt, variant, seed=7):
                 chat_template_kwargs=dict(enable_thinking=thinking))
 
 
-def generate_variant(prompt, variant, seed, send, *, tok=None, worksheet=True):
-    """Execute a shared worksheet or reading request with auditable token accounting."""
+def generate_variant(prompt, variant, seed, send, *, tok=None, worksheet=True,
+                     thinking_budget=THINKING_BUDGET, force_close=None):
+    """Execute shared reasoning and answer generation with auditable token accounting.
+
+    A caller can supply a budget and continuation instruction for another
+    answer format. The worksheet and JSON defaults retain their existing flow.
+    """
     mode = LEGACY_WORKSHEET_VARIANTS.get(variant, variant).removesuffix("_examples")
     thinking = mode in THINKING_VARIANTS
     budgeted = mode == "thinking_budget"
-    limit = (THINKING_BUDGET if budgeted else DELIB_MAX_TOKENS) if thinking else WORKSHEET_MAX_TOKENS
+    limit = (thinking_budget if budgeted else DELIB_MAX_TOKENS) if thinking else WORKSHEET_MAX_TOKENS
     params = dict(model=MODEL, temperature=TEMPERATURE, top_p=TOP_P, seed=seed)
     requests = []
 
@@ -238,7 +243,10 @@ def generate_variant(prompt, variant, seed, send, *, tok=None, worksheet=True):
         counted = usage(result).get("completion_tokens")
         return counted if counted is not None else (len(tok.encode(text, add_special_tokens=False)) if tok else None)
 
-    first = call("/chat/completions", worksheet_payload(prompt, variant, seed))
+    payload = worksheet_payload(prompt, variant, seed)
+    if budgeted and thinking_budget != THINKING_BUDGET:
+        payload["max_tokens"] = limit
+    first = call("/chat/completions", payload)
     initial = choice(first)
     message = initial.get("message") or {}
     raw_content = message.get("content")
@@ -261,7 +269,7 @@ def generate_variant(prompt, variant, seed, send, *, tok=None, worksheet=True):
         elif tok is not None:
             reasoning_tokens = min(initial_tokens, len(tok.encode(reasoning, add_special_tokens=False)))
     cap_hit = budgeted and (initial.get("finish_reason") == "length" or (
-        initial_tokens is not None and initial_tokens >= THINKING_BUDGET))
+        initial_tokens is not None and initial_tokens >= limit))
     forced_prompt = None
     worksheet_tokens = (initial_tokens - reasoning_tokens
                         if initial_tokens is not None and reasoning_tokens is not None else None)
@@ -273,7 +281,7 @@ def generate_variant(prompt, variant, seed, send, *, tok=None, worksheet=True):
                                            add_generation_prompt=True, enable_thinking=True)
         opening = "" if templated.rstrip().endswith("<think>") else "<think>\n"
         forced_prompt = templated + opening + (raw_reasoning if raw_reasoning is not None else reasoning)
-        forced_prompt += FORCE_WORKSHEET if worksheet else FORCE_JSON
+        forced_prompt += force_close if force_close is not None else (FORCE_WORKSHEET if worksheet else FORCE_JSON)
         forced = call("/completions", dict(params, prompt=forced_prompt, max_tokens=WORKSHEET_MAX_TOKENS))
         content = (choice(forced).get("text") or "").strip()
         worksheet_tokens = token_count(forced, content) if forced else 0
