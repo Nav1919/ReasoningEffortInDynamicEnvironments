@@ -1,11 +1,13 @@
 # Reasoning Effort in Dynamic Environments
 
-An LLM can improve a decision by thinking longer, but its observation can become
-stale while the world changes. We investigate when an agent should act, think
-longer, or look again. Current work is a preliminary Freeway pilot, not an
-implemented freshness-aware controller or a validated routing benchmark.
+Does an AI agent make better decisions when it has more time to think, even
+when the situation can change before it acts? This project studies that
+tradeoff in Freeway, a seeded traffic simulator. The agent tries to cross a
+road by moving up, moving down, or staying in place.
 
-## Install
+## Quickstart
+
+From a terminal with Python **3.13.2** and Git installed:
 
 ```sh
 git clone https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments.git
@@ -13,372 +15,41 @@ cd ReasoningEffortInDynamicEnvironments
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-freeway.txt
-```
-
-The exercised setup is macOS, Python **3.13.2**, pygame 2.6.1, and RealtimeGym
-revision `3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b`.
-`requirements-freeway.txt` installs that source revision and the captured
-`requirements-lock.txt` package versions. Git and Python are prerequisites.
-The lock file is a snapshot of the working environment, not a minimal dependency
-list. Installation into a fresh temporary virtual environment on the same Mac,
-followed by all 11 tests and offline reproduction commands, passed. Other machines
-and operating systems have not been verified.
-See [setup](docs/freeway_setup.md) and [interface](docs/freeway_interface.md).
-
-## Start offline
-
-From the repository root, with the virtual environment activated:
-
-```sh
-python run_scripted_freeway.py
-python freeway_study.py summarize --output evidence/freeway_20261008
 python replay_freeway.py evidence/freeway_20261008/live_01_seed0_tick2.json.gz
-python -m unittest test_model_freeway.py test_freeway_study.py test_reproducibility.py
 ```
 
-Run all maintained offline suites with the [verification command](docs/testing.md#run-every-offline-suite).
-The [source and test index](docs/development/source-documentation.md) links maintained files to their validation and PRs.
-The tests replay all 15 saved games, rebuild the result tables, check saved-file
-checksums, and reject damaged game records. See [testing](docs/testing.md).
-See the [October 30 merged-baseline reproducibility gate](docs/weekend/reproducibility.md)
-for selected-source Linux validation and its limits.
+The last command should report **48 verified turns and 6 collisions**. It
+replays a recorded game without contacting a model. The
+[user guide](docs/user-guide.md) explains dependencies, safe output locations,
+representative experiments, and common setup problems.
 
-The baseline always moves up and prints a timestamped `logs/scripted_freeway_*.json`
-path. On the pinned setup, seed 0 times out after 100 turns with 25 collisions.
-The summary command rebuilds CSV/JSON tables **from saved records**, including
-0/5, 2/5, and 2/5 crossings at 1-, 2-, and 4-second intervals. It needs the simulator
-for retrospective collision labels, but makes no model calls. Replay executes
-saved actions in the simulator and compares every observation, score, collision,
-and terminal flag. The example verifies 48 turns and 6 collisions. It does not
-recreate the original wall-clock timing or model outputs.
+## Experiment map
 
-## Bounded no-LLM smoke runner
-
-The separate [smoke setup](docs/freeway-setup.md) describes a ten-step fixed-action
-JSONL runner with source-hash checks. Its minimal selected-source dependencies are
-in `requirements-freeway-smoke.txt`; use a separate environment from the full
-installation above because its historical NumPy pin differs.
-
-| Path | Purpose and check |
-|---|---|
-| `scripts/freeway_smoke.py` | Bounded fixed-action runner: `python scripts/freeway_smoke.py --output NEW.jsonl`; see pinned smoke setup |
-| `tests/test_freeway_smoke.py` | Settings/API checks and independent-process replay: `python -m unittest discover -s tests -v` |
-| `requirements-freeway-smoke.txt` | Minimal selected-source NumPy/pygame pins; does not install upstream source |
-| `docs/freeway-setup.md` | Historical Linux setup, API semantics, provenance and limits |
-| `artifacts/freeway/` | Original ten-step JSONL sample and verification manifest |
-
-The historical smoke evidence and seven-test result remain unchanged. This runner
-is separate from the asynchronous model runner and saved pilot above; its short
-repeatability check does not establish model quality. Run the smoke tests explicitly:
-root-level unittest discovery does not recurse into this non-package `tests/` folder.
-
-## Replay decision-model traces
-
-Open a saved decision-model experiment in a step-by-step pygame dashboard:
-
-```sh
-python -m decision_model_experiments.replay logs/both_test.json
-```
-
-Replace the filename with your actual `experiment_runner` log. Use Left/Right
-for steps, B for the board before/after the action, and Space for playback.
-Scroll the tabs to inspect exact saved prompts, revealed/full observer reasoning,
-outputs, errors and observations. Replay verifies the saved Freeway transitions
-first and makes no model calls. Add `--verify-only` to check without a window.
-See [replay controls and verification limits](decision_model_experiments/replay.md).
-
-## Compare agents on matched seeds
-
-One game is still one `experiment_runner` command. The suite runs each selected
-agent on the same environment seeds, leaves those episode logs in `logs/`, and
-writes the comparison to a new results folder. Scores in one group share an
-environment seed. The model sampling seed stays fixed across agents.
-
-```sh
-python -m decision_model_experiments.experiment_runner \
-    --state --seed 0 --no-render --log-path logs/state_seed0.json
-python -m decision_model_experiments.experiment_runner \
-    --reasoning --seed 0 --no-render --log-path logs/reasoning_actor_seed0.json
-python -m decision_model_experiments.experiment_runner \
-    --reasoning --guidance --time-pressure 32 --seed 0 --no-render \
-    --log-path logs/reasoning_guidance_seed0.json
-python -m decision_model_experiments.experiment_runner \
-    --reasoning --thinking off --seed 0 --no-render \
-    --log-path logs/qwen8b_direct_seed0.json
-python -m decision_model_experiments.experiment_runner \
-    --observer --qwen-actor --observer-tokens 32 --time-pressure 8 \
-    --seed 0 --no-render --log-path logs/observer_qwen8b_seed0.json
-python -m decision_model_experiments.run_experiment_suite \
-    --seeds 0 1 2 --no-render \
-    --results-dir results/decision_model_suite_01
-```
-
-`--reasoning` is `qwen3:8b` alone. The environment waits for each move.
-`--guidance` makes that model write one response, then reveals it
-`--time-pressure` tokens at a time. The next response is written only
-after those chunks are used. `--thinking off` is that same model with no
-reasoning trace. It evaluates each legal action on the current observation,
-then answers `ACTION: U`, `ACTION: D`, or `ACTION: S`. A bold wrapper on that line is accepted. A reply that still does not parse is requested up to 3 more times, and those calls are stored on the step. `--observer --qwen-actor` shows that model's own
-reasoning under `--time-pressure` and lets `qwen3:8b` choose the move
-from the revealed prefix. The suite does not include the reasoning actor
-unless `--experiments reasoning` is set.
-
-The results folder contains player y over time, final scores grouped by seed,
-and a side-by-side move distribution for each seed.
-
-### How to Navigate this Repo
-
-- [Frozen efficient-reasoning baselines](train_efficient_reasoning/README.md):
-  [actor](train_efficient_reasoning/actor.py) and
-  [advisor](train_efficient_reasoning/advisor.py) expose model-selectable classes
-  with fixed 266-run-derived prompts. [Single runner](train_efficient_reasoning/run_single_experiment.py)
-  writes replay-compatible trajectories; [batch runner](train_efficient_reasoning/run_baselines.py)
-  sweeps nine cutoffs over five maps with at most two games; [plots](train_efficient_reasoning/create_plots.py)
-  rebuild PNG/SVG figures offline. [Tests](train_efficient_reasoning/tests/test_baselines.py)
-  use synthetic model responses and real simulator replay.
-- [Decision-model replay](decision_model_experiments/replay.py) loads and verifies
-  saved episodes; [pygame debugger](decision_model_experiments/replay_gui.py)
-  displays the existing Freeway board alongside the saved agent trace.
-- [Replay tests](tests/test_decision_replay.py) cover replay integrity, failed runs,
-  prompt fidelity, navigation and headless GUI rendering.
-- [Replay handoff](decision_model_experiments/replay-handoff.md) records the task
-  contract, actual checks, evidence and remaining review work.
-- [Actor](decision_model_experiments/actor_agent.py) chooses U, D, or S
-  from the runner-built context with the System One model.
-  [Reasoning actor](decision_model_experiments/reasoning_actor_agent.py)
-  uses the Qwen reasoning model on that same context and returns one move
-  per step. The runner waits for it (`--reasoning`). `--guidance` writes
-  one response and reveals it in `--time-pressure` token chunks.
-- [Advisor](decision_model_experiments/advisor_agent.py) writes a short
-  forecast of which lanes open and close over the next turns. The runner
-  shows that answer, not the reasoning trace. [Generic advisor](decision_model_experiments/generic_advisor_agent.py)
-  returns one fixed advice string and makes no model call.
-  [Domain knowledge](decision_model_experiments/domain_knowledge.py) returns
-  one fixed knowledge-work framing of that same advice (`--domain`) and
-  makes no model call.
-- [Experiment suite](decision_model_experiments/run_experiment_suite.py) runs
-  each agent on the same environment seeds and writes player y, same-seed
-  scores, and move distributions under `results/`. Episode logs stay in `logs/`.
-  Tests: `tests/test_run_experiment_suite.py`.
-
-## Smallest model check
-
-Install [Ollama](https://docs.ollama.com/quickstart), open its application (or use
-`ollama serve` in a separate terminal), and obtain the exact
-[model tag](https://ollama.com/library/qwen3:4b-q4_K_M):
-
-```sh
-ollama pull qwen3:4b-q4_K_M
-python freeway_study.py smoke --output logs/smoke_01
-```
-
-The download is only needed once; it was not performed during publication.
-The smoke command sends **one frozen-state request**, saves metadata and the full
-response in `logs/smoke_01/smoke.json`, and exits unsuccessfully if it is invalid.
-Use a new folder for another attempt. It is a connectivity/action-format check,
-not a live episode or evidence of policy quality.
-
-For one live episode (up to about 100 seconds at one second per turn):
-
-```sh
-python run_model_freeway.py --prompt progress --board full --thinking off --seed 0 --model-seed 0 --tick-seconds 1
-```
-
-The runner prints its `logs/model_freeway_*.json` path. To replay it, pass that
-actual filename to `python replay_freeway.py`. No API key or paid service is used.
-Avoid concurrent model runs. `python test_local_model.py` is the older arithmetic
-connection comparison; it makes two calls, including a potentially slow thinking-on call.
-
-## How the live runner works
-
-Observation Ã¢â€ â€™ model request in a worker Ã¢â€ â€™ game ticks continue Ã¢â€ â€™ strict response
-parsing Ã¢â€ â€™ action at the next tick Ã¢â€ â€™ JSON log Ã¢â€ â€™ summary Ã¢â€ â€™ optional action replay.
-This is **asynchronous inference**: traffic moves while the model computes.
-Only one request is pending at a time. While waiting the action is **S** (stay),
-which can still result in a collision. Each ready action is consumed once.
-
-Defaults: `original` prompt, `full` board, thinking off, 1-second ticks,
-environment seed 0, model sampling seed 0, `qwen3:4b-q4_K_M`, temperature 0.6,
-4096 context tokens and 2048 generated tokens. `progress` adds crossing guidance;
-`structured` removes the text drawing; `progress_source` separately corrects
-mechanics wording and was not used in the saved comparison.
-
-A seed is a repeatable initialization choice. Environment seeds 0Ã¢â‚¬â€œ4 map to
-1000, 1001, 1002, 1003, 1013. The model sampling seed controls sampling separately;
-it does not make asynchronous trajectories deterministic. Invalid, truncated,
-or failed responses are saved with a null parsed action and an explicit S fallback.
-Late responses are retained but cannot act after termination. Warm-up is logged
-separately from decision latency. A completed episode is not necessarily a crossing.
-
-## Files and evidence
-
-| File | Purpose and check |
-|---|---|
-| `run_scripted_freeway.py` | Offline always-up baseline; replay verifies transitions |
-| `test_local_model.py` | Two-call arithmetic connection probe; requires Ollama |
-| `run_model_freeway.py` | Live model runner; `test_model_freeway.py` checks parsing/prompt isolation |
-| `diagnose_freeway.py` | Earlier four-state diagnostic; requires Ollama |
-| `freeway_study.py` | Situation generation, one-call smoke, study orchestration and summaries; `test_freeway_study.py` |
-| `replay_freeway.py` | Offline saved-action verification; `test_reproducibility.py` |
-| `test_reproducibility.py` | All 15 episode replays and relocated summary regeneration |
-| `freshness_audit.py` | Read-only observation-age/traffic-change audit; `test_freshness_audit.py`; [definition and usage](docs/weekend/freshness-audit.md) |
-| `observation_history.py` | Standalone exact-turn current/older snapshots; bounded no-model demo; [usage and checks](docs/weekend/observation-history.md) |
-| `test_observation_history.py` | Snapshot isolation, failure, episode/terminal and real simulator tests: `python -m unittest test_observation_history -v` |
-| `evaluation_audit.py` | Proposed read-only held-out completeness gate; [interface and limits](docs/weekend/evaluation-audit.md); `test_evaluation_audit.py` |
-| `test_evaluation_audit.py` | Synthetic digest, split, coverage, provenance and CLI corruption checks; `python -m unittest test_evaluation_audit -v` |
-| `test_evidence_integrity.py` | Saved-file checksums and rejection of damaged replay records |
-| `paired_comparison.py` | Strict offline JSON/CSV matched-mode analysis; [schema and usage](docs/weekend/paired-comparison.md); `test_paired_comparison.py` (synthetic tests only) |
-| `test_paired_comparison.py` | Matching, failure/coverage, metric and CLI checks: `python -m unittest test_paired_comparison -v` |
-| `decision_model_experiments/models.py` | Local LLM calls for the decision-model experiment (observer `call_reasoning_model` via Ollama chat, default `qwen3:8b`; actor `call_decision_model` via `/v1/systemone`, default `d1`, choices U/D/S); `tests/test_decision_models.py` |
-| `decision_model_experiments/observer_agent.py` | Reasoning-only Freeway observer (`think(observation) -> str`); the runner reveals thinking and content; `tests/test_observer_agent.py` |
-| `decision_model_experiments/advisor_agent.py` | Freeway advisor (`advise(observation) -> str`); final answer only, reasoning on or off via `thinking`; `tests/test_advisor_agent.py` |
-| `decision_model_experiments/generic_advisor_agent.py` | Fixed Freeway advice string, no model call (`advise(observation) -> str`); `tests/test_generic_advisor_agent.py` |
-| `decision_model_experiments/domain_knowledge.py` | Fixed knowledge-work framing of the same advice, no model call (`advise(observation) -> str`); runner flag `--domain`; `tests/test_domain_knowledge.py` |
-| `decision_model_experiments/actor_agent.py` | System One actor (`act(context) -> U/D/S` via `d1`); strict parse with fallback `S`; does not know the experiment; `tests/test_actor_agent.py` |
-| `decision_model_experiments/reasoning_actor_agent.py` | Qwen actor (`act(context) -> U/D/S` via `call_reasoning_model`, default `qwen3:8b`); one move per step while the runner waits; `--reasoning` thinks, `--thinking off` evaluates each legal action with no reasoning trace and ends on `ACTION:`; `tests/test_reasoning_actor_agent.py` |
-| `decision_model_experiments/experiment_runner.py` | Discrete Freeway episode runner: CLI (`--state`, `--advisor`, `--observer`, `--generic`, `--domain`, `--reasoning`), sprite-free pygame window (default on; `--no-render` to disable), token-reveal loop, and one JSON log per episode; `python -m decision_model_experiments.experiment_runner --help`; `tests/test_experiment_runner.py` |
-| `decision_model_experiments/run_experiment_suite.py` | Matched suite: each agent on the same environment seeds. Episode logs stay in `logs/`; player y, same-seed scores, and per-seed move distributions go to a new results folder. `python -m decision_model_experiments.run_experiment_suite --help`; `tests/test_run_experiment_suite.py` |
-| `evidence/freeway_20261008/` | Compact published records, metadata, source snapshots and summaries; [inventory](evidence/freeway_20261008/README.md) |
-| `docs/freeway_timing_study.md` | Protocol, measured pilot findings and limitations |
-| `docs/freeway_diagnosis.md` | Earlier local audit; referenced ignored logs are not all published |
-| `docs/weekly-tracker.md` | Planned work and evidence-linked progress |
-
-**Three different operations:** summary regeneration reads saved records; replay
-runs saved actions; rerunning inference asks the model for new choices. Neither
-offline operation guarantees identical outputs from fresh model calls.
-The saved pilot has 135 fixed-state responses and 15 live episodes. It is small,
-has no held-out validation, and does not establish a controller improvement.
-Slower ticks change both elapsed time and timing information in the prompt.
-Prompt mechanics are simplified, and the model often fails even on frozen states.
-No tutorial notebooks or completed final report are included.
-
-PR #5 proposes a separate offline schema with split/mode validation. Integration
-is deferred: these historical pilot logs predate that schema and were not collected
-with its proposed held-out protocol. This PR does not adopt or merge that work.
-
-Agent contributors should follow [AGENTS.md](AGENTS.md). Orchestration and deployment are managed outside this research repository.
-
-## How to Navigate this Repo
-
-[Freeway traffic forecasts](anticipate/forecast.py) predict car positions and lane
-occupancy from an observation. Run the CPU-only snapshot comparison with
-`python -m anticipate.check_forecast` and its tests with
-`python -m unittest -v anticipate.tests.test_forecast`.
-
-[Freeway reflex policy](anticipate/reflex.py) chooses the first safe move in
-U, S, D order. Run `python -m anticipate.check_reflex` for the simulator
-comparison and `python -m unittest -v anticipate.tests.test_reflex` for unit
-tests. Run `python -m anticipate.visualize` in the existing Matplotlib
-environment to print sample paths and render PNGs in `anticipate/figures/`.
-
-[Freeway landing-state planner](anticipate/planner.py) builds a plan prompt
-for the board the player is forecast to face after thinking. Run
-`python -m anticipate.check_planner --fake` for the CPU-only pipeline check
-and `python -m unittest -v anticipate.tests.test_planner` for unit tests.
-The checker writes per-case records under `anticipate/results/`.
-
-### Anticipatory reasoning timing
-
-The [timing experiment](anticipate/run_experiment.py) compares reflex, search,
-Think Now, and Think Earlier on matched starts using a logical token clock.
-Run a synthetic development pilot with
-`python -m anticipate.run_experiment --fake --pilot --variant A` and verify the timing
-and resume behavior with `python -m unittest discover -s anticipate/tests`.
-
-Development seeds 0–1 are used for the pilot. The final design reserves seeds
-2–7 for evaluation and uses budgets of 1,000 and 2,000 tokens, clock speeds of
-1,000 and 250 tokens per turn, and frozen and live simulator conditions.
-`--count` reports the planned case count and token upper bound.
-
-Use [offline summaries](anticipate/analysis/summarize_final.py) and
-[plots](anticipate/analysis/plot_final.py) with saved runs. The
-[replay script](anticipate/video/replay_freeway.py) renders recorded moves,
-and the [video script](anticipate/video/VIDEO_SCRIPT.md) describes the walkthrough.
-
-Stage A development inputs: `freeway_observations.py` previews six equivalent
-observable representations; `test_freeway_observations.py` checks them. See
-[Stage A protocol and commands](docs/stage-a.md). No model experiment has run.
-
-`freeway_scenarios.py` saves 500 Freeway situations in one local JSON file.
-Each has an ID, category, restorable state, and answers checked in the simulator.
-Use the existing project environment:
-
-```sh
-python freeway_scenarios.py generate
-python freeway_scenarios.py summary
-python freeway_scenarios.py run --id 42
-python freeway_scenarios.py run --category must_retreat
-python freeway_scenarios.py run --all
-```
-
-`run` replays situations and checks their answers; it does not run an LLM.
-Use `--file PATH` for another file. The default is `data/freeway_scenarios.json`,
-which is ignored by Git. Existing files are never overwritten.
-Tests: `python -m unittest test_freeway_scenarios -v`.
-
-Categories are safe advance, waiting helps, must retreat, and other dangerous
-advances. Waiting and retreat cases are counted first. The 500 contain 161, 161,
-160, and 18 respectively and cover every player position 0–8. Answers prefer
-a faster goal arrival, or greatest safe final progress within ten ticks; all
-tied first moves are kept. Safety requires following a safe continuation.
-
-The collection tests whether exploring reachable states improves coverage over
-random play. It uses the installed simulator and local CPU only, with no model
-calls or paid APIs, and stops after generation and replay checks. Acceptance:
-500 distinct physical situations, all player positions covered, and successful
-state and answer replay. These are related checkpoints from five development
-starts, not independent games or held-out tests. An early pilot also stepped
-selectors 5–7, so those cannot be called untouched test starts. Implementation
-and verification were AI-assisted; human review is required.
-
-## Each Code File
-
-Every new code file must:
-
-- Start with a descriptive header explaining its overview, how to run or import it, inputs/outputs, how it was tested, and links to its unit tests.
-- Place descriptive paragraph comments before major, non-obvious code sections explaining their purpose and reasoning.
-- Use clear names and self-documenting code where appropriate; comments should explain intent rather than repeat the syntax.
-- Be organized, loosely coupled, extensible, and portable across supported systems.
-- Have relevant unit tests and validation evidence before the associated pull request is merged.
-- Trigger an update to **How to Navigate this Repo** when it is added, moved, or changed in purpose.
-
-## Links to Major Docs & Presentations
-
-| Deliverable | GitHub planning page | External workspace |
+| Study | Code and guide | Checks and recorded results |
 |---|---|---|
-| Proposal presentation | [Proposal](docs/proposal-presentation.md) | 
-| Paper presentation | [Paper](docs/paper-presentation.md) |  https://www.overleaf.com/6226662223swsgskgksdyy#062edd |
-| Midterm presentation | [Midterm](docs/midterm-presentation.md) |
-| Final presentation | [Final](docs/final-presentation.md) | 
-| Final report | [Final Report](docs/final-report.md) |
+| Freeway simulator and original timing runs | [Runner](run_model_freeway.py), [simulator interface](docs/freeway_interface.md) | [Replay tests](test_reproducibility.py), [October evidence](evidence/freeway_20261008/README.md) |
+| Observable boards and scenario bank | [Renderers](freeway_observations.py), [scenario tool](freeway_scenarios.py), [Stage A guide](docs/stage-a.md) | [Renderer tests](test_freeway_observations.py), [scenario tests](test_freeway_scenarios.py) |
+| Decision models and replay | [Runner](decision_model_experiments/experiment_runner.py), [replay guide](decision_model_experiments/replay.md) | [Runner tests](tests/test_experiment_runner.py), [saved token-pressure comparison](decision_model_experiments/hardcoded_reasoning_by_time_pressure.json) |
+| Observation age and worksheets | [Study code](age_study/), [worksheet code](age_study/worksheet/), [study plan](age_study/PLAN.md) | [Study tests](age_study/tests/), [worksheet tests](age_study/worksheet/tests/), [saved analyses](age_study/results/) |
+| CPU baselines | [Runner](age_study/cpu_baselines.py), [summary tool](age_study/cpu_baselines_summary.py) | [Regression tests](age_study/tests/test_cpu_evidence_regressions.py), [report and figures](results/final_baselines_cpu/report.md) |
+| Anticipatory reasoning | [Timing experiment](anticipate/run_experiment.py), [walkthrough](anticipate/video/VIDEO_SCRIPT.md) | [Tests](anticipate/tests/), [saved planner checks](anticipate/results/) |
+| Diagnose-then-Fix | [DTF code](dtf/), [runbook](dtf/RUNBOOK.md) | [Tests](dtf/tests/), [synthetic example outputs](dtf/examples/fake_run/) |
+| Frozen actor/advisor baselines | [Runner and guide](train_efficient_reasoning/README.md) | [Tests](train_efficient_reasoning/tests/test_baselines.py), [checked-in figures](train_efficient_reasoning/figures/baselines_8b_run01/) |
+| Offline evidence and routing tools | [Tool map](docs/user-guide.md#offline-audits-and-routing) | [Validation notes](docs/weekend/), [source-to-test index](docs/development/source-documentation.md) |
 
+## Testing
 
-## Related Works
+[Run every offline suite](docs/testing.md#run-every-offline-suite) with
+`scripts/verify_offline.py`. The full check uses the standard Python 3.13.2
+environment and a separate Python 3.13.5 environment for the historical smoke
+record. See the [per-suite validation results](docs/development/regression-validation.md)
+and [file-by-file test and PR links](docs/development/source-documentation.md).
 
-Use [Related Works](docs/related-works.md) to track each paper by **paper name, summary, and annotated paper or notes**. Entries will be added as the literature review progresses.
+## Results and project history
 
-## Team
+- [Results and evidence map](docs/user-guide.md#find-and-interpret-results) distinguishes recorded experiments, synthetic examples, and branch-only work.
+- [Final report](docs/final-report.md), [final presentation](docs/final-presentation.md), and [weekly tracker](docs/weekly-tracker.md) give the research context.
+- [Proposal](docs/proposal-presentation.md), [midterm presentation](docs/midterm-presentation.md), [paper presentation](docs/paper-presentation.md), and [related work](docs/related-works.md) record earlier milestones.
 
-| Member | Role |
-|---|---|
-| Pranav Panicker | Project member |
-| Shohini Rhea Sarkar | Project member |
-| Akash Wudali | Project member |
-
-## Offline experiment manifest
-
-| Path | Purpose and check |
-|---|---|
-| `experiment_manifest.py` | Proposed offline explicit-config validator; `python experiment_manifest.py MANIFEST.json [COMPARISON.json ...]` |
-| `test_experiment_manifest.py` | Synthetic validation/failure checks; `python -m unittest test_experiment_manifest -v` |
-| [Run-manifest interface](docs/weekend/run-manifest.md) | Required inputs, comparison rules, limits and verification commands; no approved scientific configuration |
-
-## Offline routing rules
-
-Offline routing proposals (not connected to the live runner):
-
-| Path | Purpose and check |
-|---|---|
-| `routing_rules.py` | Required-parameter fixed/adaptive decisions; `python -m unittest test_routing_rules -v` |
-| `test_routing_rules.py` | Synthetic boundaries, failures and declared-input isolation tests |
-| [Routing rules](docs/weekend/routing-rules.md) | Proposed interface, five synthetic examples and offline verification commands |
+Project team: Pranav Panicker, Shohini Rhea Sarkar, and Akash Wudali.
+[Research contribution guidelines](AGENTS.md)
