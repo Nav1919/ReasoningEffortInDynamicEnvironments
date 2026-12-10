@@ -3,8 +3,6 @@
 Shohini Rhea Sarkar · Pranav Panicker · Akash Wudali<br>
 University of Maryland · CMSC848N course project
 
-[![Audited GitHub Actions job passed](https://img.shields.io/badge/audited%20CI-passing-2e7d32)](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/actions/runs/48455204016/job/148841349657)
-
 [Final presentation](https://www.canva.com/design/DAHdD35WrdI/hfNGkPw674-_fTQUditsqQ/edit) · [User guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md) · [Results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md#find-and-interpret-results) · [Validation](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/regression-validation.md) · [Final report handoff](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/final-report.md) (report URL pending)
 
 ## When thinking takes time
