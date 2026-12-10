@@ -320,6 +320,25 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(len(updated["jobs"][0]["attempts"]), 2)
             self.assertIn("attempt2", updated["jobs"][0]["log_path"])
 
+    def test_resume_rejects_implementation_hash_mismatch_before_attempt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            manifest_path = directory / "manifest.json"
+            manifest = batch.new_manifest("qwen3:8b", "qwen3:8b", METADATA)
+            manifest["implementation_sha256"]["actor.py"] = "0" * 64
+            single.write_json(manifest_path, manifest)
+            original = manifest_path.read_bytes()
+
+            with (
+                patch.object(batch, "fetch_metadata", return_value=METADATA),
+                patch.object(batch, "run_experiment") as run,
+                self.assertRaisesRegex(ValueError, "changed implementation"),
+            ):
+                batch.run_baselines(directory, resume=True)
+
+            run.assert_not_called()
+            self.assertEqual(manifest_path.read_bytes(), original)
+
     def test_missing_grid_cells_and_missing_completed_logs_are_not_success(self):
         manifest = batch.new_manifest("qwen3:8b", "qwen3:8b", METADATA)
         broken = copy.deepcopy(manifest)

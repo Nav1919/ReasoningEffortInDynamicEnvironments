@@ -93,6 +93,22 @@ class ReasoningModelTests(unittest.TestCase):
         self.assertEqual(result.content, "")
         self.assertIn("TimeoutError", result.error)
 
+    def test_invalid_http_json_preserves_failure_without_action_or_usage(self):
+        with mock.patch("decision_model_experiments.models.urlopen") as open_url:
+            open_url.return_value.__enter__.return_value.read.return_value = b"<html>proxy error</html>"
+            client = ModelClient(ModelConfig(host="http://example.invalid", timeout_seconds=12))
+            result = client.call_reasoning_model("Return U.", max_tokens=4)
+
+        open_url.assert_called_once()
+        request = open_url.call_args.args[0]
+        self.assertEqual(request.full_url, "http://example.invalid/api/chat")
+        self.assertEqual(open_url.call_args.kwargs, {"timeout": 12})
+        self.assertIsNone(result.response)
+        self.assertIsNone(result.input_tokens)
+        self.assertIsNone(result.output_tokens)
+        self.assertIn("JSONDecodeError", result.error)
+        self.assertIsNone(parse_action(result.response, result.error))
+
     def test_call_extracts_chat_fields(self):
         def fake_post(endpoint, payload):
             self.assertEqual(endpoint, "chat")
