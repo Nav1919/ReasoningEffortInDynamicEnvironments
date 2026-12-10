@@ -1,3 +1,11 @@
+# Run decision-model comparisons across shared seed selectors and summarize comparable
+#   episodes.
+# Run python -m decision_model_experiments.run_experiment_suite --help. The suite keeps episode JSON logs separate from aggregate tables and figures.
+# Tests: tests/test_run_experiment_suite.py uses synthetic logs and subprocess
+#   substitutes.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/59
+
 """Run each decision-model agent on shared Freeway seeds and compare them.
 
 One episode is still `experiment_runner`. This module calls that runner once
@@ -358,6 +366,8 @@ def build_comparison(runs, experiments, seeds):
         reward_agents = []
         move_agents = []
         y_agents = []
+        # Keep an explicit slot even for a missing run. A missing observation
+        # must stay distinguishable from a measured score of zero.
         for experiment in experiments:
             slot = _agent_slot(by_key.get((experiment, int(seed))), experiment, int(seed))
             if not slot["available"]:

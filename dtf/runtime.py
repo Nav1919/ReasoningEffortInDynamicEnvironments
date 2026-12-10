@@ -1,3 +1,7 @@
+# Resume exact requests through a SQLite cache and limit further work if
+# the early live sample has too many transport or format failures.
+# Tests: dtf/tests/test_runtime.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Persist model responses and enforce the first-50-call stage gate.
 Import RunRuntime; inputs are a run directory, stage and request payload.
 Outputs are cached responses, status.txt, and a stage abort on excess errors.
@@ -45,6 +49,7 @@ class ResponseCache:
         key = cache_key(route, payload)
         with self.lock:
             key_lock = self.key_locks.setdefault(key, Lock())
+        # Other keys can proceed while one worker produces this request.
         with key_lock:
             cached = self.get(route, payload)
             if cached is not None:
@@ -86,6 +91,7 @@ class StageHealth:
 
     def reserve(self):
         with self.condition:
+            # Wait for the first sample to finish before spending more calls.
             while self.started >= 50 > self.state["calls_done"]:
                 self.condition.wait()
             if self.state["aborted"]:
@@ -164,6 +170,7 @@ class RunRuntime:
                 response, error, latency, hit = self.send(route, payload, "worksheet", transport)
                 if route == "/completions" and response is not None and error is None:
                     self.cache.remember("worksheet-forced-v1", initial, lambda: True)
+                # Cached tokens still shape logical timing but add no new spend.
                 if not hit:
                     calls += 1
                     tokens += ((response or {}).get("usage") or {}).get("completion_tokens") or 0

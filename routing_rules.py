@@ -1,3 +1,9 @@
+# Propose fixed or adaptive reasoning modes from explicit study inputs.
+# Usage: Import rules using examples in docs/weekend/routing-rules.md.
+# Caller supplies thresholds and features; functions return proposals without executing moves.
+# Tests: test_routing_rules.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/47
+
 """Pure offline routing proposals; no simulator, model, files, or clock access.
 
 Usage: import always_quick, always_deliberate, difficulty_only, world_speed,

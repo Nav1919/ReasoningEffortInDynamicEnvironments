@@ -1,3 +1,8 @@
+# Verify freshness_audit.py observation age and change metrics.
+# Usage: python -m unittest test_freshness_audit -v.
+# Synthetic episodes exercise delayed and missing application records.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/42
+
 """Offline behavior/failure tests for freshness_audit.py (no simulator/model).
 
 Run: python -m unittest test_freshness_audit -v, or execute this file directly.

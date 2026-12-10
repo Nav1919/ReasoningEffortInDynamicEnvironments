@@ -1,3 +1,9 @@
+# Adapts the study's OpenAI-compatible service to the probe interface.
+# Probe replies retain visible text, generated tokens, and available usage metrics.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Tests: dtf/tests/test_runtime.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Gap: direct transport tests for timeout and malformed provider responses.
+
 """Model client contract and OpenAI-compatible transport. Import QwenClient or Reply.
 Inputs: model prompts, player mode and optional run cache. Outputs: visible text and usage.
 """

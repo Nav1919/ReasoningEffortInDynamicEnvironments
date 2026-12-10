@@ -1,3 +1,10 @@
+# Validate decision_model_experiments/advisor_agent.py.
+# Mocked responses exercise lookahead prompts, native thinking settings, truncated
+#   reasoning, and final-answer separation.
+# Run: python -m unittest discover -s tests -p test_advisor_agent.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/61
+
 # Offline checks for the advisor prompt and advise() call.
 # They stub the model client and do not call Ollama.
 import copy

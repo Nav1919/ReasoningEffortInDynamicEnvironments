@@ -1,3 +1,7 @@
+# CLI for the diagnosis and repair study. Separates train smoke, validation
+# repair selection, and evaluation of frozen setups on the test split.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Run cached DTF stages from the repository root with python -m dtf --help.
 Inputs: endpoints, a run directory, and optional frozen manifests. Outputs: logs and scores.
 """
@@ -101,6 +105,8 @@ def run_final(args, runtime, out):
             raise ValueError(f"Incompatible frozen manifest: {path}")
         setup = Setup(**manifest["setup"])
         modes.add(manifest["player_mode"])
+        # Different fixers can select the same setup. Evaluate it once and keep
+        # all source manifests in the test record.
         setups.setdefault(setup, []).append(str(path))
     if len(modes) != 1 or not modes <= set(PLAYER_MODES):
         raise ValueError("Final evaluation requires one shared frozen player mode")

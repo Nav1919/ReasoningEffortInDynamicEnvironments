@@ -1,3 +1,11 @@
+# Validate timing, fallbacks, request budgeting, deterministic concurrency, resume, and seed
+# eligibility for the timing runner.
+# Run python -m unittest -v anticipate.tests.test_experiment. Uses saved snapshots, real seeded
+# Freeway, and fake or mocked model adapters.
+# Covers anticipate/conditions.py, anticipate/planner.py, anticipate/play.py,
+# anticipate/reflex.py, anticipate/run_experiment.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/69.
+
 """Verify the logical clock, prompt parity, reset behavior, and resume offline.
 
 Run python -m unittest -v anticipate.tests.test_experiment from the repo root.

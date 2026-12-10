@@ -1,3 +1,10 @@
+# Regenerate a matched replay table and figures from checkpoints while excluding interrupted
+# comparison groups.
+# Run python -m age_study.cpu_baselines_summary results/final_baselines_cpu. Reads saved records,
+# verifies replay, and uses Matplotlib for figures.
+# Tests: age_study/tests/test_cpu_baselines.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/68).
+# Phase 2D testing gap: damaged replay rejection and full offline figure/table regeneration.
+
 """Rebuild matched-only tables and presentation figures without Ollama."""
 import argparse
 from collections import defaultdict

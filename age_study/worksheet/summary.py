@@ -1,3 +1,9 @@
+# Summarize parsing, retry, and generation usage from worksheet smoke records.
+# Import summarize(records). Records supply format and usage fields, and the summary retains
+# unavailable token measurements.
+# Related checks: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Phase 2D testing gap: direct mixed-status and absent-usage aggregation assertions.
+
 """Summarize worksheet smoke records. Import summarize(records).
 Inputs: records with parse, retry, cap and total-token fields. Output: counts and percentages.
 """

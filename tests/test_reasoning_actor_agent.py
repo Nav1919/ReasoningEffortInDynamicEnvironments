@@ -1,3 +1,10 @@
+# Validate decision_model_experiments/reasoning_actor_agent.py.
+# Mocked chat responses verify per-mode instructions, action parsing, retry paths, and
+#   fallbacks.
+# Run: python -m unittest discover -s tests -p test_reasoning_actor_agent.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/59,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/61
+
 # Offline checks for the reasoning actor prompt, strict parse, and fallback S.
 # They stub the model client and do not call Ollama.
 import inspect

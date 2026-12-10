@@ -1,3 +1,10 @@
+# Check scenario recreation, observation-only features, seed splits, and matched token-delay
+# replay.
+# Run python -m unittest age_study.tests.test_age_study -v. Uses real seeded Freeway steps and
+# canned reply strings without an API.
+# Covers age_study/common.py, age_study/collect_calls.py, age_study/replay.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62.
+
 """Offline checks for the observation-age study. No model calls.
 
     python -m unittest age_study.tests.test_age_study -v

@@ -1,3 +1,13 @@
+# Collect the paired, interrupted, and worksheet responses used by the observation-age study
+# without dropping failed requests.
+# Use python -m age_study.collect_calls --help. Reads snapshot and call JSONL, calls a configured
+# OpenAI-compatible endpoint, and appends JSONL results.
+# Tests: age_study/tests/test_age_study.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62).
+# Tests: age_study/worksheet/tests/test_thinking_budget.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+# Tests: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Phase 2D testing gap: paired and interruption orchestration, worker retries, and the historical
+# tokenizer-loading change.
+
 """Step 2: one fast and one deliberate call per snapshot (+ interrupt cuts).
 
 Talks to any OpenAI-compatible server. Intended: vLLM serving Qwen/Qwen3-8B

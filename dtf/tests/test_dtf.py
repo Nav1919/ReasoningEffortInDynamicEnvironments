@@ -1,3 +1,8 @@
+# Validate the DTF board splits, repair choices, probe metrics, loop gates,
+# and CLI paths with fake clients, saved boards, and real simulator replay.
+# Run: python -m unittest discover -s dtf/tests -v
+# Original tests: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66.
+
 """Offline Freeway repair tests. Run python -m unittest discover -s dtf/tests -v.
 Inputs: frozen snapshots, local replay simulator and fake chat clients. Output: test results.
 """

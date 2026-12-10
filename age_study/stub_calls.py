@@ -1,3 +1,10 @@
+# Generate explicitly synthetic call records for testing the observation-age pipeline without an
+# inference service.
+# Use python -m age_study.stub_calls --help. Reads saved snapshots and writes synthetic call and
+# interrupt JSONL to a separate directory.
+# No direct tests. Phase 2D testing gap: deterministic generation and propagation of the synthetic
+# marker.
+
 """SYNTHETIC model outputs for pipeline testing ONLY. Never report these numbers.
 
 Fast = right 55% of the time; deliberate = right 85% (judged at the observed

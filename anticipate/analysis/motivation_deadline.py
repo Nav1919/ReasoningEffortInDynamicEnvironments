@@ -1,3 +1,10 @@
+# Compare reasoning token counts with the latest useful time to deviate from Up under simulator
+# search.
+# Run python -m anticipate.analysis.motivation_deadline --out PATH. Uses saved age-study calls and
+# snapshots, the pinned simulator, and Matplotlib.
+# No direct tests. Phase 2D testing gap: deadline optimality, missing-pair accounting, and a
+# headless figure smoke.
+
 """Motivation: does the model think longer when it has less time, and does the answer arrive in time?
 
 For each saved age-study board, "deadline" = how many more turns the player can keep pressing Up

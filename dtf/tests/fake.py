@@ -1,3 +1,8 @@
+# Fixture client for exercising the DTF probes and loop without inference.
+# Script predictable replies from saved boards, including a format failure.
+# Run: python -m unittest discover -s dtf/tests -v
+# Consumers: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Script a worksheet oracle and a reading-format failure for offline checks.
 Import FakeModel(boards). Inputs: fixture snapshots. Outputs: fake replies and tokens.
 """

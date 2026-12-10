@@ -1,3 +1,10 @@
+# Check traffic phase, wrapping, occupancy, and agreement between the pure model and the
+# simulator.
+# Run python -m unittest -v anticipate.tests.test_forecast. Uses hand-built car rows and 20 saved
+# starts replayed in Freeway.
+# Covers anticipate/forecast.py, anticipate/check_forecast.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67.
+
 """Exercise Freeway forecasts with hand-made cars and 20 saved starts.
 
 Run python -m unittest -v anticipate.tests.test_forecast from the repository

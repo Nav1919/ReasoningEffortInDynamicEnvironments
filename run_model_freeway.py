@@ -1,3 +1,9 @@
+# Run asynchronous Freeway decisions while traffic advances.
+# Usage: python run_model_freeway.py --help.
+# Pinned simulator and local Ollama produce JSON logs with decisions, fallbacks and late replies.
+# Tests: test_model_freeway.py, test_freeway_study.py, test_reproducibility.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 """Run one asynchronous Freeway episode using local Ollama.
 
 Usage: python run_model_freeway.py --help (defaults: original/full, thinking off).
@@ -283,6 +289,7 @@ def main():
                 episode["decisions"].append(decision)
                 pending = worker.submit(request_action, payload, args.probe_delay)
 
+            # Completion fills a slot. Only the simulator tick consumes that reply.
             if pending is not None and pending.done():
                 collect_response()
                 ready = decision

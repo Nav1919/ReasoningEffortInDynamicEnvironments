@@ -1,3 +1,9 @@
+# Plan DTF work without inference. The estimate checks existing cache entries
+# and reports projected calls and tokens, which can differ from measured usage.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Tests: dtf/tests/test_runtime.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Gap: exact estimates for mixed hits and misses across all stages.
+
 """Estimate cache misses and generated tokens. Run python -m dtf loop --dry-run.
 Inputs: snapshots, player mode, fixers and optional run cache. Outputs: no-call estimates.
 """
@@ -38,6 +44,7 @@ class Estimate:
         payload = reading_payload(prompt, seed) if is_reading else worksheet_payload(prompt, mode, seed)
         route = "/chat/completions"
         key = cache_key(route, payload)
+        # The live cache shares an exact request across probes and setups.
         if key in self.seen:
             return
         self.seen.add(key)

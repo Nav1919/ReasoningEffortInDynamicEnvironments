@@ -1,3 +1,11 @@
+# Validate decision_model_experiments/experiment_runner.py.
+# Synthetic traces, stub agents, and selected real simulator runs check reveal timing,
+#   context, log details, and episode termination.
+# Run: python -m unittest discover -s tests -p test_experiment_runner.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/61
+
 # Offline checks for the runner-owned reveal schedule, actor context,
 # episode loop, and JSON log. They do not call Ollama and cannot be
 # mistaken for episode performance.

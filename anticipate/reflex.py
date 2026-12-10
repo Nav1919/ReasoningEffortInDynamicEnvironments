@@ -1,3 +1,10 @@
+# Choose the first predicted safe move as the non-model baseline and as a fallback while the
+# planner thinks.
+# Import reflex_move or reflex_path. Input is the structured observation and output is a move or
+# forecast action sequence.
+# Tests: anticipate/tests/test_reflex.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+# Tests: anticipate/tests/test_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/69).
+
 """Choose the first safe Freeway move in U, S, D order.
 
 Import reflex_move for a single turn or reflex_path for a forecast from a
