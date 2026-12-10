@@ -1,3 +1,7 @@
+# Measure collision forecasting from the visible board. Grade parsed worksheets
+# against derived truth and report accuracy for fast, slow, and wrapping cars.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Collect and grade Freeway worksheets. Import run(boards, model_client, setup).
 Inputs: snapshots, setup, model client and optional training example.
 Outputs: overall worksheet span score and per-car-type span accuracy.
@@ -77,6 +81,7 @@ def score(rows):
                                  expected=truth, actual=parsed["lines"]))
         for move, target in truth.items():
             lines = [line for line in parsed["lines"] if line["move"] == move]
+            # Counters prevent a repeated span from satisfying multiple cars.
             predicted = Counter(_signature(car) for car in lines[0]["cars"]) if (
                 len(lines) == 1 and lines[0]["lane"] == target["lane"]) else Counter()
             relevant = [car for car in cars(board) if car[0] == target["lane"] != 9]

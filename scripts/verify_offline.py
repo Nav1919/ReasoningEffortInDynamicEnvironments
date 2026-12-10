@@ -1,3 +1,11 @@
+# Discover the maintained offline suites and report each result independently.
+# Run from the full project environment, with the pinned historical smoke
+# runtime passed separately. Returns a failing status on missing or failed suites.
+# Verification: docs/offline-verification-baseline.md and
+# https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/70.
+# Added regression coverage: tests/test_offline_verifier.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/74).
+
 """Run all maintained offline Freeway suites and print per-suite results.
 
 Usage: python scripts/verify_offline.py --smoke-python .venv-smoke/bin/python

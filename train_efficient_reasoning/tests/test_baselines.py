@@ -1,3 +1,10 @@
+# Validate the frozen actor/advisor, single-episode runner, matched grid, and offline
+#   plots.
+# Synthetic model replies, real simulator replay, and temporary logs cover prompt
+#   identity, retry and resume, terminal outcomes, and incomplete-grid plotting.
+# Run: python -m unittest discover -s train_efficient_reasoning/tests -v
+# Test PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/63
+
 """Offline tests using synthetic model responses and real simulator replay.
 
 Run: python -m unittest train_efficient_reasoning.tests.test_baselines -v

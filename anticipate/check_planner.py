@@ -1,3 +1,9 @@
+# Evaluate whether forecast-conditioned plans are usable on known development snapshots before
+# held-out runs.
+# Run python -m anticipate.check_planner --fake for no-network JSONL results. Live checks need a
+# configured vLLM endpoint.
+# Tests: anticipate/tests/test_planner.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+
 """Evaluate budget-capped plans on the first eligible Freeway dev snapshots.
 
 Run python -m anticipate.check_planner --fake for the CPU pipeline, or pass

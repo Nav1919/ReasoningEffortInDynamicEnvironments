@@ -1,3 +1,9 @@
+# Run matched timing conditions on frozen and live starts and resume safely using case
+# fingerprints.
+# Run python -m anticipate.run_experiment --fake --pilot --variant A --count. Omit --count to
+# write results. Live mode requires a model endpoint.
+# Tests: anticipate/tests/test_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/69).
+
 """Run resumable Freeway experiments with parallel model workers.
 
 Pilot (dev seeds 0-1): python -m anticipate.run_experiment --pilot --fake --variant A
@@ -48,6 +54,7 @@ def hazard_snapshots(seeds, limit):
         rng.shuffle(rows)
         queues.append(rows)
     picked = []
+    # Round-robin the seeded queues so one game does not dominate frozen starts.
     while len(picked) < limit and any(queues):
         for rows in queues:
             if rows and len(picked) < limit:
@@ -80,6 +87,7 @@ def cases(*, final, backend, variants):
                 temperature=TEMPERATURE, top_p=TOP_P,
             )
             if mode == "frozen":
+                # The same snapshot ID cannot resume against different observation bytes.
                 config["snapshot_sha256"] = digest
             yield config, condition, start
 

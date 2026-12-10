@@ -1,3 +1,9 @@
+# Score worksheet format, hazard predictions, and move-choice agreement separately against
+# observed ground truth.
+# Import grade_worksheet(parsed, truth). The parser and an answer key provide the inputs, and the
+# output is a dictionary of metrics.
+# Tests: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Grade a parsed worksheet. Import grade_worksheet(parsed, truth).
 Inputs: parse_worksheet and true_worksheet results. Output: format, per-move
 span and safety accuracy, and answer agreement with both preference rules.

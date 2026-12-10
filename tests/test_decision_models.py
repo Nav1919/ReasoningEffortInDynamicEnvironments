@@ -1,3 +1,11 @@
+# Validate decision_model_experiments/models.py.
+# Fake JSON transports exercise request paths, frozen sampling fields, parsed replies,
+#   and preserved transport errors.
+# Run: python -m unittest discover -s tests -p test_decision_models.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/57,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/59
+
 # Offline checks for the shared model client.
 # They do not call Ollama and cannot be mistaken for episode performance.
 import json

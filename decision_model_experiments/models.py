@@ -1,3 +1,15 @@
+# Adapt Ollama chat and System One responses to the decision agents’ shared result
+#   contract.
+# Import ModelClient and ModelConfig. The client accepts an optional fake JSON
+#   transport. Transport errors and unusable replies are recorded alongside any token
+#   and timing fields.
+# Tests: tests/test_decision_models.py and the decision agent suites.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/57,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/59
+# Added regression coverage: tests/test_decision_models.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/76).
+
 """Call local LLMs.
 
 - call_reasoning_model: Qwen via Ollama `/api/chat` (default `qwen3:8b`); thinking on by default

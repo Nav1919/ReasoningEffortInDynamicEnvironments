@@ -1,3 +1,9 @@
+# Turn the saved aggregate into figures for the frozen and live comparisons.
+# Run python -m anticipate.analysis.plot_final --agg final_agg.json --out PATH. Requires
+# Matplotlib and an existing summary, without inference.
+# Added regression coverage: anticipate/tests/test_reporting.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/75).
+
 """Plot the final Think Now vs. Think Earlier results from final_agg.json.
 
 Writes three slide-sized PNGs (13.33 x 6.4-7 in):

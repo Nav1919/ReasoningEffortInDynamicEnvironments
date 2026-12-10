@@ -1,3 +1,9 @@
+# Describe the timing-study treatments and model adapters plus the simulator-search reference.
+# Import Condition, FakeModel, or VLLMModel. FakeModel runs offline, and the live adapter needs
+# the configured endpoint and model tokenizer.
+# Tests: anticipate/tests/test_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/69).
+# Phase 2D testing gap: direct simulator-search choice and provider-error assertions.
+
 """Shared experiment conditions, model adapters, and reference search.
 
 Import Condition and ModelReply for play(). Tests are in

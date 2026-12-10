@@ -1,3 +1,8 @@
+# Verify paired_comparison.py matching, statuses and metrics.
+# Usage: python -m unittest test_paired_comparison -v.
+# Synthetic records include failed and missing partners.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/43
+
 """Synthetic-only behavior/failure checks for paired_comparison.py.
 
 Run: python -m unittest test_paired_comparison -v, or run this file directly.

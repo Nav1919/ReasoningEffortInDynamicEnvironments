@@ -1,3 +1,9 @@
+# Validate dtf/ package namespaces.
+# Python import smoke checks ensure the intended subpackages are discoverable. No
+#   simulator or model is required.
+# Run: python -m unittest discover -s tests -p test_dtf_layout.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/56
+
 """Layout check for the dtf package.
 
 Imports each dtf subpackage. Lives flat in tests/ (no tests/dtf/ folder) so the

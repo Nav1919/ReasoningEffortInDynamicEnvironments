@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
+# Prepare an optional local RealtimeGym source checkout for Freeway work.
+# Run: bash setup.sh. Requires Bash, Git, and network access for a new clone.
+# Writes external/RealtimeGym or verifies the origin of an existing checkout.
+# For pinned experiment dependencies use requirements-freeway.txt.
+# Added regression coverage: tests/test_setup.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/74).
+
 
 set -euo pipefail
 

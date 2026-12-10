@@ -1,3 +1,11 @@
+# Turn an observation into reusable advice about traffic near the player.
+# Import AdvisorAgent(client) and call advise(observation). The model may use a
+#   private trace, but this interface returns final advice and keeps the underlying
+#   result for logging.
+# Tests: tests/test_advisor_agent.py and tests/test_experiment_runner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/61
+
 """Advise a Freeway decision model with a lookahead forecast for this board.
 
 The advisor is not the decision model. It does not choose or execute U / D / S.

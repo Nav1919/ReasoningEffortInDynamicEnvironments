@@ -1,3 +1,10 @@
+# Schedule and parse plans for predicted landing boards and retain only moves still applicable
+# when reasoning finishes.
+# Import PlanCache or plan_prompt. Inputs include forecast observations and the token clock, and
+# outputs include prompts or timed actions.
+# Tests: anticipate/tests/test_planner.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+# Tests: anticipate/tests/test_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/69).
+
 """Schedule, prompt, parse, and inspect a plan from a future Freeway board.
 
 Import the planner functions for observation-based planning or PlanCache for a

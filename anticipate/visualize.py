@@ -1,3 +1,13 @@
+# Plot traffic and reflex projections for two saved training boards to illustrate the forecasting
+# model.
+# Run python -m anticipate.visualize. Reads saved snapshots and uses Matplotlib to produce PNG
+# figures.
+# Related checks: anticipate/tests/test_forecast.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+# Related checks: anticipate/tests/test_reflex.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+# Added regression coverage: anticipate/tests/test_reporting.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/75).
+# Remaining coverage: Missing-snapshot behavior remains untested.
+
 """Print and plot traffic and reflex paths for two saved training snapshots.
 
 Run python -m anticipate.visualize using the existing Matplotlib environment.

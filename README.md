@@ -37,6 +37,7 @@ python -m unittest test_model_freeway.py test_freeway_study.py test_reproducibil
 ```
 
 Run all maintained offline suites with the [verification command](docs/testing.md#run-every-offline-suite).
+The [source and test index](docs/development/source-documentation.md) links maintained files to their validation and PRs.
 The tests replay all 15 saved games, rebuild the result tables, check saved-file
 checksums, and reject damaged game records. See [testing](docs/testing.md).
 See the [October 30 merged-baseline reproducibility gate](docs/weekend/reproducibility.md)

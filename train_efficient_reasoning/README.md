@@ -245,3 +245,26 @@ Offline checks use synthetic model responses and real simulator replay:
 
 Code and verification are Codex-assisted. See HANDOFF.md for actual commands,
 failures, live-run coverage, artifact locations, usage and remaining uncertainty.
+
+
+## Byte-fingerprinted implementation files
+
+The baseline manifest records the SHA-256 of every top-level Python file in
+this package. Resuming a saved batch requires those hashes to match. Keep
+these source files byte-identical when documenting an existing baseline. The
+file-level descriptions below apply to the pinned implementation. The
+[baseline suite](tests/test_baselines.py) uses synthetic model replies, real
+simulator replay, and temporary logs. The original suite was added in
+[PR #63](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/63).
+
+| File | Purpose, inputs, and outputs | Verification |
+|---|---|---|
+| [`__init__.py`](__init__.py) | Package marker for the frozen baseline modules. Import an individual module to run an experiment. | Imports exercised by the baseline suite. |
+| [`actor.py`](actor.py) | Constructs the fixed actor prompt from current Freeway context and returns a legal action or recorded fallback using a thinking-disabled client. Import `Actor`. The model transport can be stubbed. | Actor prompt identity, valid actions, and fallback tests. |
+| [`advisor.py`](advisor.py) | Produces a frozen advisor trace from the observable board and recent action outcomes. Import `Advisor`. Prompt settings are shared across runs. | Distinct model selection, exact history, and truncated traces. |
+| [`models.py`](models.py) | Empty reserved module with no implementation, public command, or inputs. The working model client lives in `decision_model_experiments/models.py`. | No direct behavior to unit test. |
+| [`run_single_experiment.py`](run_single_experiment.py) | Runs one seeded episode with the fixed agents. Use `python -m train_efficient_reasoning.run_single_experiment --help`. The output is replay-compatible JSON and preserves partial runs. Live execution requires local model metadata and inference. | Replays, terminal and interrupted outcomes, advisor refresh, and model failure tests. |
+| [`run_baselines.py`](run_baselines.py) | Schedules one seeded episode per cutoff and map, checkpoints a manifest, and builds matched summaries. Use `python -m train_efficient_reasoning.run_baselines --help`. Resume requires the exact manifest, configuration, model digests, and Python source fingerprints. | Grid and queue ordering, retries, provenance, and missing-result tests. |
+| [`create_plots.py`](create_plots.py) | Validates saved episodes and uses Matplotlib to generate baseline and reward-sweep figures. Use `python -m train_efficient_reasoning.create_plots --help`. Plot inputs are a saved log directory and its manifest. | Frozen-baseline plot tests use real replayed logs and retain missing cells as gaps. |
+
+[PR #76](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/76) proposes a regression test for refusing resume after a source fingerprint mismatch. It uses a temporary manifest and confirms the runner starts no episode and leaves the recorded manifest intact.
