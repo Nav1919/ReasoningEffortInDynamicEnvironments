@@ -1,3 +1,8 @@
+# Compare the pure traffic forecast with the simulator that produced the snapshot bank.
+# Run python -m anticipate.check_forecast. Reads seeded action prefixes and reports exact state
+# and occupancy agreement without inference.
+# Tests: anticipate/tests/test_forecast.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+
 """Compare observation-only forecasts with the pinned Freeway simulator.
 
 Run python -m anticipate.check_forecast from the repository root. The snapshot

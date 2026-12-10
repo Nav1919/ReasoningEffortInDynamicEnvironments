@@ -1,3 +1,12 @@
+# Run four matched CPU Freeway baselines with a measured pilot, a shared logical clock, and a
+# wall-clock deadline.
+# Use python -m age_study.cpu_baselines --help. Requires local Ollama for model calls and pinned
+# Freeway for replay. Writes a manifest and raw JSONL checkpoints.
+# Tests: age_study/tests/test_cpu_baselines.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/68).
+# Added regression coverage: age_study/tests/test_cpu_evidence_regressions.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/73).
+# Remaining coverage: Live Ollama and pilot escalation/resume still need a dedicated check.
+
 """CPU-only matched Freeway baselines using the observation-age study clock."""
 import argparse
 from datetime import datetime, timezone

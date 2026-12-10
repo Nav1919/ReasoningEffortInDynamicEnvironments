@@ -1,3 +1,8 @@
+# Validate decision_model_experiments/domain_knowledge.py.
+# Small in-memory inputs check the default and supplied fixed text without model calls.
+# Run: python -m unittest discover -s tests -p test_domain_knowledge.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58
+
 # Offline checks for the fixed knowledge-work framing. No model client is involved.
 import unittest
 

@@ -1,3 +1,9 @@
+# Compare shortened saved reasoning at several token pressures against one reference
+#   trajectory.
+# Run python -m decision_model_experiments.hardcoded_reasoning_experiment --help. Input summaries must match their stated whitespace budgets. JSON, CSV, and SVG record each pressure separately.
+# Tests: tests/test_hardcoded_reasoning_experiment.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/60
+
 """Replay one successful episode with shortened reasoning pasted into context.
 
 Hypothesis: a summary of the seed-0 reasoning trace, shown in full because

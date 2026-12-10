@@ -1,3 +1,9 @@
+# Execute one timing treatment with the logical clock, reflex fallback, and seeded simulator,
+# producing a replayable condition trace.
+# Import play(condition, start, mode, speed, max_turns, seed). The fake adapter is suitable for
+# offline validation.
+# Tests: anticipate/tests/test_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/69).
+
 """Run one Freeway condition with a token-driven logical clock.
 
 Import play(condition, start, mode, speed, max_turns, seed). By default the

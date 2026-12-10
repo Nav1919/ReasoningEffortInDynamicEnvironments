@@ -1,3 +1,9 @@
+# Explain the observation-age experiment by tracing one saved decision through both reasoning
+# modes and replay conditions.
+# Use python -m age_study.demo --help. Reads saved observations and replies, then prints the
+# action outcomes and costs without inference.
+# No direct tests. Phase 2D testing gap: selection and missing-data CLI behavior.
+
 """Presentation demo: one decision, shown end to end (input -> both modes -> outcome).
 
     python -m age_study.demo --data age_study/data              # auto-pick a telling example

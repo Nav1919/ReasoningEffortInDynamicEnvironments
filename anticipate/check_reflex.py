@@ -1,3 +1,12 @@
+# Audit the observation-only reflex policy across simulator replays of saved starts and first
+# hazards.
+# Run python -m anticipate.check_reflex. Inputs are seeded snapshots and the pinned simulator, and
+# output is the aggregate report.
+# Related checks: anticipate/tests/test_reflex.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+# Added regression coverage: anticipate/tests/test_reporting.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/75).
+# Remaining coverage: CLI mismatch exit status remains untested.
+
 """Check reflex plans on the saved Freeway snapshots using the simulator.
 
 Run python -m anticipate.check_reflex from the repo root. Each saved seed and

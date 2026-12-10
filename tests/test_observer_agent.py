@@ -1,3 +1,10 @@
+# Validate decision_model_experiments/observer_agent.py.
+# Mocked model responses verify board formatting, reasoning-only output, budget
+#   settings, and retained failures.
+# Run: python -m unittest discover -s tests -p test_observer_agent.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54
+
 # Offline checks for the observer prompt and think() call.
 # They stub the model client and do not call Ollama.
 import copy

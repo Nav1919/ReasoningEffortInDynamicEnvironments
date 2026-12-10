@@ -1,3 +1,8 @@
+# Project traffic forward from visible car rows so the anticipatory policy can inspect planned
+# arrival states.
+# Import danger_map or future_cars. Car coordinates and phase use Freeway observation units.
+# Tests: anticipate/tests/test_forecast.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+
 """Forecast Freeway cars and blocked lanes from a structured observation.
 
 Import step_cars, car_span, future_cars, or danger_map from this module.

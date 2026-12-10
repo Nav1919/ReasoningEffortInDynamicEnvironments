@@ -1,3 +1,9 @@
+# Validate decision_model_experiments/hardcoded_reasoning_experiment.py.
+# Scripted actors and environments plus the saved summary JSON check pressure budgets,
+#   mismatch stopping, and output rows.
+# Run: python -m unittest discover -s tests -p test_hardcoded_reasoning_experiment.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/60
+
 # Offline checks for the hardcoded-reasoning ceiling run.
 # They stub the actor and the environment and do not call Ollama.
 import json

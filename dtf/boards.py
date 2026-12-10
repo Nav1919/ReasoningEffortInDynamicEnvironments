@@ -1,3 +1,7 @@
+# Read each saved board from the observation-age bank. Check its declared
+# split against the seed split even when the caller requests a different split.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Read frozen snapshots with seed-based split validation.
 Import get_boards(split). Input: train, val, or test. Output: snapshot records.
 """

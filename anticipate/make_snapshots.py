@@ -1,3 +1,9 @@
+# Build a separate snapshot bank only from an explicit seed map disjoint from the pinned starts.
+# Run python -m anticipate.make_snapshots --seed-map PATH --out NEW.jsonl. Inputs map E/H
+# selectors 8–15 to simulator seeds.
+# Added regression coverage: anticipate/tests/test_snapshot_bank.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/75).
+
 """Build held-out snapshot manifests without displaying observations.
 
 Run python -m anticipate.make_snapshots --seed-map PATH. PATH must enumerate

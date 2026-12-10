@@ -1,3 +1,8 @@
+# Verify freeway_study.py pilot settings, timing and summaries.
+# Usage: python -m unittest test_freeway_study -v.
+# Uses synthetic records and local fixtures without live inference.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 # These are local mechanics/logging tests, not measured model episodes.
 import copy
 import unittest

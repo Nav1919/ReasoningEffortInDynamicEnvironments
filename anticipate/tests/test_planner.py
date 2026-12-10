@@ -1,3 +1,10 @@
+# Check hazard margins, plan grammar, cache behavior, projected observations, and offline planner
+# grading.
+# Run python -m unittest -v anticipate.tests.test_planner. Uses crafted replies, fake tokenizer,
+# and real simulator reconstruction from saved starts.
+# Covers anticipate/planner.py, anticipate/check_planner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67.
+
 """Check planning timing, parsing, caching, projected observations, and prompts.
 
 Run python -m unittest -v anticipate.tests.test_planner from the repository
