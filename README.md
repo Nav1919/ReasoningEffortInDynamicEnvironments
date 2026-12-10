@@ -1,55 +1,103 @@
 # Reasoning Effort in Dynamic Environments
 
-Does an AI agent make better decisions when it has more time to think, even
-when the situation can change before it acts? This project studies that
-tradeoff in Freeway, a seeded traffic simulator. The agent tries to cross a
-road by moving up, moving down, or staying in place.
+Shohini Rhea Sarkar · Pranav Panicker · Akash Wudali<br>
+University of Maryland · CMSC848N course project
 
-## Quickstart
+[![Audited GitHub Actions job passed](https://img.shields.io/badge/audited%20CI-passing-2e7d32)](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/actions/runs/48455204016/job/148841349657)
 
-From a terminal with Python **3.13.2** and Git installed:
+[Final presentation](https://www.canva.com/design/DAHdD35WrdI/hfNGkPw674-_fTQUditsqQ/edit) · [User guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md) · [Results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md#find-and-interpret-results) · [Validation](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/regression-validation.md) · [Final report handoff](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/final-report.md) (report URL pending)
+
+## When thinking takes time
+
+An agent can choose a good move and still be too late to use it. In Freeway, traffic keeps moving while a language model decides whether to move up, move down, or stay. By the time the action arrives, the gap in traffic that the model saw may have closed.
+
+Freeway makes that tradeoff measurable. We can restart the simulator from the same board, change how often traffic advances, and measure crossings, collisions, and progress toward the far side. We asked whether more reasoning would help with time to spare, whether that advantage would shrink as traffic advanced faster or the board view aged, and whether a simple rule for switching between quick and deliberate answers would beat a fixed policy. [Study plan](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/PLAN.md) · [Research history](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/weekly-tracker.md)
+
+![A saved Freeway run reconstructed in the simulator. The yellow player is between lanes of red and blue cars.](docs/figures/freeway-replay-turn-24.png)
+
+*Turn 24 of the saved seed-0 episode at two seconds per turn, rendered with the original simulator after deterministic replay.* [Archived episode](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/evidence/freeway_20261008/live_01_seed0_tick2.json.gz)
+
+## What we found
+
+| Experiment | Result |
+|---|---|
+| **Live timing pilot** | The agent crossed at least once in **0 of 5** episodes at **1 second** per turn and **2 of 5** at both **2 and 4 seconds**. This small pilot shows the observed outcomes for those runs. [Saved counts](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/evidence/freeway_20261008/live_by_interval.csv) · [Timing study](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/freeway_timing_study.md) |
+| **Observation age and time pressure** | We replayed recorded Qwen3-8B decisions on **178 held-out boards**. With the clock paused, deliberate actions gained **0.205 more lane rows on average** than quick actions (95% bootstrap interval **0.083 to 0.320**). When fresh-board traffic advanced every **250 generated tokens**, quick actions gained **3.13** rows on average and deliberate actions gained **0.43**. The learned switching rule showed no measured advantage over always using quick mode on this split. [Summary](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/summary.json) · [Condition table](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/conditions.csv) · [Policy scores](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/policy_table.csv) |
+| **Matched CPU baseline** | On the same **20 starting boards**, five-turn mean net progress was **1.90 rows** for Always Up, **1.80** for the greedy rule, **1.85** for quick Qwen3-4B, and **0.85** for budgeted deliberate Qwen3-4B. All 20 deliberate calls reached the 128-token cap and fell back to Stay, so that score measures the configured budget and fallback. [CPU report](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/report.md) · [Saved summary](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/summary.csv) |
+
+![Saved observation-age study figure comparing quick and deliberate progress across traffic rates and board ages.](https://raw.githubusercontent.com/Nav1919/ReasoningEffortInDynamicEnvironments/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/fig1_gain_by_condition.png)
+
+*Lane progress across the observation-age study conditions. A longer token allowance per turn gives a model more time before the traffic advances in this replay.* [Figure and analysis](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/fig1_gain_by_condition.png) · [Underlying values](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/conditions.csv)
+
+## What we built and how we tested the hypotheses
+
+- **Timed play and deterministic replay.** The live runner records elapsed time and outcomes. Replay restores a seeded game and checks each saved turn. [Simulator interface](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/freeway_interface.md) · [October evidence](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/evidence/freeway_20261008/README.md)
+- **Controlled decision comparisons.** Quick and deliberate are two settings for the same model within each comparison. Matched starts give each policy the same board. In the observation-age study, a token clock advances the simulator after a fixed amount of generated text. A paused-clock control isolates the quality of the chosen action from the wait to receive it. The CPU study uses actual model responses followed by a shared scripted continuation in replay. [Observation-age plan](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/PLAN.md) · [CPU methods](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/report.md)
+- **Extensions for predicting and diagnosing failures.** The anticipatory planner evaluates future traffic, and Diagnose-then-Fix scores board reading, prediction, and action choice against simulator-derived answers. The linked synthetic example checks the diagnostic workflow. [Anticipatory walkthrough](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/anticipate/video/VIDEO_SCRIPT.md) · [Diagnostic runbook](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/RUNBOOK.md) · [Synthetic outputs](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/examples/fake_run/)
+
+```mermaid
+flowchart LR
+    S[Seeded Freeway state] --> O[Board observation]
+    O --> P[Model or scripted policy]
+    P --> C[Clock advances and action is applied]
+    C --> S
+    C --> E[Saved action and state log]
+    E --> R[Replay checks and result summaries]
+```
+
+## Quickstart · Replay a recorded game
+
+Install the Freeway dependencies with Python 3.13.2 using the [user guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md). From the repository root with the environment activated, run:
 
 ```sh
-git clone https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments.git
-cd ReasoningEffortInDynamicEnvironments
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-freeway.txt
 python replay_freeway.py evidence/freeway_20261008/live_01_seed0_tick2.json.gz
 ```
 
-The last command should report **48 verified turns and 6 collisions**. It
-replays a recorded game without contacting a model. The
-[user guide](docs/user-guide.md) explains dependencies, safe output locations,
-representative experiments, and common setup problems.
+The replay verifies **48 turns and 6 collisions**. It runs without model calls or credentials. [Evidence bundle](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/evidence/freeway_20261008/README.md)
 
-## Experiment map
+## Find an experiment
 
-| Study | Code and guide | Checks and recorded results |
+| Study | Implementation and guide | Tests and results |
 |---|---|---|
-| Freeway simulator and original timing runs | [Runner](run_model_freeway.py), [simulator interface](docs/freeway_interface.md) | [Replay tests](test_reproducibility.py), [October evidence](evidence/freeway_20261008/README.md) |
-| Observable boards and scenario bank | [Renderers](freeway_observations.py), [scenario tool](freeway_scenarios.py), [Stage A guide](docs/stage-a.md) | [Renderer tests](test_freeway_observations.py), [scenario tests](test_freeway_scenarios.py) |
-| Decision models and replay | [Runner](decision_model_experiments/experiment_runner.py), [replay guide](decision_model_experiments/replay.md) | [Runner tests](tests/test_experiment_runner.py), [saved token-pressure comparison](decision_model_experiments/hardcoded_reasoning_by_time_pressure.json) |
-| Observation age and worksheets | [Study code](age_study/), [worksheet code](age_study/worksheet/), [study plan](age_study/PLAN.md) | [Study tests](age_study/tests/), [worksheet tests](age_study/worksheet/tests/), [saved analyses](age_study/results/) |
-| CPU baselines | [Runner](age_study/cpu_baselines.py), [summary tool](age_study/cpu_baselines_summary.py) | [Regression tests](age_study/tests/test_cpu_evidence_regressions.py), [report and figures](results/final_baselines_cpu/report.md) |
-| Anticipatory reasoning | [Timing experiment](anticipate/run_experiment.py), [walkthrough](anticipate/video/VIDEO_SCRIPT.md) | [Tests](anticipate/tests/), [saved planner checks](anticipate/results/) |
-| Diagnose-then-Fix | [DTF code](dtf/), [runbook](dtf/RUNBOOK.md) | [Tests](dtf/tests/), [synthetic example outputs](dtf/examples/fake_run/) |
-| Frozen actor/advisor baselines | [Runner and guide](train_efficient_reasoning/README.md) | [Tests](train_efficient_reasoning/tests/test_baselines.py), [checked-in figures](train_efficient_reasoning/figures/baselines_8b_run01/) |
-| Offline evidence and routing tools | [Tool map](docs/user-guide.md#offline-audits-and-routing) | [Validation notes](docs/weekend/), [source-to-test index](docs/development/source-documentation.md) |
+| Freeway runner, replay, and scenarios | [Runner](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/run_model_freeway.py) · [Scenario guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/stage-a.md) | [Replay tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/test_reproducibility.py) · [Scenario tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/test_freeway_scenarios.py) · [Live evidence](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/evidence/freeway_20261008/README.md) |
+| Decision models | [Runner](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/decision_model_experiments/experiment_runner.py) · [Replay guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/decision_model_experiments/replay.md) | [Runner tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/tests/test_experiment_runner.py) · [Token-pressure results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/decision_model_experiments/hardcoded_reasoning_by_time_pressure.json) |
+| Observation age and worksheets | [Study plan](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/PLAN.md) · [Worksheet code](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/worksheet/) | [Study tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/tests/) · [Worksheet tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/worksheet/tests/) · [Saved analyses](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/) |
+| Matched CPU baselines | [Runner](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/cpu_baselines.py) · [Report and figures](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/report.md) | [Evidence regression tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/tests/test_cpu_evidence_regressions.py) · [Saved summary](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/summary.csv) |
+| Anticipatory reasoning | [Experiment](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/anticipate/run_experiment.py) · [Walkthrough](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/anticipate/video/VIDEO_SCRIPT.md) | [Tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/anticipate/tests/) · [Saved planner checks](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/anticipate/results/) |
+| Diagnose-then-Fix | [Implementation](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/) · [Runbook](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/RUNBOOK.md) | [Tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/tests/) · [Synthetic example](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/examples/fake_run/) |
+| Frozen actor/advisor baselines | [Runner and guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/train_efficient_reasoning/README.md) | [Tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/train_efficient_reasoning/tests/test_baselines.py) · [Saved figures](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/train_efficient_reasoning/figures/baselines_8b_run01/) |
+| Offline evidence and routing | [Tool map](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md#offline-audits-and-routing) | [Validation records](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/docs/weekend/) · [Source and test index](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/source-documentation.md) |
 
-## Testing
+The [results guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md#find-and-interpret-results) identifies archived evidence, synthetic examples, and branch-only work.
 
-[Run every offline suite](docs/testing.md#run-every-offline-suite) with
-`scripts/verify_offline.py`. The full check uses the standard Python 3.13.2
-environment and a separate Python 3.13.5 environment for the historical smoke
-record. See the [per-suite validation results](docs/development/regression-validation.md)
-and [file-by-file test and PR links](docs/development/source-documentation.md).
+## Software quality and validation
 
-## Results and project history
+At [the audited main revision](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/commit/781ef388351133aa779f067b7454be7c5b34d6e5), **414 offline tests passed across eight suites**. On the same **95-source-file** baseline used for regression testing, line coverage was **77.69%** and branch coverage was **71.36%**. The source index records **138 reviewed and documented source, infrastructure, and test files**, including **eight documented through companion files**. The hosted offline job passed for that revision. Coverage measures maintained Python implementation paths exercised by the offline suites. New live inference and tests launched in uninstrumented child processes fall outside that measurement. [Validation results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/regression-validation.md) · [Source index](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/source-documentation.md) · [Hosted CI](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/actions/runs/48455204016/job/148841349657)
 
-- [Results and evidence map](docs/user-guide.md#find-and-interpret-results) distinguishes recorded experiments, synthetic examples, and branch-only work.
-- [Final report](docs/final-report.md), [final presentation](docs/final-presentation.md), and [weekly tracker](docs/weekly-tracker.md) give the research context.
-- [Proposal](docs/proposal-presentation.md), [midterm presentation](docs/midterm-presentation.md), [paper presentation](docs/paper-presentation.md), and [related work](docs/related-works.md) record earlier milestones.
+The final validation checked **37 saved evidence hashes**, verified deterministic replay, and regenerated four October summary CSVs byte for byte. It also checked regenerated CPU summary rows and matched-start counts and generated the CPU figures. [October checksum manifest](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/evidence/freeway_20261008/SHA256SUMS) · [CPU evidence fingerprints](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/runtime.json) · [Replay and regeneration commands](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md)
 
-Project team: Pranav Panicker, Shohini Rhea Sarkar, and Akash Wudali.
-[Research contribution guidelines](AGENTS.md)
+| Course requirement | Where to verify it |
+|---|---|
+| Documentation and a user guide | [Install, run, replay, and troubleshoot](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md) · [Testing guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/testing.md) |
+| Source headers and meaningful inline comments | [File-by-file documentation and companion notes](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/source-documentation.md) · [Example: CPU summary and evidence handling](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/cpu_baselines_summary.py) |
+| Readable, modular, extensible code | [Simulator interface](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/freeway_interface.md) · [Decision runner](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/decision_model_experiments/experiment_runner.py) · [Replay entry point](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/replay_freeway.py) |
+| Unit tests, regressions, and experimental validation | [Coverage and suite results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/regression-validation.md) · [Hosted CI results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/actions/runs/48455204016/job/148841349657) · [Replay tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/test_reproducibility.py) |
+| Source, test, and PR traceability | [Source-to-test-to-PR index](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/source-documentation.md) · [Semester tracker](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/weekly-tracker.md) · [PR history](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pulls?q=is%3Apr) |
+
+## Limitations and next steps
+
+The live timing pilot used five episodes per setting. The other headline results use saved model outputs scored in controlled replays, so they leave open how the policies perform over longer live games or in other environments. The learned switching rule did not improve on quick mode in the reported split, and the 128-token CPU budget left every deliberate call without a usable action. A follow-up can repeat the matched evaluation with more starts, budgets that allow deliberate responses to finish, and separately recorded live timings. The diagnostic workflow can be reproduced with fake clients before collecting new live evidence. [Observation-age results](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/age_study/results/summary.json) · [CPU limitations](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/results/final_baselines_cpu/report.md) · [Diagnostic runbook](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/RUNBOOK.md)
+
+## Individual contributions
+
+Selected examples from the semester's pull requests. [Weekly tracker](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/weekly-tracker.md)
+
+- **Shohini Rhea Sarkar** built the observation-age pipeline and saved analyses, contributed the Diagnose-then-Fix pipeline, and produced the matched CPU baselines. [#62](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62) · [#64](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/64) · [#66](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66) · [#68](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/68)
+- **Pranav Panicker** built the pinned Freeway smoke runner and documented the offline reproducibility gate. [#37](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/37) · [#41](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/41)
+- **Akash Wudali** built verified decision replay and token-pressure comparisons. [#54](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54)
+
+## Citation and licensing
+
+Suggested citation: Sarkar, S. R., Panicker, P., and Wudali, A. (2026). *Reasoning Effort in Dynamic Environments*. Course project repository, revision `781ef3883511`. [Pinned repository revision](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/commit/781ef388351133aa779f067b7454be7c5b34d6e5)
+
+The audited revision has no repository-level license file. Freeway comes from [RealtimeGym](https://github.com/SALT-NLP/RealtimeGym/tree/3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b).
