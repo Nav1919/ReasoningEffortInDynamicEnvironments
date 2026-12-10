@@ -36,7 +36,7 @@ python replay_freeway.py evidence/freeway_20261008/live_01_seed0_tick2.json.gz
 python -m unittest test_model_freeway.py test_freeway_study.py test_reproducibility.py
 ```
 
-Run every offline check with `python -m unittest discover -v`.
+Run all maintained offline suites with the [verification command](docs/testing.md#run-every-offline-suite).
 The tests replay all 15 saved games, rebuild the result tables, check saved-file
 checksums, and reject damaged game records. See [testing](docs/testing.md).
 See the [October 30 merged-baseline reproducibility gate](docs/weekend/reproducibility.md)
