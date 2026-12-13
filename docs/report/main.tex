@@ -142,6 +142,8 @@ We compare \thinkearly{} with \thinknow{}: per-turn conditions that think about 
 
 We wrote three versions of the warning: A lists the default rule's moves and which car causes each crash; B is a one-line warning; C is A plus, for each coming turn, the lanes that will be blocked. We chose among them on 20 trap boards from the development seeds only, then froze the choice. The final grid crosses 9 conditions with 2 speeds (1{,}000 and 250 tokens per turn) and budgets of 1{,}000 and 2{,}000 tokens. It runs on 100 saved trap states (10 turns each, spread evenly over the 12 held-out games) and on the 12 full games (up to 100 turns each), for 2{,}016 runs in total.
 
+\paragraph{Paired game resampling.} For each setting we matched \thinkearly{} and \thinknow{} by difficulty and environment seed. We drew 20{,}000 bootstrap samples with replacement, taking six Easy and six Hard game pairs per draw. Each draw kept both policies' outcomes together. We report pointwise 95\% percentile intervals for the mean paired differences. In a separate check on saved trap states, we averaged paired snapshot differences within each source game before resampling games. That estimate gives each source game equal weight.
+
 \subsection{Study 4: which part of \thinkearly{} matters?}
 \label{sec:ablation}
 
@@ -230,18 +232,41 @@ Fast & 2k & 6/12 $\rightarrow$ 7/12 & 6.8 $\rightarrow$ 5.8 & $-1.1$ [$-2.5$, 0.
 
 \paragraph{Every condition.} Of the conditions that use the model, only \thinkearly{} beat the model-free default rule, which crosses the 6 Easy games and none of the Hard ones (Table~\ref{tab:grid-live}). Full thinking tied the default rule (6 of 12 at both speeds), because its answers took so long that the default rule played almost every turn. The one-turn budget and no thinking crossed no games at the fast speed and crashed about 53 times per game. The exhaustive code search crossed all 12 games without a crash.
 
+\subsubsection{Robustness and Computational Efficiency}
+\label{sec:game-robustness}
+
+\begin{table}[t]
+\centering
+\caption{Mean paired difference (\thinkearly{} minus \thinknow{}) and pointwise 95\% bootstrap interval, from 12 full-game pairs per setting. Crossings are in percentage points (pp). Other metrics are per game.}
+\label{tab:game-robustness}
+\resizebox{\linewidth}{!}{\input{paired_games.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_game_efficiency.pdf}
+\caption{Mean backend inference requests and generated tokens per game. Whiskers show 95\% percentile intervals from the same paired game draws. A decision job can make multiple requests, including a force-close request.}
+\label{fig:game-efficiency}
+\end{figure}
+
+\thinkearly{} used fewer generated tokens and backend requests in every tested setting. At medium speed with a 1{,}000-token budget, requests fell from 183.7 to 3.2 per game and generated tokens fell from 92{,}047 to 1{,}912, while crossings rose from 2/12 to 11/12. The appendix counts decision jobs, which averaged 91.8 and 1.6 per game in that setting. The paired crossing and crash intervals excluded zero in the first three settings in Table~\ref{tab:game-robustness}. In the game-weighted snapshot check, the crash intervals also excluded zero in those three settings. The 100 snapshots came from 12 source games.
+
+At fast speed with a 2{,}000-token budget, the scheduler reserves eight turns for generation and requires more than nine turns of warning. In the six Hard games, the forecaster logged 557 turns with a predicted trap. Only 14 cleared that threshold, all in H4 and H7. Four Hard games submitted no reasoning jobs, and only H7 crossed. The overall difference was one additional crossing (7/12 versus 6/12), with a paired interval of 0 to 25 percentage points. The code-search reference crossed 12/12 without a crash or a model call. It can evaluate six-turn action sequences directly against the simulator and avoid the token-clock delay that limits the reasoning agent.
+
+\paragraph{Limits of the estimates.} The intervals describe variability across the 12 recorded starts at their fixed Easy/Hard mix. They are pointwise and descriptive, with no correction across settings or outcomes. They do not capture model-sampling variability, and the same starts appear in all four settings. The fast 2k result supports compute savings in these games, with weaker evidence of a crossing or crash benefit.
+
 \subsection{What makes \thinkearly{} work: the trigger}
 \label{sec:res-ablation}
 
 \begin{table}[t]
 \centering
 \small
-\caption{Ablating \thinkearly{} on the 12 full held-out games (medium speed, $B{=}1{,}000$, prompt C), all four arms run together in one session. ``Model calls'' counts requests to the model per game.}
+\caption{Ablating \thinkearly{} on the 12 full held-out games (medium speed, $B{=}1{,}000$, prompt C), all four arms run together in one session. ``Jobs'' counts submitted decision jobs per game.}
 \label{tab:ablation}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-Variant & Games crossed & Crashes per game & Tokens per game & Model calls per game\\
+Variant & Games crossed & Crashes per game & Tokens per game & Jobs per game\\
 \midrule
 \thinknow{} (fixed budget, every turn) & 1/12 & 22.67 & 93{,}642 & 93.4\\
 \thinkearly{} & \textbf{11/12} & \textbf{0.42} & 2{,}075 & 1.8\\
@@ -283,7 +308,7 @@ Results depended on how many advice words the actor saw per turn, but not in a s
 \subsection{Limitations}
 \label{sec:limits}
 
-(1) Twelve games per setting give wide intervals, and the ablation reuses the same 12 games, so a small effect of the forecast board cannot be ruled out. (2) At the fast speed with a 2{,}000-token budget a plan takes 8 turns, so traps are usually too close to plan for; both methods mostly play the default rule and tie. (3) Freeway's escapes are simple: the plans the model returned on Hard games were mostly short retreats (\texttt{D D D \dots}). Our setting therefore shows that scheduling matters, but cannot show whether richer plans would add more in a game where the right escape is harder to find. (4) Because the forecaster knows exactly where every car will be, the exhaustive code search crosses every game. In Freeway, the model's job is to plan in time, not to see the danger. (5) We used one model family and a logical clock rather than wall-clock time. (6) Seeds 2--7 were held out from all \thinkearly{} choices, but boards from those seeds appeared in the earlier observation-age analysis.
+(1) Twelve games per setting give wide intervals, and the ablation reuses the same 12 games, so a small effect of the forecast board cannot be ruled out. (2) At fast speed with a 2{,}000-token budget most trap warnings arrive too late to trigger a call. The methods crossed 7 versus 6 games, with an interval that includes zero (Section~\ref{sec:game-robustness}). (3) Freeway's escapes are simple: the plans the model returned on Hard games were mostly short retreats (\texttt{D D D \dots}). Our setting therefore shows that scheduling matters, but cannot show whether richer plans would add more in a game where the right escape is harder to find. (4) Because the forecaster knows exactly where every car will be, the exhaustive code search crosses every game. In Freeway, the model's job is to plan in time, not to see the danger. (5) We used one model family and a logical clock rather than wall-clock time. (6) Seeds 2--7 were held out from all \thinkearly{} choices, but boards from those seeds appeared in the earlier observation-age analysis.
 
 % =====================================================================
 \section{Changes to Goals}
@@ -347,6 +372,7 @@ Path & Contents\\
 \item \textbf{Unit and integration tests.} The repository has 275 offline tests with 80\% line coverage of the research code (Python 3.13; one smoke test that compares package versions between two command-line runs depends on the local environment). The 61 tests for \thinkearly{} check the game logic and the experiment code. Answers land on exactly the turn the token clock predicts, the default rule plays while an answer is pending, warnings appear only when a trap exists, and a crash clears the plan. Reruns and resumed runs give identical logs. Both ablation variants trigger and time their plans exactly like \thinkearly{}, and \thinkearly{}'s prompt is byte-identical to the main study's. The summary and figure scripts give the right numbers on small hand-made logs. Its core modules have 93--100\% coverage. No test needs a GPU or a model download.
 \item \textbf{Checks before spending compute.} Every study first ran end to end with a fake model, then with a short real-model pilot on development seeds. The ablation's GPU script runs the offline tests on the GPU machine and stops before any model call if they fail.
 \item \textbf{Held-out evaluation and controls.} Prompt and setting choices were made on development seeds only. The selectors were frozen on validation boards before a single test run. The paused and fast-plus-delay controls separate answer quality from timing; the random-fix control tests whether the diagnosis matters; the ablation re-runs the baselines in the same session as the variants.
+\item \textbf{Statistical validation.} The offline audit checked all 2{,}016 finished cases for unique IDs, complete pairings, and agreement between case scores and turn logs. The full-game analysis resampled 12 matched game IDs per setting.
 \item \textbf{Reproducibility.} All 2{,}016 main runs and all 48 ablation runs finished with no failures. Each run records its full configuration, and the ablation records the exact code version (with a clean checkout), model, vLLM 0.34.0, torch version and GPU. Saved replays are re-simulated from their logged moves and compared turn by turn, published evidence is checked against stored checksums, and deliberately corrupted records must fail replay. Every result figure is rebuilt from saved logs by a script.
 \end{itemize}
 
@@ -548,12 +574,12 @@ A fix (for example a worked example added to the prompt) is tested on the same b
 \begin{table}[h]
 \centering
 \small
-\caption{Every condition in the main study, 12 full held-out games each. ``Calls'' counts model requests per game; ``Height'' is the mean highest lane reached.}
+\caption{Every condition in the main study, 12 full held-out games each. ``Jobs'' counts submitted decision jobs per game. A job can issue more than one backend inference request. ``Height'' is the mean highest lane reached.}
 \label{tab:grid-live}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
-Condition & Budget & Speed & Crossed & Crashes/game & Tokens/game & Calls/game & Height\\
+Condition & Budget & Speed & Crossed & Crashes/game & Tokens/game & Jobs/game & Height\\
 \midrule
 Code search (reference) & -- & both & 12/12 & 0.0 & 0 & 0 & 9.00\\
 Default rule (reference) & -- & both & 6/12 & 6.2 & 0 & 0 & 7.33\\
@@ -615,7 +641,7 @@ No thinking & -- & medium / fast & $-1.67$ / $-1.65$ & 4.42 / 4.40\\
 \begin{table}[h]
 \centering
 \small
-\caption{The ablation game by game. Each cell shows \checkmark{} if the game was crossed, then the number of crashes, then model calls in parentheses. On the Easy games (E), \thinkearly{} and its no-forecast variant never called the model.}
+\caption{The ablation game by game. Each cell shows \checkmark{} if the game was crossed, then the number of crashes, then decision jobs in parentheses. On the Easy games (E), \thinkearly{} and its no-forecast variant submitted no jobs.}
 \label{tab:ablation-games}
 \begin{tabular}{lcccc}
 \toprule

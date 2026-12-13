@@ -16,6 +16,7 @@ Usage:
   python -m anticipate.analysis.summarize_final --results final.jsonl --out anticipate/results/final
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -92,8 +93,27 @@ def summarize(frame, seed=0):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", required=True, type=Path)
-    parser.add_argument("--out", default=Path("anticipate/results/final"), type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--game-robustness", action="store_true",
+                        help="audit the archival grid and write supplemental results to a new directory")
     args = parser.parse_args()
+    if args.game_robustness:
+        from anticipate.analysis.game_robustness import analyze, latex_table, load_audited
+
+        if args.out is None:
+            parser.error("--game-robustness needs an explicit new --out directory")
+        result = analyze(load_audited(args.results))
+        with args.results.open("rb") as source:
+            result["input_sha256"] = hashlib.file_digest(source, "sha256").hexdigest()
+        args.out.mkdir(parents=True, exist_ok=False)
+        (args.out / "game_robustness.json").write_text(
+            json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        (args.out / "paired_games.tex").write_text(latex_table(result), encoding="utf-8", newline="\n")
+        print(f"Audited {result['audit']['records']} cases; wrote paired game estimates to {args.out}")
+        return
+    if args.out is None:
+        args.out = Path("anticipate/results/final")
     args.out.mkdir(parents=True, exist_ok=True)
     frame = load(args.results)
     frame.to_csv(args.out / "final_cases.csv", index=False)
