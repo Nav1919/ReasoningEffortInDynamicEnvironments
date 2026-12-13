@@ -1,5 +1,9 @@
 # Final Report
 
+The finished report is [docs/report/main.pdf](report/main.pdf); its LaTeX source and
+figures are in [docs/report/](report/) and compile as-is on Overleaf. The outline below
+is the working plan we used while writing it.
+
 Use this page to coordinate the final written report. Add official report requirements if provided by the course; the sections below are a working outline, not an invented rubric.
 
 ## Working outline
