@@ -2,6 +2,8 @@
 
 Pilot (dev seeds 0-1): python -m anticipate.run_experiment --pilot --fake --variant A
 Final (test seeds 2-7): python -m anticipate.run_experiment --final --model-url URL --variant A
+Ablation (12 live test games, speed 1000, B=1000):
+  python -m anticipate.run_experiment --ablation --model-url URL --variant C
 Add --count to print the case count and a token upper bound without running.
 Offline checks: python -m unittest -v anticipate.tests.test_experiment
 """
@@ -19,7 +21,9 @@ from pathlib import Path
 
 from age_study.collect_calls import DELIB_MAX_TOKENS, MODEL, TEMPERATURE, TOP_P
 from anticipate.check_forecast import load_snapshots
-from anticipate.conditions import BUDGETED, MODEL_SEED, PER_TURN, REFERENCES, VARIANTS, Condition, FakeModel, VLLMModel
+from anticipate.conditions import (
+    ABLATIONS, BUDGETED, MODEL_SEED, PER_TURN, REFERENCES, VARIANTS, Condition, FakeModel, VLLMModel,
+)
 from anticipate.play import play, score
 from anticipate.reflex import reflex_path
 
@@ -33,6 +37,10 @@ PILOT_FROZEN, FINAL_FROZEN = 12, 100
 PILOT_LIVE_TURNS, FINAL_LIVE_TURNS = 20, 100
 SELECT_SEED = 473
 MODES = ("live", "frozen")  # live first: the longest cases start earliest
+# Ablation of Think Earlier: Think Now (fixed_budget), Think Earlier, and the
+# two ablations, re-run together on the final study's 12 live games.
+ABLATION_ARMS = ("fixed_budget", "anticipatory", *ABLATIONS)
+ABLATION_SPEED, ABLATION_B = 1000, 1000
 
 
 def hazard_snapshots(seeds, limit):
@@ -68,7 +76,9 @@ def cases(*, final, backend, variants):
     conditions = [Condition(name) for name in REFERENCES]
     for variant in variants:
         conditions.extend(Condition(name, variant=variant) for name in PER_TURN if name not in BUDGETED)
-        conditions.extend(Condition(name, B, variant) for name, B in product(BUDGETED, budgets))
+        # The completed study's budgeted arms; the ablation arms have their own stage.
+        conditions.extend(Condition(name, B, variant)
+                          for name, B in product(("fixed_budget", "anticipatory"), budgets))
     for mode, condition, speed in product(MODES, conditions, speeds):
         for start, digest in starts[mode]:
             config = dict(
@@ -81,6 +91,25 @@ def cases(*, final, backend, variants):
             )
             if mode == "frozen":
                 config["snapshot_sha256"] = digest
+            yield config, condition, start
+
+
+def ablation_cases(*, backend, variant, arms=ABLATION_ARMS):
+    """The 12 final live games (E/H x seeds 2-7) at one speed and budget, per arm."""
+    unknown = set(arms) - set(ABLATION_ARMS)
+    if unknown:
+        raise ValueError(f"Not an ablation arm: {sorted(unknown)}")
+    for name in arms:
+        condition = Condition(name, ABLATION_B, variant)
+        for difficulty, seed in product(DIFFICULTIES, FINAL_SEEDS):
+            start = dict(difficulty=difficulty, seed=seed)
+            config = dict(
+                schema=SCHEMA, backend=backend, difficulty=difficulty, seed=seed,
+                snapshot=None, mode="live", prefix="",
+                condition=name, B=condition.budget(ABLATION_SPEED), variant=variant,
+                speed=ABLATION_SPEED, max_turns=FINAL_LIVE_TURNS, model=MODEL,
+                model_seed=MODEL_SEED, temperature=TEMPERATURE, top_p=TOP_P,
+            )
             yield config, condition, start
 
 
@@ -231,6 +260,7 @@ def main():
     stages = parser.add_mutually_exclusive_group(required=True)
     stages.add_argument("--pilot", action="store_true")
     stages.add_argument("--final", action="store_true")
+    stages.add_argument("--ablation", action="store_true")
     backends = parser.add_mutually_exclusive_group()
     backends.add_argument("--fake", action="store_true")
     backends.add_argument("--model-url")
@@ -239,12 +269,17 @@ def main():
     parser.add_argument("--max-hours", type=float, default=3.0)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--count", action="store_true", help="print case count and token bound, then exit")
+    parser.add_argument("--arms", nargs="+", choices=ABLATION_ARMS, default=list(ABLATION_ARMS),
+                        help="ablation stage only: which arms to run")
     args = parser.parse_args()
     if args.workers < 1 or args.max_hours <= 0:
         parser.error("--workers and --max-hours must be positive")
-    stage = "final" if args.final else "pilot"
+    stage = "final" if args.final else "ablation" if args.ablation else "pilot"
     backend = "fake" if args.fake else "vllm"
-    grid = list(cases(final=args.final, backend=backend, variants=[args.variant]))
+    if args.ablation:
+        grid = list(ablation_cases(backend=backend, variant=args.variant, arms=args.arms))
+    else:
+        grid = list(cases(final=args.final, backend=backend, variants=[args.variant]))
     if args.count:
         llm = [c for c, _, _ in grid if c["condition"] not in REFERENCES]
         print(f"Cases: {len(grid)} ({len(llm)} use the model); frozen states: "
