@@ -58,3 +58,40 @@ synthetic model text. It rejects damaged evidence, retains partial/failed episod
 checks exact saved prompts and revealed reasoning, and exercises pygame input and
 rendering through dummy SDL drivers. See the [replay guide](../decision_model_experiments/replay.md)
 and [actual validation record](../decision_model_experiments/replay-handoff.md).
+
+
+## Think Earlier and its analysis code
+
+```sh
+python -m unittest anticipate.tests.test_forecast anticipate.tests.test_reflex \
+  anticipate.tests.test_planner anticipate.tests.test_experiment \
+  anticipate.tests.test_ablation anticipate.tests.test_analysis anticipate.tests.test_fidelity_and_cli -v
+```
+
+These 61 tests need no GPU and no model download. They check that the forecaster
+matches the simulator car by car, that the default rule replays exactly and every
+detected trap really crashes all three moves, that answers land on the turn the
+token clock predicts, that plans override the default rule and are cleared by a
+crash, that reruns and resumes give identical logs, that the ablation conditions
+trigger and time their plans exactly like Think Earlier, that Think Earlier's
+prompt is byte-identical to the one used in the final study, and that the
+summary scripts produce the right counts, CSVs and figures from small hand-made
+logs.
+
+## Coverage
+
+```sh
+python -m pip install coverage
+COVERAGE_FILE=/tmp/.coverage python -m coverage run -m unittest \
+  $(ls tests/test_*.py anticipate/tests/test_*.py dtf/tests/test_*.py age_study/tests/test_*.py test_*.py | sed 's#/#.#g; s#\.py$##')
+COVERAGE_FILE=/tmp/.coverage python -m coverage report --omit='*/tests/*,test_*.py'
+```
+
+On December 13, with Python 3.13, this ran 275 tests with 80% line coverage of
+the research code (the `anticipate` package alone: 74%; its core modules
+`forecast`, `planner`, `play`, `reflex`, `run_experiment` and the analysis scripts:
+93-100%). Not covered by tests: `visualize.py` and `motivation_deadline.py`
+(plotting scripts that read the full age-study data) and parts of the command-line
+checkers. One smoke test, `tests.test_freeway_smoke`, compares package versions
+recorded by two command-line runs and fails when the shell's `python` and the test
+interpreter come from different environments.

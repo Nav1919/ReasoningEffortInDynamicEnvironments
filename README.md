@@ -1,9 +1,25 @@
 # Reasoning Effort in Dynamic Environments
 
 An LLM can improve a decision by thinking longer, but its observation can become
-stale while the world changes. We investigate when an agent should act, think
-longer, or look again. Current work is a preliminary Freeway pilot, not an
-implemented freshness-aware controller or a validated routing benchmark.
+stale while the world changes. We study this in Freeway (RealtimeGym), where a
+player crosses moving traffic and every token the model generates costs game time.
+
+**Main finding.** *When* the model reasons matters more than *how much*. Asking
+Qwen3-8B to think about every turn crossed 2 of 12 held-out games; calling it only
+when a code forecaster sees a trap coming (Think Earlier) crossed 11 of 12 with
+about 98% fewer crashes and tokens. An ablation shows the hazard trigger is what
+matters: without it, 6 of 12; without the forecast board in the prompt, still 11 of 12.
+
+## Project at a glance
+
+| Study | Question | Folder | Write-up |
+|---|---|---|---|
+| Evaluation suite and pilot | Can we measure play reproducibly? | root scripts, `evidence/` | [timing study](docs/freeway_timing_study.md) |
+| Observation-age study | When does thinking beat answering fast? | `age_study/` | [plan and results](age_study/PLAN.md) |
+| Diagnose-Then-Fix | Which reasoning stage fails? | `dtf/` | [diagnosis](docs/freeway_diagnosis.md) |
+| Think Earlier and ablations | Does timing the reasoning help, and which part? | `anticipate/` | [Think Earlier guide](docs/anticipate.md) |
+| Actor-advisor | Can a fast actor use streamed advice? | `decision_model_experiments/` (`train_efficient_reasoning/` on `main`) | [replay guide](decision_model_experiments/replay.md) |
+| Final report | All of the above | `docs/` | [final report](docs/final-report.md) |
 
 ## Install
 
@@ -266,6 +282,17 @@ speeds 1,000 and 250, frozen (10 turns) and live (up to 100 turns) modes.
 `--count` prints the case count and a generated-token upper bound (~28M).
 On the pod: `bash anticipate/run_all.sh HTTPS_REPO BRANCH RUN_DIR MAX_HOURS VARIANT`
 with `GITHUB_TOKEN` exported; it publishes results and never stops the pod.
+
+The ablation stage re-runs Think Now, Think Earlier and two variants of Think
+Earlier (current board instead of forecast board; periodic instead of trap-triggered
+planning) on the 12 held-out games at speed 1,000 and B=1,000:
+`python -m anticipate.run_experiment --ablation --model-url URL --variant C`
+(`--count` prints 48 cases). On a pod, `bash anticipate/pod/ablation_run.sh` runs the
+offline tests, writes a manifest, runs the 48 cases and summarizes them;
+`python -m anticipate.analysis.summarize_ablation` writes per-game and per-arm CSVs
+and the figure, and `python -m anticipate.analysis.scripted_retreat` runs a no-model
+control. Results from the December 13 run are in `anticipate/results/ablation/`.
+See [the Think Earlier guide](docs/anticipate.md) for the full walk-through.
 
 After the run, `python -m anticipate.analysis.summarize_final --results final.jsonl`
 writes per-condition summaries with 95% bootstrap intervals and paired

@@ -20,7 +20,9 @@ BUDGETED = ("fixed_budget", "anticipatory")
 
 def load(path):
     rows = []
-    for line in open(path):
+    with open(path) as stream:
+        lines = stream.readlines()
+    for line in lines:
         try:
             record = json.loads(line)
         except json.JSONDecodeError:
