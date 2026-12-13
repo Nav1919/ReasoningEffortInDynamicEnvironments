@@ -1,0 +1,643 @@
+% =====================================================================
+%  Think Earlier, Not Longer -- CMSC473 final report (ICLR style)
+%
+%  Overleaf: upload this file plus the figures/ folder.
+%  It compiles as-is with pdfLaTeX. To use the official ICLR template,
+%  upload iclr20XX_conference.sty/.bst, delete the "ICLR-like layout"
+%  block below, and uncomment \usepackage{iclr20XX_conference}.
+% =====================================================================
+\documentclass[10pt]{article}
+
+% ---- ICLR-like layout (remove if you load the official .sty) --------
+\usepackage[letterpaper,top=1in,bottom=1in,left=1.5in,right=1.5in]{geometry}
+\usepackage{times}
+% \usepackage{iclr2026_conference}   % official style, if uploaded
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{fancyvrb}
+\graphicspath{{figures/}}
+\setlist{itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\thinknow}{\textsc{Think Now}}
+\newcommand{\thinkearly}{\textsc{Think Earlier}}
+\newcommand{\q}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip\noindent\ignorespaces}
+
+\title{\Large\bfseries Think Earlier, Not Longer: When a Language Model\\ Reasons Matters More Than How Much\\ in Real-Time Environments}
+\author{Akash Wudali \quad Shohini Rhea Sarkar \quad Pranav Panicker\\
+University of Maryland, College Park\\
+\texttt{\small github.com/Nav1919/ReasoningEffortInDynamicEnvironments}}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Reasoning models are usually tested on problems that wait for them. In a real-time game the world keeps moving while the model thinks, so a good answer can arrive too late to use. We study this in Freeway, a road-crossing game from the Real-Time Reasoning Gym, with Qwen3-8B and a clock that turns every generated token into game time. Over the semester we ran four connected studies. (1) Thinking helped when the game was paused (+13\% lanes gained) but hurt once traffic kept moving ($-62$\%), and the model thought longest on exactly the boards that left it the least time. (2) A stage-by-stage diagnosis found that predicting where cars will be is the model's weakest skill. (3) We moved that prediction into code and used it to decide \emph{when} to ask the model anything. Our method, \thinkearly{}, lets a simple safe rule play most turns and calls the model only when a trap is predicted far enough ahead to plan around it. On 12 held-out games at the same thinking budget, it crossed 11 games against 2 for asking the model every turn, with 98\% fewer crashes and 98\% fewer tokens. (4) Ablations show where the gain comes from: removing the trap trigger drops \thinkearly{} to 6 of 12 games, while replacing the predicted board with the current one leaves it at 11 of 12. Under time pressure, the most useful decision about reasoning is when to start it.
+\end{abstract}
+
+% =====================================================================
+\section{Background and Motivation}
+\label{sec:background}
+
+Reasoning language models buy accuracy with time. They write out a long chain of thought before they answer, and on static benchmarks such as math problems, more thinking usually helps \citep{muennighoff2025s1,qwen3}. But many places where we want to use these models are not static. A driving assistant, a trading bot or a game-playing agent acts in a world that keeps changing while the model is still thinking. There, a correct answer that arrives late can be worse than a rough answer that arrives on time.
+
+We started the semester with a simple question: \emph{when does extra reasoning actually help an agent in a world that does not wait, and how should that reasoning be scheduled?} Our testbed is Freeway (Figure~\ref{fig:env}). A player starts at the bottom of a road with eight lanes of traffic and has to reach the top. Every turn it picks one of three moves: up (\texttt{U}), stay (\texttt{S}) or down (\texttt{D}). Freeway is small enough to simulate exactly, so we can check the true outcome of any move. It still captures the core problem: thinking can find the gap in traffic, but the gap may close before the answer arrives.
+
+\paragraph{What we found.} Our main finding is that, in real time, \emph{when} a model reasons matters more than \emph{how much} it reasons. We reached it in four steps, each prompted by the one before:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Thinking pays only when the world waits.} On 478 saved boards, thinking helped when the game was paused and hurt by 62\% once traffic moved. Worse, the model thought \emph{longest} on the boards that needed the fastest reaction (Sections~\ref{sec:age},~\ref{sec:res-age}).
+\item \textbf{The model's weak spot is forecasting.} Splitting each decision into reading, forecasting, deciding and timing showed that forecasting where cars will be is by far the weakest stage, and one prompt fix could not repair it (Sections~\ref{sec:dtf},~\ref{sec:res-dtf}).
+\item \textbf{Timing the reasoning wins.} \thinkearly{} hands forecasting to code and uses the forecast to decide when to call the model. At matched budgets it crossed 11 of 12 held-out games against 2 of 12, crashed 0.5 times per game instead of 22.3, and used 1{,}912 tokens per game instead of 92{,}047 (Sections~\ref{sec:anticipate},~\ref{sec:res-te}).
+\item \textbf{The trigger carries the gain.} Ablations remove one part of \thinkearly{} at a time. Without the trap trigger it crosses 6 of 12 games. Without the predicted board in the prompt it still crosses 11 of 12 (Sections~\ref{sec:ablation},~\ref{sec:res-ablation}).
+\end{enumerate}
+Alongside this line of work we built an evaluation suite with exact replay, and an actor--advisor agent that streams a reasoning model's advice to a fast model (Section~\ref{sec:advisor}).
+
+\subsection{Related work}
+
+\paragraph{Real-time reasoning.} \citet{wen2026realtime} define real-time reasoning as a problem and release the Real-Time Reasoning Gym (Freeway, Snake and Overcooked), which we build on. They compare \emph{reactive} agents, whose reasoning is capped so they answer quickly, with \emph{planning} agents, which think without a cap, and they propose AgileThinker, which runs one of each in parallel. \citet{schneider2026realtime} train a model to reason under time pressure with a curriculum that tightens the clock. Gaia2 \citep{froger2025are} tests general agents in environments that change on their own and finds that stronger reasoning often costs speed. These works make reasoning faster or run it in parallel. We ask a different question: given one model and a fixed thinking budget, \emph{when} should it start thinking?
+
+\paragraph{Thinking while acting.} Robotics faces the same problem with large policies. Real-time chunking plans the next actions while the current ones execute \citep{black2025rtc}, and ``reflex first, reflect later'' agents pair a rule-based reflex with a slower language model that checks it \citep{zheng2025reflex}. Language agents also reuse waiting time: sleep-time compute thinks about likely questions before they are asked \citep{lin2025sleeptime}, and IdleSpec drafts plans while a tool call runs \citep{choi2026idlespec}. \thinkearly{} shares the reflex-plus-planner shape, but its planner is a reasoning model whose call is triggered by a predicted hazard.
+
+\paragraph{Controlling reasoning effort.} Budget forcing cuts a model's thinking off at a set length, or extends it \citep{muennighoff2025s1}. Qwen3 has a switch that turns thinking on or off, and a thinking budget \citep{qwen3}. ThoughtTerminator stops reasoning early to avoid overthinking \citep{pu2025thoughtterminator}. All of these choose \emph{how many} tokens to spend. In real time the cost of a token also depends on \emph{when} it is spent. We use budget forcing only as the tool that enforces our budgets.
+
+\paragraph{Giving dynamics to code.} Language models are unreliable at simulating physics in their heads, and handing that part to a program helps. Mind's Eye runs a physics engine and passes its results to the model \citep{liu2023mindseye}. LLM+P hands planning problems to a classical planner \citep{liu2023llmp}. Code world models have a model write the game's rules as code, which a search algorithm then uses \citep{dainese2024cwm,lehrach2025cwmggp}. Our forecaster follows this idea. Our ablation adds a twist: in Freeway the forecast was most useful for deciding when to call the model, not as content inside the prompt.
+
+\paragraph{Fast and slow agents.} Dual-process agents pair a fast module with a slow, careful one, as in SwiftSage \citep{lin2023swiftsage} and the ``thinking, fast and slow'' framing \citep{kahneman2011thinking}. Both \thinkearly{} (safe rule plus model) and our actor--advisor agent follow this pattern.
+
+% =====================================================================
+\section{Methods and Accomplishments}
+\label{sec:methods}
+
+\subsection{Freeway under a token clock}
+\label{sec:setting}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_environment.png}
+\caption{Our setting. (a) The player starts at $y{=}0$ and must reach $y{=}9$; lanes 1--8 carry cars moving left or right. (b) Each turn the player moves first, then the cars move; a hit sends the player back to $y{=}0$. (c) An answer that takes $n$ tokens arrives $d=\lfloor n/r \rfloor$ turns after the board it was asked about. If the game is paused, the board is unchanged when the answer arrives. In the real-time setting the traffic has moved and a gap may have closed. While an answer is pending, the player follows a fixed default rule.}
+\label{fig:env}
+\end{figure}
+
+\paragraph{The game.} We use Freeway from the Real-Time Reasoning Gym at a pinned commit (\texttt{3d5b3ef}). The player starts at $y{=}0$ and wins by reaching $y{=}9$. Each turn the player moves first and then every car moves; if a car covers the player's position after it moves, the player is hit and sent back to $y{=}0$. A game ends after 100 turns. Game seeds come in an Easy (E) and a Hard (H) pool. Appendix~\ref{app:qa} shows exactly what the model sees on one board.
+
+\paragraph{Turning tokens into time.} To make ``the world moves while you think'' precise and repeatable, we use the token clock of the Real-Time Reasoning Gym. If the model writes $n$ tokens and the world advances once every $r$ tokens, the answer lands $d=\lfloor n/r \rfloor$ turns after the board it was asked about (Figure~\ref{fig:env}c). We test $r = 4{,}000$, $1{,}000$ and $250$ tokens per turn, which we call slow, medium and fast. For example, at medium speed a 2{,}000-token answer lands two turns late. A token clock removes GPU-speed noise, so every run can be replayed exactly. While an answer is pending the player does not freeze; it follows a \emph{default rule}: move up if that is safe on the visible board, otherwise stay if that is safe, otherwise move down.
+
+\paragraph{Models.} Our main experiments use Qwen3-8B \citep{qwen3}, served with vLLM on one A100 GPU (temperature 0.6, top-$p$ 0.95, fixed seeds), with thinking either on or off. We enforce a thinking budget by closing the thinking block when the budget runs out and asking for an answer right away \citep{muennighoff2025s1}. Early pilots and the CPU baselines used the smaller Qwen3-4B through Ollama.
+
+\paragraph{Train, validation and test splits.} Every choice we made (prompt wording, thresholds, budgets) was made on development seeds 0--1. The \thinkearly{} study is evaluated on seeds 2--7 of both pools: 12 held-out games. The observation-age study uses its own split of 478 saved boards (seeds 0--3 train, 4 validation, 5--7 test).
+
+\subsection{Evaluation suite, baselines and a first pilot}
+\label{sec:infra}
+
+We first built tools to measure play reliably. The suite fixes start states by seed and a saved prefix of moves. It copies the full game state, including hidden car timers and the random-number state, so it can test every possible move. It also stores each experiment's prompts, raw responses, timings and outcomes. A generator saved 500 distinct situations from five development starts and sorted them by what the right move is: safe to advance (161), better to wait (161), must retreat (160) and other dangerous cases (18), each with answers checked in the simulator. Four baselines anchor every comparison: \emph{always advance}, a \emph{greedy controller} that looks one step ahead, a \emph{quick} model (thinking off) and a \emph{deliberate} model (thinking on).
+
+An October pilot with Qwen3-4B already showed the problem. On 135 fixed questions with the game paused, the model's moves tracked the prompt's wording more than the traffic. A prompt that stressed progress raised safe forward moves from 0 of 15 to 9 of 15, but it also made the model press \texttt{U} in 10 of 15 dangerous situations. In live play, slowing the clock from 1 to 2 or 4 seconds per turn raised crossings from 0 of 5 games to 2 of 5, but the choices were still unreliable.
+
+\subsection{Study 1: when does thinking pay off?}
+\label{sec:age}
+
+We next measured when thinking helps. For each of 478 saved boards we asked Qwen3-8B once with thinking off (\emph{fast}) and once with thinking on (\emph{deliberate}). The model's input does not depend on the clock speed, so we could replay each answer under all three speeds and two \emph{observation ages}: a fresh board, or one that is already two turns old when the model sees it. Our score is lanes gained by a fixed horizon, with the same greedy play after the first move. Two controls separate answer quality from timing. In the \emph{paused} control the deliberate answer takes effect immediately. In the \emph{fast-plus-delay} control the fast answer is held back as long as the deliberate one would be.
+
+We also tried to learn when to think. We fit small decision trees (depth at most 3) that pick fast or deliberate from things the agent can see: difficulty, threats within two turns, expected delay, clock speed and observation age. We froze them on the validation boards and tested them once on the 178 test boards. Finally we tried an \emph{interrupt} policy that always starts thinking and forces an answer at the deadline. This tests whether we still need to choose up front when thinking can simply be cut off.
+
+\subsection{Study 2: where does the reasoning break?}
+\label{sec:dtf}
+
+To understand \emph{why} thinking underperformed, we split each decision into four stages and wrote a test, or \emph{probe}, for each. \emph{Reading}: where are the cars now? \emph{Forecasting}: where will they be? \emph{Deciding}: should I move or wait? \emph{Timing}: is my answer still safe when it lands? We also wrote a collision \emph{worksheet}, a fill-in-the-blanks reasoning format that we grade line by line against the simulator. On top of these probes we built a Diagnose-Then-Fix loop. A second model (DeepSeek) proposes one targeted fix for the weakest stage, such as a worked example. The loop keeps the fix only if it improves that stage by at least 0.05 \emph{and} the 90\% paired-bootstrap lower bound is above zero. A control picks a fix at random, without the diagnosis.
+
+\subsection{Study 3: \thinkearly{}}
+\label{sec:anticipate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_architecture.png}
+\caption{\thinkearly{}. Bottom: every turn, the player plays a cached planned move if there is one, and the default rule otherwise. Top: a code forecaster rolls the traffic 10 turns forward, finds the first turn on which every move crashes (the trap), and calls the model only if the trap is far enough away for the model to finish thinking before it arrives. The model is asked about the board the player will face when its answer lands. Blue boxes are code; the yellow box is the only part that uses the language model.}
+\label{fig:arch}
+\end{figure}
+
+Studies 1 and 2 pointed the same way. The model is bad at forecasting, which is easy for code, and its answers arrive late exactly when danger is close. So we moved forecasting into code and used it to decide when to think. \thinkearly{} (Figure~\ref{fig:arch}) has four parts:
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Forecaster.} Code rolls every car forward $K{=}10$ turns, including slow-car timers and cars that wrap around the edge, and marks which lanes are blocked on which turn.
+\item \textbf{Trap detector.} It plays the default rule against the forecast. The first turn on which \texttt{U}, \texttt{S} and \texttt{D} would all crash is the \emph{trap}.
+\item \textbf{Scheduler.} With budget $B$ at rate $r$, thinking takes $\lceil B/r \rceil$ turns. If the trap is more than $\lceil B/r \rceil + 1$ turns away, the agent calls the model now. The prompt shows the \emph{landing board}, meaning the board the player will face when the answer lands, a warning that names the trap, and a request for a short plan such as \texttt{Plan: U S S D}.
+\item \textbf{Plan cache.} The plan replaces the default rule on its turns. Moves for turns that have already passed are dropped, and a crash clears the plan.
+\end{enumerate}
+
+We compare \thinkearly{} with \thinknow{}: per-turn conditions that think about the \emph{current} board. The main one gives the model a fixed budget $B$ and asks again as soon as the previous answer lands. We also test a budget that fits inside one turn ($B = r-1$), full thinking (up to 8{,}192 tokens) and no thinking. To keep the comparison fair, \thinknow{} prompts carry the same trap warning whenever a trap is visible, and every condition plays the default rule while it waits. So the conditions differ only in \emph{when} the model thinks and \emph{which board} it thinks about. Two references use no model at all: the default rule alone, and an exhaustive 6-turn search over the simulator that counts a crash as $-10$.
+
+We wrote three versions of the warning: A lists the default rule's moves and which car causes each crash; B is a one-line warning; C is A plus, for each coming turn, the lanes that will be blocked. We chose among them on 20 trap boards from the development seeds only, then froze the choice. The final grid crosses 9 conditions with 2 speeds (1{,}000 and 250 tokens per turn) and budgets of 1{,}000 and 2{,}000 tokens. It runs on 100 saved trap states (10 turns each, spread evenly over the 12 held-out games) and on the 12 full games (up to 100 turns each), for 2{,}016 runs in total.
+
+\subsection{Study 4: which part of \thinkearly{} matters?}
+\label{sec:ablation}
+
+\thinkearly{} changes two things at once compared with \thinknow{}: \emph{when} the model is called, and \emph{which board} it is shown. To separate them we built two variants that each remove one part and keep everything else the same.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Without the forecast board.} Same trigger, lead time, plan length, start turn and cache, but the prompt shows the \emph{current} board. One added line tells the model that its first planned move will be played $\lceil B/r \rceil$ turns from now while the default rule keeps moving it. The model gets the same timing information but has to picture the future board itself.
+\item \textbf{Without the hazard trigger.} Same landing board and cache, but the agent asks for a 10-move plan whenever no plan is pending or cached, instead of only when a trap is coming.
+\end{itemize}
+Both variants use the same budget, force-close and answer length as \thinkearly{}, and a test checks that \thinkearly{}'s own prompt is unchanged byte for byte from the main study. We re-ran \thinknow{}, \thinkearly{} and both variants together, in one server session, on the 12 full games at $r{=}1{,}000$ and $B{=}1{,}000$ with prompt C: 48 runs. These games were already used in the main study, so we treat this comparison as exploratory and tuned nothing on it.
+
+\subsection{Side study: an actor--advisor agent}
+\label{sec:advisor}
+
+In parallel we tried a different way to keep reasoning from blocking action. We split the agent into an \emph{advisor} that thinks about the traffic and writes short advice, and a fast \emph{actor}, with thinking off, that reads the advice next to the live board and picks a move every turn. To create time pressure, the actor sees only $w$ new words of the advice per turn. For example, a 128-word piece of advice shown at $w{=}32$ words per turn takes 4 turns to reach the actor, so for 3 turns it acts on a fragment. Once the full advice has been shown, the advisor looks at the latest board and starts again. We ran Qwen3-8B as both advisor and actor on 5 maps at $w \in \{8,16,32,64,128,256\}$ (30 episodes). We also tried smaller fast actors (Liquid AI's d1-3B and Bespoke Labs' Nimble-9B), and rewriting the advisor's text to keep only the predictions and checks the actor needs.
+
+% =====================================================================
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Thinking helps only when the world waits}
+\label{sec:res-age}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_age_gain.png}
+\caption{Deliberate minus fast answers, in mean lanes gained by a fixed horizon, on 178 held-out boards. Thinking roughly breaks even when the world is slow (4{,}000 tokens per turn) and costs lanes when it is medium or fast, most of all on Easy boards, where the quick answer (\texttt{U}) is usually right.}
+\label{fig:age}
+\end{figure}
+
+With the game paused, thinking helped: 1.81 lanes against 1.60 for the quick answer (+13\%; 95\% CI of the difference [+0.08, +0.32]). Once traffic kept moving, always thinking scored 0.86 lanes against 2.26 for always answering fast ($-62$\%; CI [$-1.86$, $-0.95$]). A deliberate answer averaged about 3{,}300 tokens, which at the fast speed is a delay of 12.6 turns. Thinking beat the quick answer only at the slow speed with a fresh board (Figure~\ref{fig:age}).
+
+None of the learned selectors did better than always answering fast. The tree that knew the observation age differed by $-0.001$ lanes (CI [$-0.025$, $+0.025$]), and the age added nothing beyond the clock speed. Cutting the model off at the deadline was worse than answering fast ($-0.26$; CI [$-0.42$, $-0.10$]), even though an oracle that picks the best cut-off point for each board would gain $+0.55$. In other words, being able to interrupt the model does not remove the need to decide \emph{when} to think. A good stopping rule needs the same timing signal as a good starting rule.
+
+\subsection{The model thinks longest when it has the least time}
+\label{sec:res-deadline}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_motivation.png}
+\caption{(a) Median thinking tokens (bars show the 25th--75th percentile) against the number of turns the player can keep pressing \texttt{U} before it must do something else to keep the best 6-turn score. (b) Share of boards where a full-thinking answer lands by that deadline. 478 boards; this measures timing only, not whether the answer is right.}
+\label{fig:motivation}
+\end{figure}
+
+For each board we computed a deadline by exhaustive simulation: how many more turns the player can keep pressing \texttt{U} (the quick model's answer on every board) and still reach the best possible 6-turn score. Thinking length went \emph{down} as the deadline got further away (Spearman $\rho = -0.25$, $p \approx 2\times10^{-8}$). The median was 3{,}817 tokens on the 95 boards that needed an immediate dodge, against 2{,}668 on boards with six or more turns to spare (Figure~\ref{fig:motivation}). On the boards that needed an immediate dodge, a full-thinking answer arrived in time on 56\% of boards at the slow speed and on 0\% at the medium and fast speeds. The danger that makes the model think hard is the same danger that leaves it no time.
+
+\subsection{Forecasting is the weakest stage}
+\label{sec:res-dtf}
+
+With thinking off, Qwen3-8B answered \texttt{U} on all 178 test boards. That is the right move on 82\% of them, but on none of the 32 boards where \texttt{U} crashes. Thinking raised the right-move rate on those 32 boards to 56\%, and thinking with worked worksheet examples raised it to 91\% (95\% CI 78--100\%), at about 20 times the tokens. Worked examples \emph{without} thinking hurt (61\% overall against 82\%). On the worksheet the model placed cars exactly right only 5--27\% of the time.
+
+The four stage scores were 0.65 for reading, \textbf{0.12 for forecasting}, 0.83 for deciding and 0.62 for timing. In 40 of 40 comparisons, our code forecaster predicted future car positions better than the model. The Diagnose-Then-Fix loop went after the weakest reading sub-skill (counting cars) with a worked example. Counting accuracy rose from 0.15 to 0.28, but the reading stage as a whole improved by only +0.027 (CI [$\approx$0, 0.053]), under the keep threshold, so the loop rejected the fix. The random-fix control happened to pick the same fix. We report this as a negative result: one prompt fix does not repair the model's forecasting, which is why we moved forecasting into code.
+
+\subsection{\thinkearly{} beats \thinknow{}}
+\label{sec:res-te}
+
+\paragraph{Choosing the warning.} On the 20 development trap boards, prompt C escaped the trap on 14 of 20 boards at 1{,}000 tokens and 10 of 20 at 2{,}000, against at most 5 of 20 for A and B. A and B climbed higher on the boards they did escape but crashed far more often. Because a crash sends the player back to the start, we froze C. The model used its whole thinking budget on all 120 calls.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Full held-out games (12 per setting): \thinknow{} $\rightarrow$ \thinkearly{} at the same thinking budget. Crash differences are paired by game, with 95\% bootstrap intervals.}
+\label{tab:live}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Speed & Budget & Games crossed & Crashes per game & $\Delta$ crashes (95\% CI) & Tokens per game\\
+\midrule
+Medium & 1k & 2/12 $\rightarrow$ \textbf{11/12} & 22.3 $\rightarrow$ 0.5 & $-21.8$ [$-30.3$, $-14.5$] & 92{,}047 $\rightarrow$ 1{,}912\\
+Medium & 2k & 4/12 $\rightarrow$ \textbf{12/12} & 10.2 $\rightarrow$ 0.3 & $-9.8$ [$-14.0$, $-5.7$] & 77{,}321 $\rightarrow$ 1{,}944\\
+Fast & 1k & 4/12 $\rightarrow$ \textbf{10/12} & 10.1 $\rightarrow$ 2.5 & $-7.6$ [$-12.1$, $-3.3$] & 23{,}056 $\rightarrow$ 3{,}284\\
+Fast & 2k & 6/12 $\rightarrow$ 7/12 & 6.8 $\rightarrow$ 5.8 & $-1.1$ [$-2.5$, 0.0] & 20{,}680 $\rightarrow$ 2{,}394\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_live.png}
+\caption{The 12 full held-out games. (a) Share of games crossed and (b) crashes per game for \thinknow{} (grey) and \thinkearly{} (blue) at the same budget. Error bars are 95\% bootstrap intervals over games.}
+\label{fig:live}
+\end{figure}
+
+\paragraph{Full games.} \thinkearly{} crossed more games than \thinknow{} in all four settings and crashed less in three of them (Table~\ref{tab:live}, Figure~\ref{fig:live}). The biggest gap was at medium speed with a 1{,}000-token budget. There, every \thinknow{} answer lands one turn late and is about a board that no longer exists, so a stale move often walks the player into traffic. \thinkearly{} also used 7 to 48 times fewer tokens, because it calls the model only when a trap is coming and lets the default rule play the easy turns.
+
+\paragraph{Trap states.} On the 100 saved trap states, \thinkearly{} crashed less than \thinknow{} in three of four settings (paired differences of $-1.78$, $-0.47$ and $-0.34$ crashes per 10 turns, all with intervals below zero; Figure~\ref{fig:frozen} in Appendix~\ref{app:results}). Height gained was better or tied in every setting, and clearly better at medium speed with 1k tokens (+1.36 lanes, CI [+0.79, +1.92]).
+
+\paragraph{Every condition.} Of the conditions that use the model, only \thinkearly{} beat the model-free default rule, which crosses the 6 Easy games and none of the Hard ones (Table~\ref{tab:grid-live}). Full thinking tied the default rule (6 of 12 at both speeds), because its answers took so long that the default rule played almost every turn. The one-turn budget and no thinking crossed no games at the fast speed and crashed about 53 times per game. The exhaustive code search crossed all 12 games without a crash.
+
+\subsection{What makes \thinkearly{} work: the trigger}
+\label{sec:res-ablation}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Ablating \thinkearly{} on the 12 full held-out games (medium speed, $B{=}1{,}000$, prompt C), all four arms run together in one session. ``Model calls'' counts requests to the model per game.}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Variant & Games crossed & Crashes per game & Tokens per game & Model calls per game\\
+\midrule
+\thinknow{} (fixed budget, every turn) & 1/12 & 22.67 & 93{,}642 & 93.4\\
+\thinkearly{} & \textbf{11/12} & \textbf{0.42} & 2{,}075 & 1.8\\
+\quad without the forecast board & \textbf{11/12} & 0.58 & 1{,}954 & 1.8\\
+\quad without the hazard trigger & 6/12 & 8.42 & 14{,}720 & 12.3\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_ablation.png}
+\caption{Ablation on the 12 full held-out games: games crossed (left) and crashes per game (right). Removing the hazard trigger costs five games and raises crashes twentyfold; removing the forecast board from the prompt changes almost nothing.}
+\label{fig:ablation}
+\end{figure}
+
+The re-run reproduced the main result: \thinkearly{} crossed 11 of 12 games again and \thinknow{} crossed 1 (2 in the main study). The two variants then split cleanly (Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}).
+
+\textbf{The trigger is essential.} Asking for a plan whenever the cache was empty, instead of only when a trap was coming, crossed 6 of 12 games, crashed 8.4 times per game and used about seven times the tokens. It lost 6 games that \thinkearly{} won and won only 1 that \thinkearly{} lost. Calling the model more often made the agent worse. The likely reason is that each unneeded plan replaced the default rule on turns where that rule was already safe.
+
+\textbf{The forecast board is not.} Showing the current board instead of the predicted landing board crossed the same 11 games, lost the same one (H4) and crashed about as often (0.58 against 0.42 per game). The forecaster still matters, but as the \emph{trigger}: it decides when to call the model. Putting its prediction inside the prompt added little on top.
+
+The call counts show why timing dominates. On all 6 Easy games \thinkearly{} never called the model at all, because no trap appeared that the default rule could not handle. On the Hard games it called the model 1 to 3 times per game, except on H4, the one game it lost, where it called 13 times. \thinknow{} called the model on almost every turn (93 times per game), and each stale answer overrode the default rule, which on most turns would have been safe.
+
+\paragraph{The lesson.} \thinkearly{}'s gain comes from treating the model as an expensive specialist. A cheap, exact forecast decides whether the situation needs it, a safe rule handles everything else, and the model's thinking starts early enough to land in time. That is a scheduling result, and it held whether or not the prompt showed the forecast board.
+
+\subsection{Actor--advisor results}
+\label{sec:res-advisor}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_advisor_pressure.png}
+\caption{Qwen3-8B advisor with a Qwen3-8B actor (thinking off) on five maps, by new advice words shown to the actor per turn. Reward is $100-$turns for a crossing and 0 otherwise; the black line is the mean.}
+\label{fig:advisor}
+\end{figure}
+
+Results depended on how many advice words the actor saw per turn, but not in a straight line (Figure~\ref{fig:advisor}). At 64 words per turn, 3 of 5 maps were crossed (mean reward 38.6, 25.4 collisions per episode). At 8--32 words, 0 or 1 map was crossed, with 50--70 collisions. At 128--256 words, 3 of 5 were crossed again, but with lower mean reward (29.6--30.6). This matches our main finding from another angle: advice that arrives in scraps does not help, and waiting for all of it also costs time. Two single episodes point the same way. A Nimble-9B actor that never crossed within 100 turns on its own crossed in 13 turns with Qwen3-8B advice. And rewriting a rambling piece of advice to keep only the predictions and checks turned a 100-turn, 24-collision episode into a 14-turn crossing with no collisions. These single episodes motivate, but do not establish, training the advisor to write shorter, more useful advice.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+(1) Twelve games per setting give wide intervals, and the ablation reuses the same 12 games, so a small effect of the forecast board cannot be ruled out. (2) At the fast speed with a 2{,}000-token budget a plan takes 8 turns, so traps are usually too close to plan for; both methods mostly play the default rule and tie. (3) Freeway's escapes are simple: the plans the model returned on Hard games were mostly short retreats (\texttt{D D D \dots}). Our setting therefore shows that scheduling matters, but cannot show whether richer plans would add more in a game where the right escape is harder to find. (4) Because the forecaster knows exactly where every car will be, the exhaustive code search crosses every game. In Freeway, the model's job is to plan in time, not to see the danger. (5) We used one model family and a logical clock rather than wall-clock time. (6) Seeds 2--7 were held out from all \thinkearly{} choices, but boards from those seeds appeared in the earlier observation-age analysis.
+
+% =====================================================================
+\section{Changes to Goals}
+\label{sec:changes}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{From a reasoning router to reasoning timing.} Our proposal planned to train a router, first with supervised fine-tuning and then with reinforcement learning, that decides how much the model should think in each state. Study 1 showed that no selector built on visible features beat always answering fast on held-out boards, and Study 2 showed that the real bottleneck was making reasoning \emph{useful and on time}, not picking its amount. So we moved to \emph{when} to reason (\thinkearly{} and its ablation) and \emph{how} to deliver reasoning (actor--advisor). We did not train a router.
+\item \textbf{From several environments to one.} We planned to vary speed across several environments. Integration costs, and how much there was to learn in Freeway alone, led us to go deep on one game instead: three speeds, paused and live play, saved trap states and full games, and many agent designs. Snake and Overcooked remain future work.
+\item \textbf{Effort levels.} Qwen3 offers thinking on or off and token budgets, not graded effort levels, so we compared on/off and explicit budgets instead of three effort levels.
+\item \textbf{Diagnose-Then-Fix.} The automated loop ran end to end, but its one proposed fix did not pass the keep rule. It produced a diagnosis rather than a better agent, and we report it as a negative result.
+\item \textbf{Added: ablations.} After the main result we added the ablation study (Section~\ref{sec:ablation}) to find out which part of \thinkearly{} was responsible. It changed how we explain the method: the gain comes from the trigger, not from the prompt.
+\item \textbf{Advisor training.} We designed, but did not run, LoRA fine-tuning of the advisor with GRPO, with a reward of $2 + (100-T)/100$ for crossing in $T$ turns and $(y_{\max} + \bar{y})/18$ otherwise.
+\item \textbf{Comparisons we did not run.} We did not run AgileThinker or other published real-time agents on our exact setup (Appendix~\ref{app:qa} explains how they differ).
+\end{itemize}
+
+% =====================================================================
+\section{Project Structure}
+\label{sec:structure}
+
+The repository (\url{https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments}) is organized by study. The README opens with a one-table overview of the studies, and each module lists its commands. The complete \thinkearly{} code, the ablation, its raw results and this report are on the \texttt{ablation-anticipation} branch, which builds on \texttt{anticipatory-reasoning}.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{8.3cm}}
+\toprule
+Path & Contents\\
+\midrule
+\texttt{run\_model\_freeway.py}, \texttt{freeway\_study.py}, \texttt{freeway\_scenarios.py}, \texttt{evidence/} & Live runner, October pilot (paused and slower-clock studies), the 500-situation bank, saved evidence with checksums\\
+\texttt{age\_study/} & Study 1: snapshot builder, paired fast and deliberate calls, replay, selectors, CPU baselines, results and figures\\
+\texttt{dtf/} & Study 2: reading, forecasting, deciding and timing probes; the worksheet; the fix loop; the pod runner\\
+\texttt{anticipate/} & Studies 3--4: forecaster, default rule, planner and prompts, conditions, runner; \texttt{analysis/} (summaries, figures, the no-model control), \texttt{pod/} (GPU run scripts), \texttt{results/ablation/} (raw logs and manifest), \texttt{video/} (game replays)\\
+\texttt{decision\_model\_\allowbreak experiments/} & Actor, advisor, observer and generic-advice agents; the chunked-reveal runner; a replay debugger\\
+\texttt{train\_efficient\_\allowbreak reasoning/} (on \texttt{main}) & Frozen actor--advisor baselines, the time-pressure sweep, plots, a training scaffold\\
+\texttt{tests/}, \texttt{*/tests/}, \texttt{test\_*.py} & 275 offline unit and integration tests\\
+\texttt{docs/} & Study write-ups (including \texttt{anticipate.md}), setup and RunPod guides, the testing and coverage guide, the weekly tracker, and this report\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Deliverables}
+\label{sec:deliverables}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Evaluation suite} for Freeway: seeded start states, full-state copies, four baselines, a 500-situation bank with simulator-checked answers, and an evidence package with checksums.
+\item \textbf{Study 1, observation age} (\texttt{age\_study/}): 1{,}050 paired model calls on 478 boards, replay under 3 speeds and 2 ages, learned selectors, the interrupt analysis and figures.
+\item \textbf{Study 2, Diagnose-Then-Fix} (\texttt{dtf/}): four stage probes, the collision worksheet, the automated fixer with its keep rule and random control, and the full run's results.
+\item \textbf{Study 3, \thinkearly{}} (\texttt{anticipate/}): forecaster, default rule, scheduler, landing-board planner with three prompt versions, and a resumable runner for nine conditions under the token clock; 2{,}016 logged runs with per-turn records, summaries with bootstrap intervals and paired differences.
+\item \textbf{Study 4, ablation}: two new conditions, a one-command GPU script that runs the offline tests, records a manifest (code version, model, vLLM and torch versions, GPU) and runs the 48 cases; raw logs, per-game and per-arm tables and the figure; a no-model control script.
+\item \textbf{Actor--advisor framework} (\texttt{decision\_model\_experiments/}, \texttt{train\_efficient\_reasoning/}): agents, the chunked-reveal runner, a 30-episode time-pressure sweep, a replay debugger and a training scaffold.
+\item \textbf{Figures and videos}: every result figure regenerated by script from saved logs, a side-by-side game-replay video tool, and guides for making replay videos.
+\item \textbf{Documentation}: per-study write-ups, a Think Earlier guide (\texttt{docs/anticipate.md}), setup and RunPod guides, and a testing and coverage guide.
+\end{itemize}
+
+% =====================================================================
+\section{Testing and Validation}
+\label{sec:testing}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Does our simulator code match the game?} The forecaster matched the real simulator on 3{,}544 of 3{,}544 car updates. The default rule reproduced the exact height sequence on 478 of 478 saved boards, and at all 192 traps it detected, every move really does crash in the simulator. These checks also run as unit tests on a subset of boards.
+\item \textbf{Unit and integration tests.} The repository has 275 offline tests with 80\% line coverage of the research code (Python 3.13; one smoke test that compares package versions between two command-line runs depends on the local environment). The 61 tests for \thinkearly{} check the game logic and the experiment code. Answers land on exactly the turn the token clock predicts, the default rule plays while an answer is pending, warnings appear only when a trap exists, and a crash clears the plan. Reruns and resumed runs give identical logs. Both ablation variants trigger and time their plans exactly like \thinkearly{}, and \thinkearly{}'s prompt is byte-identical to the main study's. The summary and figure scripts give the right numbers on small hand-made logs. Its core modules have 93--100\% coverage. No test needs a GPU or a model download.
+\item \textbf{Checks before spending compute.} Every study first ran end to end with a fake model, then with a short real-model pilot on development seeds. The ablation's GPU script runs the offline tests on the GPU machine and stops before any model call if they fail.
+\item \textbf{Held-out evaluation and controls.} Prompt and setting choices were made on development seeds only. The selectors were frozen on validation boards before a single test run. The paused and fast-plus-delay controls separate answer quality from timing; the random-fix control tests whether the diagnosis matters; the ablation re-runs the baselines in the same session as the variants.
+\item \textbf{Reproducibility.} All 2{,}016 main runs and all 48 ablation runs finished with no failures. Each run records its full configuration, and the ablation records the exact code version (with a clean checkout), model, vLLM 0.34.0, torch version and GPU. Saved replays are re-simulated from their logged moves and compared turn by turn, published evidence is checked against stored checksums, and deliberately corrupted records must fail replay. Every result figure is rebuilt from saved logs by a script.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+
+In a real-time game, thinking is not free. Qwen3-8B thought longest exactly when it had the least time, and its answers then arrived too late to help. Choosing \emph{how much} to think from what the agent could see did not beat always answering fast. Changing \emph{when} the model thinks did. With a code forecaster deciding when to call the model and a safe rule playing the rest of the time, the same model with the same budget crossed 11 of 12 games instead of 2, crashed 98\% less and used 98\% fewer tokens. Our ablation shows that this gain comes from the trigger: calling the model only when a trap is coming, early enough for the answer to land. We expect this lesson to carry over beyond Freeway. When the world does not wait, an agent should treat its reasoning model as an expensive specialist, called at the right moment, and leave fast, exact work such as forecasting to code. Next steps are more games, environments where the right escape is harder to find, and a learned trigger.
+
+\paragraph{Author contributions.} P.P.\ built the environment, the evaluation suite and the baselines. S.R.S.\ ran the observation-age, diagnosis, \thinkearly{} and ablation studies. A.W.\ built the actor--advisor architecture and ran the time-pressure and prompt experiments.
+
+% =====================================================================
+\begin{thebibliography}{99}
+
+\bibitem[Black et~al.(2025)]{black2025rtc}
+Kevin Black, Manuel~Y. Galliker, and Sergey Levine.
+\newblock Real-time execution of action chunking flow policies.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025.
+
+\bibitem[Choi et~al.(2026)]{choi2026idlespec}
+Daewon Choi, Kyunghyun Park, Woomin Song, Saket Dingliwal, Sai~Muralidhar Jayanthi, Jinwoo Shin, and Aram Galstyan.
+\newblock {IdleSpec}: Exploiting idle time via speculative planning for {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2605.22154}, 2026.
+
+\bibitem[Dainese et~al.(2024)]{dainese2024cwm}
+Nicola Dainese, Matteo Merler, Minttu Alakuijala, and Pekka Marttinen.
+\newblock Generating code world models with large language models guided by {Monte Carlo} tree search.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem[Froger et~al.(2025)]{froger2025are}
+Romain Froger et~al. (Meta Superintelligence Labs).
+\newblock {ARE}: Scaling up agent environments and evaluations.
+\newblock \emph{arXiv preprint arXiv:2509.17158}, 2025.
+
+\bibitem[Kahneman(2011)]{kahneman2011thinking}
+Daniel Kahneman.
+\newblock \emph{Thinking, Fast and Slow}.
+\newblock Farrar, Straus and Giroux, 2011.
+
+\bibitem[Lehrach et~al.(2025)]{lehrach2025cwmggp}
+Wolfgang Lehrach, Daniel Hennes, et~al.
+\newblock Code world models for general game playing.
+\newblock \emph{arXiv preprint arXiv:2510.04542}, 2025.
+
+\bibitem[Lin et~al.(2023)]{lin2023swiftsage}
+Bill~Yuchen Lin, Yicheng Fu, Karina Yang, Faeze Brahman, Shiyu Huang, Chandra Bhagavatula, Prithviraj Ammanabrolu, Yejin Choi, and Xiang Ren.
+\newblock {SwiftSage}: A generative agent with fast and slow thinking for complex interactive tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+
+\bibitem[Lin et~al.(2025)]{lin2025sleeptime}
+Kevin Lin, Charlie Snell, Yu~Wang, Charles Packer, Sarah Wooders, Ion Stoica, and Joseph~E. Gonzalez.
+\newblock Sleep-time compute: Beyond inference scaling at test-time.
+\newblock \emph{arXiv preprint arXiv:2504.13171}, 2025.
+
+\bibitem[Liu et~al.(2023a)]{liu2023llmp}
+Bo~Liu, Yuqian Jiang, Xiaohan Zhang, Qiang Liu, Shiqi Zhang, Joydeep Biswas, and Peter Stone.
+\newblock {LLM+P}: Empowering large language models with optimal planning proficiency.
+\newblock \emph{arXiv preprint arXiv:2304.11477}, 2023.
+
+\bibitem[Liu et~al.(2023b)]{liu2023mindseye}
+Ruibo Liu, Jason Wei, Shixiang~Shane Gu, Te-Yen Wu, Soroush Vosoughi, Claire Cui, Denny Zhou, and Andrew~M. Dai.
+\newblock Mind's eye: Grounded language model reasoning through simulation.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem[Muennighoff et~al.(2025)]{muennighoff2025s1}
+Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang~Lisa Li, Li~Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Cand{\`e}s, and Tatsunori Hashimoto.
+\newblock s1: Simple test-time scaling.
+\newblock In \emph{Proceedings of EMNLP}, 2025.
+
+\bibitem[Pu et~al.(2025)]{pu2025thoughtterminator}
+Xiao Pu, Michael Saxon, Wenyue Hua, and William~Yang Wang.
+\newblock {ThoughtTerminator}: Benchmarking, calibrating, and mitigating overthinking in reasoning models.
+\newblock \emph{arXiv preprint arXiv:2504.13367}, 2025.
+
+\bibitem[Qwen Team(2025)]{qwen3}
+{Qwen Team} (An Yang et~al.).
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Schneider et~al.(2026)]{schneider2026realtime}
+Xavier Schneider, Benjamin Schneider, Sun Sun, Olga Vechtomova, and Victor Zhong.
+\newblock Learning to reason in real-time.
+\newblock \emph{arXiv preprint arXiv:2611.33513}, 2026.
+
+\bibitem[Wen et~al.(2026)]{wen2026realtime}
+Yule Wen, Yixin Ye, Yanzhe Zhang, Diyi Yang, and Hao Zhu.
+\newblock Real-time reasoning agents in evolving environments.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2026.
+
+\bibitem[Zheng et~al.(2025)]{zheng2025reflex}
+Yangqing Zheng, Shunqi Mao, Dingxin Zhang, and Weidong Cai.
+\newblock Reflex first, reflect later: Latency-aware embodied {LLM} agents for dynamic response.
+\newblock In \emph{CVPR Workshop on Embodied AI}, 2025.
+
+\end{thebibliography}
+
+% =====================================================================
+\clearpage
+\appendix
+
+\section{Wait, I have questions!}
+\label{app:qa}
+
+These are the questions we were asked during our presentation, plus the ones we would ask if we were reading this report cold.
+
+\q{What does the model actually see on one turn?}
+A text description of the board, in two forms that describe the same moment. Here is the drawing for one saved board (seed 1, turn 17). Row 9 is the goal at the top and row 0 is the start; \texttt{P} is the player, now in lane 1.
+\begin{Verbatim}[fontsize=\footnotesize,frame=single]
+.    .    .    .    .    .    .    .    .      <- y = 9 (goal)
+.    .    .    .    <2   x    .    .    .      <- y = 8
+.    .    .    .    <2   x    .    .    .      <- y = 7
+.    /3>  .    .    .    .    /3>  .    .      <- y = 6
+/2>  .    .    .    /2>  .    .    /2>  .      <- y = 5
+.    .    /3>  .    .    .    .    .    .      <- y = 4
+.    .    /3>  .    .    .    .    .    .      <- y = 3
+4>   .    .    .    .    .    .    .    .      <- y = 2
+4>   .    .    .    P    .    .    .    .      <- y = 1
+.    .    .    .    .    .    .    .    .      <- y = 0 (start)
+\end{Verbatim}
+\texttt{4>} is the front of a car moving right 4 columns per turn; \texttt{<2} moves left 2 columns per turn; \texttt{/3>} is a slow car that moves right one column every 3 turns; \texttt{x} marks the rest of a car's body. Next to the drawing, the model gets the same cars as a list, one entry per car: \texttt{[lane, front position, direction, speed, length]}, for example \texttt{[2, -48, "right", 48, 47]}. Positions are in twelfths of a column, so speed 48 means 4 columns per turn. The prompt also explains the rules, says what each field means and, in our \thinkearly{} prompts, adds the trap warning and asks for a plan.
+
+\q{How does the world move?}
+Every turn, in order: the player moves up, stays or moves down; then every car moves by its speed in its direction, wrapping around to the other side when it leaves the board. After the cars move, if a car's body covers the player's column in the player's lane, that is a crash and the player goes back to $y{=}0$. Reaching $y{=}9$ ends the game before the cars move. Traffic does not react to the player, so the future positions of every car can be computed exactly, which is what our forecaster does.
+
+\q{What were the ``128 tokens'' (or words) in the actor--advisor slides?}
+An example length of advice. Suppose the advisor writes 128 words. In a low-pressure setting the actor sees all 128 words before its next move. In a high-pressure setting the actor sees only 32 new words per turn, so the full advice takes 4 turns to arrive, and for the first 3 turns the actor acts on a fragment. The sweep varies this ``words per turn'' number from 8 to 256.
+
+\q{Why count time in tokens instead of seconds?}
+Seconds depend on the GPU, the server load and the network, so the same experiment would give different results on different days. Counting tokens makes every run exactly repeatable and makes ``thinking twice as long'' cost exactly twice as many turns. The Real-Time Reasoning Gym introduced this clock, and its authors checked that it tracks wall-clock time closely on a real API.
+
+\q{What do ``medium speed'' and ``$B = 1{,}000$'' mean in practice?}
+Medium speed is $r = 1{,}000$: the world moves one turn for every 1{,}000 tokens the model writes. $B$ is the thinking budget per call. With $B = 1{,}000$ at medium speed, an answer comes back one turn after the board it was asked about. With $B = 2{,}000$ at the fast speed ($r = 250$) it comes back 8 turns later.
+
+\q{What exactly is a ``trap''?}
+A future turn on which all three moves crash. The forecaster plays the default rule forward on the predicted traffic; if it reaches a turn where \texttt{U}, \texttt{S} and \texttt{D} all lead into a car, that turn is the trap. The point is that the escape has to start \emph{before} the trap: by the time the player is in it, no move is safe.
+
+\q{And the ``landing board''?}
+The board the player will actually be facing when the model's answer arrives. If the answer will land 1 turn from now, the forecaster projects the cars 1 turn forward and the player to wherever the default rule will have moved it, and that predicted board goes in the prompt.
+
+\q{Isn't \thinkearly{} just calling the model less often? Is that a fair comparison?}
+Yes, it calls the model less, and that is the point. Each call gets the same thinking budget in both methods, so neither one thinks harder per answer. What differs is when those answers arrive and whether they replace a rule that was already safe. The ablation shows that calling more often hurts: the variant that plans whenever its cache is empty makes about 7 times as many calls and crosses half as many games.
+
+\q{Why does \thinknow{} crash 22 times per game? Surely the model is not that bad.}
+Because every answer is one turn stale. The model answers correctly for the board it saw, but by the time that move is played the cars have moved, so a move that was safe can now walk into a car. And because \thinknow{} asks every turn, its stale answers replace the default rule almost every turn. With no thinking at all the model presses \texttt{U} every time and crashes about 53 times per game, so 22 is actually an improvement on the quick model, just a far smaller one than \thinkearly{}'s.
+
+\q{If the forecast board does not matter, is the forecaster useless?}
+No. The forecaster is what fires the trigger, and the trigger is the part that matters most. The ablation only removes the forecaster's prediction from the \emph{prompt}. Without the forecaster, the agent would not know when to call the model.
+
+\q{The code search crosses every game. Why use a language model at all?}
+In Freeway, an exact simulator plus search is enough, and we say so. We use Freeway because it lets us measure timing exactly; we are not claiming the model beats search here. The question we study is how to schedule a reasoning model when you do use one, which matters in settings where no exact simulator exists or where the goal is described in language. The scheduling lesson (cheap check first, call the model early, let a safe rule play otherwise) does not depend on Freeway.
+
+\q{What does the model actually do when it is called?}
+On Hard games it usually plans a short retreat, stepping down a lane or two to let a car pass, and then hands control back. It was called 1--3 times per Hard game and never on Easy games.
+
+\q{How is your actor--advisor setup different from AgileThinker?}
+They share the idea of pairing a slow thinker with a fast actor, but they differ in several ways. AgileThinker runs two language models in parallel: a planning model that thinks continuously, and a reactive model that, near the end of every step, reads the latest board plus the planner's partial reasoning and picks an action under its own token budget. In our setup the actor never thinks (thinking is off); it only reads the advisor's \emph{advice}, revealed at a fixed number of words per turn, which gives us one direct knob for time pressure. The advisor starts a new round only after its advice has been fully shown. We also tried very small actors (3B and 9B) and rewriting the advice to keep only what the actor needs. We did not run AgileThinker itself on our setup.
+
+\q{What is an ``observation age''?}
+How old the board is when the model first sees it. An age of 2 means the model is handed the board as it was two turns ago, as if the camera feed were lagging. We tested ages 0 and 2 in Study 1 to see whether a stale view changes when thinking is worth it. It did not add anything beyond the clock speed.
+
+\q{What is a ``saved trap state'', and why test those as well as full games?}
+A board from the middle of a held-out game where the default rule is about to walk into a trap. We saved 100 of them, spread evenly over the 12 games, and play 10 turns from each. They test exactly the hard moments, and with 100 of them the intervals are much tighter than with 12 games. Full games test the whole package, including the easy stretches.
+
+\q{What happens if the model's answer cannot be read?}
+The move is skipped and the default rule plays that turn, as if no answer had arrived. This was rare. In the main study 53 of 4{,}132 \thinknow{} answers and none of the 401 \thinkearly{} answers could not be parsed.
+
+\q{What happens to an answer that is still pending when the player crashes?}
+It is thrown away, because it was about a board that no longer exists. In the ablation this happened 280 times to \thinknow{} and never to \thinkearly{}.
+
+\q{What do ``bootstrap interval'' and ``paired difference'' mean in your tables?}
+For a paired difference we compare the two methods on the same game (or the same trap state), take the difference, and average over games. For the 95\% bootstrap interval we resample the games with replacement 2{,}000 times, recompute the average each time, and report the middle 95\% of those averages. If the interval does not include zero, the difference is unlikely to be luck from the particular games we drew.
+
+\q{Why does the forecaster look 10 turns ahead?}
+It has to see a trap before the model would finish thinking about it. The longest thinking delay we test is 8 turns (2{,}000 tokens at the fast speed), so 10 turns leaves room to spot a trap, start thinking and still land in time in most settings.
+
+\q{Why Qwen3-8B?}
+It is open, it has a switch to turn thinking on and off and supports thinking budgets, it fits on one A100, and it is strong enough to reason about the board when given time.
+
+\q{How is the thinking budget enforced?}
+We let the model think until it has used $B$ tokens. If it is still thinking, we close its thinking block ourselves and ask for the final answer in a second, short request. Both requests count toward the clock. In the prompt-selection pilot the model used its whole budget on all 120 calls.
+
+\q{Did you tune anything on the test games?}
+No. Prompt wording, thresholds and budgets were chosen on seeds 0--1, and the main study's 12 games are seeds 2--7. The ablation reused those 12 games because they are our only held-out full games, which is why we call it exploratory.
+
+\q{Why only 12 games?}
+Cost. A \thinknow{} game generates about 90{,}000 tokens, and the main study alone was 2{,}016 runs. Twelve games give wide intervals, so we report bootstrap intervals and paired differences, and we add 100 saved trap states per setting for a finer-grained comparison.
+
+\q{Why did prompt C win, even though A and B climbed higher?}
+C adds a per-turn list of blocked lanes, and with it the model played much more carefully. It escaped the trap far more often (14 of 20 against at most 5 of 20). A and B climbed higher when they survived, but in Freeway a single crash sends you back to the start, so surviving matters more.
+
+\q{What is the default rule, and why not just use it?}
+Up if safe, otherwise stay if safe, otherwise down, looking only at the next turn. It crosses all 6 Easy games and none of the Hard ones, because Hard games contain traps that a one-step rule walks into. That is the gap the model is called in to fill.
+
+\q{What did ``keep the fix only if it improves the stage'' mean in Diagnose-Then-Fix?}
+A fix (for example a worked example added to the prompt) is tested on the same boards before and after. It is kept only if the stage score rises by at least 0.05 and the lower end of a 90\% paired-bootstrap interval is above zero, so a lucky small gain does not count. The one fix proposed raised the score by 0.027, so it was rejected.
+
+\section{Additional results}
+\label{app:results}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Every condition in the main study, 12 full held-out games each. ``Calls'' counts model requests per game; ``Height'' is the mean highest lane reached.}
+\label{tab:grid-live}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Condition & Budget & Speed & Crossed & Crashes/game & Tokens/game & Calls/game & Height\\
+\midrule
+Code search (reference) & -- & both & 12/12 & 0.0 & 0 & 0 & 9.00\\
+Default rule (reference) & -- & both & 6/12 & 6.2 & 0 & 0 & 7.33\\
+\midrule
+\thinkearly{} & 1k & medium & 11/12 & 0.5 & 1{,}912 & 1.6 & 8.42\\
+\thinkearly{} & 2k & medium & 12/12 & 0.3 & 1{,}944 & 0.9 & 9.00\\
+\thinkearly{} & 1k & fast & 10/12 & 2.5 & 3{,}284 & 2.9 & 8.00\\
+\thinkearly{} & 2k & fast & 7/12 & 5.8 & 2{,}394 & 1.2 & 7.42\\
+\midrule
+\thinknow{}, fixed budget & 1k & medium & 2/12 & 22.3 & 92{,}047 & 91.8 & 4.67\\
+\thinknow{}, fixed budget & 2k & medium & 4/12 & 10.2 & 77{,}321 & 38.8 & 6.50\\
+\thinknow{}, fixed budget & 1k & fast & 4/12 & 10.1 & 23{,}056 & 23.0 & 6.33\\
+\thinknow{}, fixed budget & 2k & fast & 6/12 & 6.8 & 20{,}680 & 10.4 & 7.33\\
+Full thinking & $\le$8{,}192 & medium & 6/12 & 6.4 & 83{,}070 & 13.9 & 7.33\\
+Full thinking & $\le$8{,}192 & fast & 6/12 & 6.3 & 48{,}116 & 7.7 & 7.33\\
+One-turn budget & $r-1$ & medium & 3/12 & 38.1 & 80{,}874 & 82.1 & 5.33\\
+One-turn budget & $r-1$ & fast & 0/12 & 53.7 & 23{,}500 & 100.0 & 2.17\\
+No thinking & -- & both & 0/12 & 53.3 & 200 & 100.0 & 2.33\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Every condition on the 100 saved trap states (10 turns each): mean lanes gained and crashes per state.}
+\label{tab:grid-frozen}
+\begin{tabular}{llccc}
+\toprule
+Condition & Budget & Speed & Height gained & Crashes\\
+\midrule
+Code search (reference) & -- & both & 2.16 & 0.33\\
+Default rule (reference) & -- & both & 0.74 & 1.22\\
+\thinkearly{} & 1k / 2k & medium & 0.01 / $-0.09$ & 0.68 / 1.01\\
+\thinkearly{} & 1k / 2k & fast & 0.00 / 0.68 & 1.08 / 1.22\\
+\thinknow{}, fixed budget & 1k / 2k & medium & $-1.35$ / $-0.20$ & 2.46 / 1.48\\
+\thinknow{}, fixed budget & 1k / 2k & fast & 0.02 / 0.57 & 1.42 / 1.25\\
+Full thinking & $\le$8{,}192 & medium / fast & 0.21 / 0.74 & 1.35 / 1.22\\
+One-turn budget & $r-1$ & medium / fast & $-1.25$ / $-1.73$ & 3.84 / 4.45\\
+No thinking & -- & medium / fast & $-1.67$ / $-1.65$ & 4.42 / 4.40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_frozen.png}
+\caption{The 100 saved trap states, 10 turns each. (a) Crashes and (b) height gained for \thinknow{} and \thinkearly{}. Error bars are 95\% bootstrap intervals over states.}
+\label{fig:frozen}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_all_conditions.png}
+\caption{Share of the 12 full held-out games crossed by every condition at medium (1{,}000 tokens per turn) and fast (250) speed. The references use no model.}
+\label{fig:all}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\caption{The ablation game by game. Each cell shows \checkmark{} if the game was crossed, then the number of crashes, then model calls in parentheses. On the Easy games (E), \thinkearly{} and its no-forecast variant never called the model.}
+\label{tab:ablation-games}
+\begin{tabular}{lcccc}
+\toprule
+Game & \thinknow{} & \thinkearly{} & No forecast board & No hazard trigger\\
+\midrule
+E2 & \checkmark\ 5 (21) & \checkmark\ 0 (0) & \checkmark\ 0 (0) & 8 (16)\\
+E3 & 16 (100) & \checkmark\ 0 (0) & \checkmark\ 0 (0) & \checkmark\ 12 (14)\\
+E4 & 44 (100) & \checkmark\ 0 (0) & \checkmark\ 0 (0) & 15 (21)\\
+E5 & 16 (100) & \checkmark\ 0 (0) & \checkmark\ 0 (0) & 16 (17)\\
+E6 & 25 (100) & \checkmark\ 0 (0) & \checkmark\ 0 (0) & 25 (25)\\
+E7 & 16 (100) & \checkmark\ 0 (0) & \checkmark\ 0 (0) & \checkmark\ 8 (11)\\
+\midrule
+H2 & 50 (100) & \checkmark\ 0 (3) & \checkmark\ 0 (1) & \checkmark\ 2 (6)\\
+H3 & 16 (100) & \checkmark\ 0 (1) & \checkmark\ 1 (2) & 4 (13)\\
+H4 & 35 (100) & 4 (13) & 5 (14) & \checkmark\ 3 (5)\\
+H5 & 12 (100) & \checkmark\ 1 (2) & \checkmark\ 0 (1) & \checkmark\ 0 (2)\\
+H6 & 12 (100) & \checkmark\ 0 (1) & \checkmark\ 1 (2) & 6 (13)\\
+H7 & 25 (100) & \checkmark\ 0 (1) & \checkmark\ 0 (1) & \checkmark\ 2 (5)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducing the ablation.} On one A100, \texttt{bash anticipate/pod/ablation\_run.sh} runs the offline tests, writes the manifest and runs all 48 cases in about 25 minutes of generation; the whole run, including setup, cost about \$2.30. \texttt{python -m anticipate.analysis.summarize\_ablation} rebuilds Table~\ref{tab:ablation}, Table~\ref{tab:ablation-games} and Figure~\ref{fig:ablation} from the saved logs in \texttt{anticipate/results/ablation/}.
+
+\end{document}
