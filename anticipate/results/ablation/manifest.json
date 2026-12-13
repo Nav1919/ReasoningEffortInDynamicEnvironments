@@ -1,0 +1,64 @@
+{
+ "stage": "ablation",
+ "git_sha": "3c9f47ffd6146d5407e67ab9022d0d35b98140b5",
+ "git_dirty": false,
+ "arms": [
+  "fixed_budget",
+  "anticipatory",
+  "anticipatory_nowboard",
+  "anticipatory_periodic"
+ ],
+ "speed": 1000,
+ "B": 1000,
+ "variant": "C",
+ "seeds": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "difficulties": [
+  "E",
+  "H"
+ ],
+ "max_turns": 100,
+ "model": "Qwen/Qwen3-8B",
+ "served_models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "Qwen/Qwen3-8B",
+    "object": "model",
+    "created": 1797172263,
+    "owned_by": "vllm",
+    "root": "Qwen/Qwen3-8B",
+    "parent": null,
+    "max_model_len": 16384,
+    "permission": [
+     {
+      "id": "modelperm-a4b2c1e1ca154d57",
+      "object": "model_permission",
+      "created": 1797172263,
+      "allow_create_engine": false,
+      "allow_sampling": true,
+      "allow_logprobs": true,
+      "allow_search_indices": false,
+      "allow_view": true,
+      "allow_fine_tuning": false,
+      "organization": "*",
+      "group": null,
+      "is_blocking": false
+     }
+    ]
+   }
+  ]
+ },
+ "model_seed": 7,
+ "temperature": 0.6,
+ "top_p": 0.95,
+ "vllm": "0.34.0",
+ "torch": "2.14.0",
+ "gpu": "NVIDIA A100-SXM4-80GB, 595.112.07"
+}

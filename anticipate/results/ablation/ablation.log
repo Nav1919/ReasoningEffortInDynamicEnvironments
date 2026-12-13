@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.12/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.3)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Finished: 48 (resumed: 0); failed attempts: 0
+Condition        Frozen  Mean gain  Live  Goals  Goal turns  Max height  Crashes    Calls     Tokens
+anticipatory          0       0.00    12  11/12       17.00        8.50        5       42      24899
+anticipatory_nowboard      0       0.00    12  11/12       16.73        8.42        7       42      23442
+anticipatory_periodic      0       0.00    12   6/12       52.50        6.25      101      296     176642
+fixed_budget          0       0.00    12   1/12       21.00        4.33      272     2242    1123704
+                  arm             label  games  crossed  mean_crashes  mean_max_height  mean_turns_to_goal  mean_tokens  mean_calls  mean_llm_requests  paired_games  crossed_only_here  crossed_only_think_earlier  mean_crash_diff_vs_think_earlier
+         fixed_budget         Think Now     12        1         22.67             4.33               21.00        93642       186.8               93.4          12.0                0.0                        10.0                             22.25
+         anticipatory     Think Earlier     12       11          0.42             8.50               17.00         2075         3.5                1.8           NaN                NaN                         NaN                               NaN
+anticipatory_nowboard No forecast board     12       11          0.58             8.42               16.73         1954         3.5                1.8          12.0                0.0                         0.0                              0.17
+anticipatory_periodic No hazard trigger     12        6          8.42             6.25               52.50        14720        24.7               12.3          12.0                1.0                         6.0                              8.00
+48 finished cases over 12 games -> /workspace/freeway-ablation/summary

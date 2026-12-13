@@ -32,7 +32,9 @@ REFERENCE = "anticipatory"
 
 def load(path):
     rows = []
-    for line in open(path):
+    with open(path) as stream:
+        lines = stream.readlines()
+    for line in lines:
         try:
             record = json.loads(line)
         except json.JSONDecodeError:
@@ -80,17 +82,28 @@ def summarize(frame):
     return pd.DataFrame(out), games
 
 
+def add_scripted(summary, path):
+    """Append the no-model fixed-retreat control (scripted_retreat.py) as a reference row."""
+    live = pd.read_csv(path).query("mode == 'live'")
+    row = dict(arm="scripted_retreat", label="Fixed retreat\n(no model)", games=len(live),
+               crossed=int(live.crossed.sum()), mean_crashes=round(live.crashes.mean(), 2))
+    return pd.concat([summary, pd.DataFrame([row])], ignore_index=True)
+
+
 def plot(summary, path):
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8))
-    colors = ["#8a8a8a", "#2b6cb0", "#c05621", "#6b8e23"][:len(summary)]
+    palette = {"fixed_budget": "#8a8a8a", "anticipatory": "#2b6cb0", "anticipatory_nowboard": "#c05621",
+               "anticipatory_periodic": "#6b8e23", "scripted_retreat": "#ffffff"}
+    colors = [palette[arm] for arm in summary.arm]
+    hatch = ["//" if arm == "scripted_retreat" else "" for arm in summary.arm]
     x = range(len(summary))
-    axes[0].bar(x, summary.crossed, color=colors)
+    axes[0].bar(x, summary.crossed, color=colors, edgecolor="#555555", hatch=hatch, linewidth=0.6)
     axes[0].set_ylim(0, summary.games.max())
     axes[0].set_ylabel("Games crossed")
     axes[0].set_title(f"Crossings (of {summary.games.max()} games)", loc="left", fontsize=9)
     for i, v in zip(x, summary.crossed):
         axes[0].text(i, v + 0.2, str(v), ha="center", fontsize=8)
-    axes[1].bar(x, summary.mean_crashes, color=colors)
+    axes[1].bar(x, summary.mean_crashes, color=colors, edgecolor="#555555", hatch=hatch, linewidth=0.6)
     axes[1].set_ylabel("Crashes per game")
     axes[1].set_title("Crashes, lower = better", loc="left", fontsize=9)
     for ax in axes:
@@ -105,13 +118,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", required=True, type=Path)
     parser.add_argument("--out", default=Path("anticipate/results/ablation"), type=Path)
+    parser.add_argument("--scripted", type=Path, help="scripted_retreat.csv to draw as a no-model reference bar")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     frame = load(args.results)
     frame.sort_values(["arm", "game"]).to_csv(args.out / "ablation_cases.csv", index=False)
     summary, games = summarize(frame)
     summary.to_csv(args.out / "ablation_summary.csv", index=False)
-    plot(summary, args.out / "ablation.png")
+    plot(add_scripted(summary, args.scripted) if args.scripted else summary, args.out / "ablation.png")
     print(summary.to_string(index=False))
     print(f"{len(frame)} finished cases over {len(games)} games -> {args.out}")
 
