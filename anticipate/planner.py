@@ -136,21 +136,39 @@ def warning_text(observation, variant):
     return "\n".join(lines)
 
 
-def plan_prompt(landing_obs, B, n_moves, *, land_in=None, variant="A"):
-    """Preserve the board text and append one variant's planning instructions."""
+BOARDS = ("landing", "now")
+
+
+def plan_prompt(landing_obs, B, n_moves, *, land_in=None, variant="A", board="landing"):
+    """Preserve the board text and append one variant's planning instructions.
+
+    board="landing" (Think Earlier) says the shown board is the one the plan
+    starts on. board="now" (the no-forecast ablation) shows the current board
+    and says truthfully that the plan starts land_in turns later, so the model
+    must project the traffic itself.
+    """
+    if board not in BOARDS:
+        raise ValueError(f"Unknown board: {board}")
     if land_in is None:
         land_in = thinking_turns(B, DEFAULT_SPEED)
     base = build_prompt(landing_obs, thinking=True)
-    board = "\n".join(
+    board_text = "\n".join(
         adapted for line in base.split("\n")
         if (adapted := _SINGLE_MOVE_LINES.get(line, line)) is not None
     )
-    sections = [
-        board,
-        "FORECAST\n"
-        f"The board above is exactly what you will face {_quantity(land_in, 'turn')} from now. "
-        "Blocks move the same way no matter what you do.",
-    ]
+    if board == "landing":
+        timing = (
+            f"The board above is exactly what you will face {_quantity(land_in, 'turn')} from now. "
+            "Blocks move the same way no matter what you do."
+        )
+    else:
+        timing = (
+            "The board above is the board now. Your first planned move is played "
+            f"{_quantity(land_in, 'turn')} from now. Until then you move by the default rule "
+            "(U if safe, else S, else D) and the blocks keep moving. "
+            "Blocks move the same way no matter what you do."
+        )
+    sections = [board_text, "FORECAST\n" + timing]
     warning = warning_text(landing_obs, variant)
     if warning:
         sections.append(warning)
@@ -159,9 +177,11 @@ def plan_prompt(landing_obs, B, n_moves, *, land_in=None, variant="A"):
             f'Before the plan, write one line per turn for your next {_quantity(n_moves, "move")}: '
             '"Turn i: blocked lanes near you: ..."'
         )
+    start = ("starting with the move you make on this board" if board == "landing"
+             else f"starting with the move you make {_quantity(land_in, 'turn')} from now")
     sections.append(
         f"TASK\nYou have about {B} tokens to think. Give your next {_quantity(n_moves, 'move')}, "
-        "starting with the move you make on this board.\n"
+        f"{start}.\n"
         f"End with exactly one line: Plan: {' '.join(['X'] * n_moves)}   (each X is U, S, or D)"
     )
     return "\n\n".join(sections)
