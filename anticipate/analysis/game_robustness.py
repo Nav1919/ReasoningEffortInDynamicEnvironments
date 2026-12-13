@@ -1,4 +1,8 @@
-"""Audit archived Freeway cases and estimate paired game-level effects."""
+"""Audit archived Freeway cases and estimate paired game-level effects.
+
+Invoke through `python -m anticipate.analysis.summarize_final --game-robustness`
+with a saved results file and a fresh output directory. See docs/game-robustness.md.
+"""
 
 import gzip
 import hashlib

@@ -1,25 +1,31 @@
 # Final Report
 
-The finished report is [docs/report/main.pdf](report/main.pdf); its LaTeX source and
-figures are in [docs/report/](report/) and compile as-is on Overleaf. The outline below
-is the working plan we used while writing it.
+Read the [submission PDF](report/main.pdf) or inspect the [LaTeX and figures](report/).
+From `docs/report/`, run `tectonic main.tex` or compile `main.tex` with
+pdfLaTeX until the cross-references resolve. The project uses the figure files
+and paired-results table in the same directory tree.
 
-Use this page to coordinate the final written report. Add official report requirements if provided by the course; the sections below are a working outline, not an invented rubric.
+## Rubric map
 
-## Working outline
+| Requirement | Where to find it in the report |
+| --- | --- |
+| Background and Motivation | Section 1, including a literature review and the relationship to AgileThinker |
+| Methods and Accomplishments | Section 2, including Freeway, baselines, the token clock, and the methods for each study |
+| Results and Discussion | Section 3, including held-out comparisons, the ablations, the paired robustness analysis, and limitations. The appendices show inputs and per-setting results. |
+| Changes to Goals | Section 4, including the scope change and training and comparisons left open |
+| Project Structure | Section 5 and the [repository user guide](user-guide.md) |
+| Deliverables | Section 6 and the linked inventory below |
+| Testing and Validation | Section 7 and the [offline verification guide](testing.md) |
 
-- [ ] Abstract and project motivation.
-- [ ] Problem formulation and research question.
-- [ ] Related work with citations and [paper annotations](related-works.md).
-- [ ] Approach: environments, baselines, freshness policy, and implementation.
-- [ ] Experimental setup, metrics, unit tests, and validation.
-- [ ] Results, figures, and ablations.
-- [ ] Discussion, limitations, human contributions, and future work.
-- [ ] Deliverables and reproducibility instructions.
-- [ ] References and links to the code repository.
+## Deliverables
 
-## Submission
+- [Freeway quickstart and replay guide](user-guide.md) and [saved pilot evidence](../evidence/freeway_20261008/README.md).
+- [Observation-age code, data and results](../age_study/), including saved model calls and a replay demo.
+- [Diagnose-Then-Fix tools](../dtf/) and [study write-up](freeway_diagnosis.md).
+- [Think Earlier and its controls](anticipate.md), [raw ablation logs](../anticipate/results/ablation/), and [original full-game archive and regeneration commands](game-robustness.md).
+- [Paired game estimates](../anticipate/results/robustness/game_robustness.json) and [efficiency figure](report/figures/fig_game_efficiency.pdf).
+- [Actor/advisor experiments](../decision_model_experiments/) and [frozen baselines](../train_efficient_reasoning/).
+- [Offline test runner](../scripts/verify_offline.py), [source-to-test index](development/source-documentation.md), and [final presentation](https://www.canva.com/design/DAHdD35WrdI/hfNGkPw674-_fTQUditsqQ/edit).
 
-- Report document: _Add link when available._
-- Submission deadline: _Add date when confirmed._
-- [Final presentation](final-presentation.md).
+The saved calls and logs support offline reanalysis. Repeating model generation
+requires the model and runtime described in each study's runbook.

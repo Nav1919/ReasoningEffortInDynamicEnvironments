@@ -1,3 +1,8 @@
+"""Test archived-case audits and paired bootstrap behavior without a model.
+
+Run with `python -m unittest anticipate.tests.test_game_robustness -v`.
+"""
+
 import hashlib
 import json
 import tempfile

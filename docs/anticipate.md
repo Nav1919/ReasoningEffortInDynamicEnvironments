@@ -26,7 +26,7 @@ does it ask the model for a short plan. The plan is cached and played on its tur
 | `run_experiment.py` | Builds the pilot, final and ablation grids; resumable parallel runner |
 | `check_forecast.py`, `check_reflex.py`, `check_planner.py` | Checks against the simulator and the prompt-variant pilot |
 | `analysis/` | Summaries, figures, the no-model control (`scripted_retreat.py`) |
-| `pod/` | RunPod scripts for setup, the final run, the ablation run and publishing |
+| `pod/` | Ablation runner. The original setup and launch scripts are archived with the run. |
 | `video/` | Side-by-side replay videos and a guide for making them |
 | `results/ablation/` | Raw logs, manifest and summaries of the ablation run |
 | `tests/` | Offline tests (no GPU or model download needed) |
@@ -66,17 +66,18 @@ keeps the trigger and timing but always plans "down"; it also crossed 11/12. The
 ## Reproduce
 
 ```sh
-# offline, CPU only
-python -m unittest anticipate.tests.test_ablation anticipate.tests.test_analysis anticipate.tests.test_fidelity_and_cli
+# offline, CPU only; write into a fresh directory
+ablation_check=$(mktemp -d)
+python scripts/verify_offline.py --suite anticipatory
 python -m anticipate.run_experiment --ablation --fake --variant C --count
-python -m anticipate.analysis.scripted_retreat
+python -m anticipate.analysis.scripted_retreat --out "$ablation_check/scripted_retreat.csv"
 python -m anticipate.analysis.summarize_ablation --results anticipate/results/ablation/ablation.jsonl \
-  --out anticipate/results/ablation/summary --scripted anticipate/results/ablation/scripted_retreat.csv
-
-# real model, one A100 (see anticipate/pod/)
-nohup setsid bash anticipate/pod/ablation_run.sh > /dev/null 2>&1 &
+  --out "$ablation_check/summary" --scripted "$ablation_check/scripted_retreat.csv"
 ```
 
 `results/ablation/setup_ablation.sh` and `launch_ablation.sh` are the exact
 scripts used on the pod; `manifest.json` records the git SHA, model, vLLM and
 torch versions and GPU; `pip_freeze.txt` records the environment.
+For the full-game archive, paired bootstrap and efficiency figure, follow the
+[game robustness reproduction guide](game-robustness.md). Both analysis paths
+use recorded data or scripted controls and make no model requests.

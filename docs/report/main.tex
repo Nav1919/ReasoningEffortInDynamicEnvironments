@@ -328,7 +328,7 @@ Results depended on how many advice words the actor saw per turn, but not in a s
 \section{Project Structure}
 \label{sec:structure}
 
-The repository (\url{https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments}) is organized by study. The README opens with a one-table overview of the studies, and each module lists its commands. The complete \thinkearly{} code, the ablation, its raw results and this report are on the \texttt{ablation-anticipation} branch, which builds on \texttt{anticipatory-reasoning}.
+The repository (\url{https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments}) is organized by study. The README links to the user guide, the offline test runner, the study results, and the report source. The archived \texttt{ablation-anticipation} branch records the original ablation code and raw results.
 
 \begin{center}
 \small
@@ -342,7 +342,7 @@ Path & Contents\\
 \texttt{anticipate/} & Studies 3--4: forecaster, default rule, planner and prompts, conditions, runner; \texttt{analysis/} (summaries, figures, the no-model control), \texttt{pod/} (GPU run scripts), \texttt{results/ablation/} (raw logs and manifest), \texttt{video/} (game replays)\\
 \texttt{decision\_model\_\allowbreak experiments/} & Actor, advisor, observer and generic-advice agents; the chunked-reveal runner; a replay debugger\\
 \texttt{train\_efficient\_\allowbreak reasoning/} (on \texttt{main}) & Frozen actor--advisor baselines, the time-pressure sweep, plots, a training scaffold\\
-\texttt{tests/}, \texttt{*/tests/}, \texttt{test\_*.py} & 275 offline unit and integration tests\\
+\texttt{tests/}, \texttt{*/tests/}, \texttt{test\_*.py} & Offline unit and integration tests, indexed in the repository testing guide\\
 \texttt{docs/} & Study write-ups (including \texttt{anticipate.md}), setup and RunPod guides, the testing and coverage guide, the weekly tracker, and this report\\
 \bottomrule
 \end{tabular}
@@ -369,7 +369,7 @@ Path & Contents\\
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{Does our simulator code match the game?} The forecaster matched the real simulator on 3{,}544 of 3{,}544 car updates. The default rule reproduced the exact height sequence on 478 of 478 saved boards, and at all 192 traps it detected, every move really does crash in the simulator. These checks also run as unit tests on a subset of boards.
-\item \textbf{Unit and integration tests.} The repository has 275 offline tests with 80\% line coverage of the research code (Python 3.13; one smoke test that compares package versions between two command-line runs depends on the local environment). The 61 tests for \thinkearly{} check the game logic and the experiment code. Answers land on exactly the turn the token clock predicts, the default rule plays while an answer is pending, warnings appear only when a trap exists, and a crash clears the plan. Reruns and resumed runs give identical logs. Both ablation variants trigger and time their plans exactly like \thinkearly{}, and \thinkearly{}'s prompt is byte-identical to the main study's. The summary and figure scripts give the right numbers on small hand-made logs. Its core modules have 93--100\% coverage. No test needs a GPU or a model download.
+\item \textbf{Unit and integration tests.} The original report validation snapshot had 275 offline tests with 80\% line coverage of the research code (Python 3.13). Its 61 \thinkearly{} tests check the game logic and experiment code. Answers land on exactly the turn the token clock predicts, the default rule plays while an answer is pending, warnings appear only when a trap exists, and a crash clears the plan. Reruns and resumed runs give identical logs. Both ablation variants trigger and time their plans exactly like \thinkearly{}, and \thinkearly{}'s prompt is byte-identical to the main study's. The summary and figure scripts give the right numbers on small hand-made logs. Its core modules had 93--100\% coverage in that snapshot. The repository testing guide records the expanded suite and the separate runtime for the historical smoke fixture. No test needs a GPU or a model download.
 \item \textbf{Checks before spending compute.} Every study first ran end to end with a fake model, then with a short real-model pilot on development seeds. The ablation's GPU script runs the offline tests on the GPU machine and stops before any model call if they fail.
 \item \textbf{Held-out evaluation and controls.} Prompt and setting choices were made on development seeds only. The selectors were frozen on validation boards before a single test run. The paused and fast-plus-delay controls separate answer quality from timing; the random-fix control tests whether the diagnosis matters; the ablation re-runs the baselines in the same session as the variants.
 \item \textbf{Statistical validation.} The offline audit checked all 2{,}016 finished cases for unique IDs, complete pairings, and agreement between case scores and turn logs. The full-game analysis resampled 12 matched game IDs per setting.

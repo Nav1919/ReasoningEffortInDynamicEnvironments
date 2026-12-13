@@ -80,6 +80,13 @@ class CommandLineTests(unittest.TestCase):
 
 
 class FinalFigureTests(unittest.TestCase):
+    def test_efficiency_figure_from_archived_paired_summary(self):
+        archive = Path(__file__).resolve().parents[1] / "results/robustness/game_robustness.json"
+        result = json.loads(archive.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as folder:
+            plot_final.efficiency_figure(result, Path(folder))
+            self.assertTrue((Path(folder) / "fig_game_efficiency.pdf").read_bytes().startswith(b"%PDF-"))
+
     def test_summary_and_plot_scripts_produce_all_figures(self):
         conditions = [("anticipatory", 1000), ("anticipatory", 2000), ("fixed_budget", 1000),
                       ("fixed_budget", 2000)]

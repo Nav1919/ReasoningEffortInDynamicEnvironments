@@ -75,7 +75,7 @@ Testing links identify the PRs that added or proposed the corresponding tests. N
 | File | Documentation | Implementation or test relationship | Test or verification PR |
 |---|---|---|---|
 | [`age_study/__init__.py`](../../age_study/__init__.py) | Header | Package marker or reserved module | — |
-| [`age_study/analyze.py`](../../age_study/analyze.py) | Header | Gap: selector split isolation, paired estimates, and deterministic summaries | — |
+| [`age_study/analyze.py`](../../age_study/analyze.py) | Header | [Selector tests](../../age_study/tests/test_selector_analysis.py) check training-only token estimates, the tree's decision, validation thresholds, and whole-trajectory bootstrap draws. | Submission verification |
 | [`age_study/build_snapshots.py`](../../age_study/build_snapshots.py) | Header | [`age_study/tests/test_age_regressions.py`](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/1b0c613c365323f4436549607d37424df9f7e810/age_study/tests/test_age_regressions.py) | [#73](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/73) |
 | [`age_study/collect_calls.py`](../../age_study/collect_calls.py) | Header | [`age_study/tests/test_age_study.py`](../../age_study/tests/test_age_study.py) · [`age_study/worksheet/tests/test_thinking_budget.py`](../../age_study/worksheet/tests/test_thinking_budget.py) · [`age_study/worksheet/tests/test_worksheet_experiment.py`](../../age_study/worksheet/tests/test_worksheet_experiment.py) · [`age_study/tests/test_age_regressions.py`](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/1b0c613c365323f4436549607d37424df9f7e810/age_study/tests/test_age_regressions.py) · Gap: Live provider and real tokenizer compatibility remain unverified. | [#62](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62), [#65](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65), [#66](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66), [#67](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67), [#73](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/73) |
 | [`age_study/common.py`](../../age_study/common.py) | Header | [`age_study/tests/test_age_study.py`](../../age_study/tests/test_age_study.py) · [`age_study/tests/test_age_regressions.py`](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/1b0c613c365323f4436549607d37424df9f7e810/age_study/tests/test_age_regressions.py) | [#62](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/62), [#73](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/73) |
@@ -217,4 +217,15 @@ and pinned RealtimeGym source. All other suites used the full local
 Python 3.13.2 runtime with the plotting dependencies available. Fifteen
 observation-age and anticipatory CLI help outputs matched the base
 byte-for-byte. The analysis module’s help still requires scikit-learn,
-which was absent in both local checkouts.
+which was absent in both historical checkouts. The submission dependency lock
+includes scikit-learn.
+
+## Final report and ablation modules
+
+| Source | Granular checks |
+| --- | --- |
+| [Ablation conditions and planner](../../anticipate/conditions.py) · [plan parser and cache](../../anticipate/planner.py) | [Ablation tests](../../anticipate/tests/test_ablation.py) and [planner tests](../../anticipate/tests/test_planner.py) check when each arm requests a plan, invariants of the main prompt, plan parsing, and timing. |
+| [Experiment grid and resume logic](../../anticipate/run_experiment.py) | [Experiment tests](../../anticipate/tests/test_experiment.py) and [CLI tests](../../anticipate/tests/test_fidelity_and_cli.py) check case counts, arm membership, restart behavior, and model-free execution. |
+| [Ablation aggregation](../../anticipate/analysis/summarize_ablation.py) · [scripted retreat](../../anticipate/analysis/scripted_retreat.py) | [Analysis tests](../../anticipate/tests/test_analysis.py) cover per-case counts, comparison pairs, and the model-free control. |
+| [Archived case audit and paired statistics](../../anticipate/analysis/game_robustness.py) | [Robustness tests](../../anticipate/tests/test_game_robustness.py) reject duplicate and incomplete cases and score/request disagreements, and check paired draws. |
+| [Final summary](../../anticipate/analysis/summarize_final.py) · [figure generation](../../anticipate/analysis/plot_final.py) | [Reporting](../../anticipate/tests/test_reporting.py) and [figure checks](../../anticipate/tests/test_fidelity_and_cli.py) cover saved aggregation, the original plots, and the new efficiency PDF. |
