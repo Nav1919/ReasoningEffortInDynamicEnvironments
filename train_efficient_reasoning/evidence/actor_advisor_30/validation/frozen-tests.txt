@@ -1,0 +1,356 @@
+test_actor_model_no_thinking_current_state_and_frozen_prompt (test_baselines.AgentTests.test_actor_model_no_thinking_current_state_and_frozen_prompt) ... ok
+test_advisor_distinct_model_keeps_truncated_thinking (test_baselines.AgentTests.test_advisor_distinct_model_keeps_truncated_thinking) ... ok
+test_invalid_or_failed_actor_output_preserved (test_baselines.AgentTests.test_invalid_or_failed_actor_output_preserved) ... ok
+test_reasoner_prompt_keeps_three_past_actions_as_outcomes (test_baselines.AgentTests.test_reasoner_prompt_keeps_three_past_actions_as_outcomes) ... ok
+test_30_jobs_same_five_seeds_and_descending_cutoffs (test_baselines.BatchTests.test_30_jobs_same_five_seeds_and_descending_cutoffs) ... ok
+test_interrupt_preserves_the_partial_log (test_baselines.BatchTests.test_interrupt_preserves_the_partial_log) ... Started seed=0 time_pressure=256
+ok
+test_missing_grid_cells_and_missing_completed_logs_are_not_success (test_baselines.BatchTests.test_missing_grid_cells_and_missing_completed_logs_are_not_success) ... ok
+test_plots_replay_real_log_and_keep_missing_cells_as_gaps (test_baselines.BatchTests.test_plots_replay_real_log_and_keep_missing_cells_as_gaps) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=6 action=U collision=False
+seed=0 tp=8 turn=7 action=U collision=False
+seed=0 tp=8 turn=8 action=U collision=True
+seed=0 tp=8 turn=9 action=U collision=False
+seed=0 tp=8 turn=10 action=U collision=False
+seed=0 tp=8 turn=11 action=U collision=False
+seed=0 tp=8 turn=12 action=U collision=True
+seed=0 tp=8 turn=13 action=U collision=False
+seed=0 tp=8 turn=14 action=U collision=False
+seed=0 tp=8 turn=15 action=U collision=False
+seed=0 tp=8 turn=16 action=U collision=True
+seed=0 tp=8 turn=17 action=U collision=False
+seed=0 tp=8 turn=18 action=U collision=False
+seed=0 tp=8 turn=19 action=U collision=False
+seed=0 tp=8 turn=20 action=U collision=True
+seed=0 tp=8 turn=21 action=U collision=False
+seed=0 tp=8 turn=22 action=U collision=False
+seed=0 tp=8 turn=23 action=U collision=False
+seed=0 tp=8 turn=24 action=U collision=True
+seed=0 tp=8 turn=25 action=U collision=False
+seed=0 tp=8 turn=26 action=U collision=False
+seed=0 tp=8 turn=27 action=U collision=False
+seed=0 tp=8 turn=28 action=U collision=True
+seed=0 tp=8 turn=29 action=U collision=False
+seed=0 tp=8 turn=30 action=U collision=False
+seed=0 tp=8 turn=31 action=U collision=False
+seed=0 tp=8 turn=32 action=U collision=True
+seed=0 tp=8 turn=33 action=U collision=False
+seed=0 tp=8 turn=34 action=U collision=False
+seed=0 tp=8 turn=35 action=U collision=False
+seed=0 tp=8 turn=36 action=U collision=True
+seed=0 tp=8 turn=37 action=U collision=False
+seed=0 tp=8 turn=38 action=U collision=False
+seed=0 tp=8 turn=39 action=U collision=False
+seed=0 tp=8 turn=40 action=U collision=True
+seed=0 tp=8 turn=41 action=U collision=False
+seed=0 tp=8 turn=42 action=U collision=False
+seed=0 tp=8 turn=43 action=U collision=False
+seed=0 tp=8 turn=44 action=U collision=True
+seed=0 tp=8 turn=45 action=U collision=False
+seed=0 tp=8 turn=46 action=U collision=False
+seed=0 tp=8 turn=47 action=U collision=False
+seed=0 tp=8 turn=48 action=U collision=True
+seed=0 tp=8 turn=49 action=U collision=False
+seed=0 tp=8 turn=50 action=U collision=False
+seed=0 tp=8 turn=51 action=U collision=False
+seed=0 tp=8 turn=52 action=U collision=True
+seed=0 tp=8 turn=53 action=U collision=False
+seed=0 tp=8 turn=54 action=U collision=False
+seed=0 tp=8 turn=55 action=U collision=False
+seed=0 tp=8 turn=56 action=U collision=True
+seed=0 tp=8 turn=57 action=U collision=False
+seed=0 tp=8 turn=58 action=U collision=False
+seed=0 tp=8 turn=59 action=U collision=False
+seed=0 tp=8 turn=60 action=U collision=True
+seed=0 tp=8 turn=61 action=U collision=False
+seed=0 tp=8 turn=62 action=U collision=False
+seed=0 tp=8 turn=63 action=U collision=False
+seed=0 tp=8 turn=64 action=U collision=True
+seed=0 tp=8 turn=65 action=U collision=False
+seed=0 tp=8 turn=66 action=U collision=False
+seed=0 tp=8 turn=67 action=U collision=False
+seed=0 tp=8 turn=68 action=U collision=True
+seed=0 tp=8 turn=69 action=U collision=False
+seed=0 tp=8 turn=70 action=U collision=False
+seed=0 tp=8 turn=71 action=U collision=False
+seed=0 tp=8 turn=72 action=U collision=True
+seed=0 tp=8 turn=73 action=U collision=False
+seed=0 tp=8 turn=74 action=U collision=False
+seed=0 tp=8 turn=75 action=U collision=False
+seed=0 tp=8 turn=76 action=U collision=True
+seed=0 tp=8 turn=77 action=U collision=False
+seed=0 tp=8 turn=78 action=U collision=False
+seed=0 tp=8 turn=79 action=U collision=False
+seed=0 tp=8 turn=80 action=U collision=True
+seed=0 tp=8 turn=81 action=U collision=False
+seed=0 tp=8 turn=82 action=U collision=False
+seed=0 tp=8 turn=83 action=U collision=False
+seed=0 tp=8 turn=84 action=U collision=True
+seed=0 tp=8 turn=85 action=U collision=False
+seed=0 tp=8 turn=86 action=U collision=False
+seed=0 tp=8 turn=87 action=U collision=False
+seed=0 tp=8 turn=88 action=U collision=True
+seed=0 tp=8 turn=89 action=U collision=False
+seed=0 tp=8 turn=90 action=U collision=False
+seed=0 tp=8 turn=91 action=U collision=False
+seed=0 tp=8 turn=92 action=U collision=True
+seed=0 tp=8 turn=93 action=U collision=False
+seed=0 tp=8 turn=94 action=U collision=False
+seed=0 tp=8 turn=95 action=U collision=False
+seed=0 tp=8 turn=96 action=U collision=True
+seed=0 tp=8 turn=97 action=U collision=False
+seed=0 tp=8 turn=98 action=U collision=False
+seed=0 tp=8 turn=99 action=U collision=False
+seed=0 tp=8 turn=100 action=U collision=True
+ok
+test_resume_rejects_implementation_hash_mismatch_before_attempt (test_baselines.BatchTests.test_resume_rejects_implementation_hash_mismatch_before_attempt) ... ok
+test_retry_preserves_failed_attempt_and_checks_frozen_settings (test_baselines.BatchTests.test_retry_preserves_failed_attempt_and_checks_frozen_settings) ... Started seed=0 time_pressure=256
+Finished seed=0 time_pressure=256 status=failed
+Started seed=1 time_pressure=256
+Finished seed=1 time_pressure=256 status=failed
+Started seed=2 time_pressure=256
+Finished seed=2 time_pressure=256 status=failed
+Started seed=3 time_pressure=256
+Finished seed=3 time_pressure=256 status=failed
+Started seed=4 time_pressure=256
+Finished seed=4 time_pressure=256 status=failed
+Started seed=0 time_pressure=128
+Finished seed=0 time_pressure=128 status=failed
+Started seed=1 time_pressure=128
+Finished seed=1 time_pressure=128 status=failed
+Started seed=2 time_pressure=128
+Finished seed=2 time_pressure=128 status=failed
+Started seed=3 time_pressure=128
+Finished seed=3 time_pressure=128 status=failed
+Started seed=4 time_pressure=128
+Finished seed=4 time_pressure=128 status=failed
+Started seed=0 time_pressure=64
+Finished seed=0 time_pressure=64 status=failed
+Started seed=1 time_pressure=64
+Finished seed=1 time_pressure=64 status=failed
+Started seed=2 time_pressure=64
+Finished seed=2 time_pressure=64 status=failed
+Started seed=3 time_pressure=64
+Finished seed=3 time_pressure=64 status=failed
+Started seed=4 time_pressure=64
+Finished seed=4 time_pressure=64 status=failed
+Started seed=0 time_pressure=32
+Finished seed=0 time_pressure=32 status=failed
+Started seed=1 time_pressure=32
+Finished seed=1 time_pressure=32 status=failed
+Started seed=2 time_pressure=32
+Finished seed=2 time_pressure=32 status=failed
+Started seed=3 time_pressure=32
+Finished seed=3 time_pressure=32 status=failed
+Started seed=4 time_pressure=32
+Finished seed=4 time_pressure=32 status=failed
+Started seed=0 time_pressure=16
+Finished seed=0 time_pressure=16 status=failed
+Started seed=1 time_pressure=16
+Finished seed=1 time_pressure=16 status=failed
+Started seed=2 time_pressure=16
+Finished seed=2 time_pressure=16 status=failed
+Started seed=3 time_pressure=16
+Finished seed=3 time_pressure=16 status=failed
+Started seed=4 time_pressure=16
+Finished seed=4 time_pressure=16 status=failed
+Started seed=0 time_pressure=8
+Finished seed=0 time_pressure=8 status=failed
+Started seed=1 time_pressure=8
+Finished seed=1 time_pressure=8 status=failed
+Started seed=2 time_pressure=8
+Finished seed=2 time_pressure=8 status=failed
+Started seed=3 time_pressure=8
+Finished seed=3 time_pressure=8 status=failed
+Started seed=4 time_pressure=8
+Finished seed=4 time_pressure=8 status=failed
+ok
+test_scheduler_order_and_resume_without_extra_model_calls (test_baselines.BatchTests.test_scheduler_order_and_resume_without_extra_model_calls) ... Started seed=0 time_pressure=256
+Finished seed=0 time_pressure=256 status=completed
+Started seed=1 time_pressure=256
+Finished seed=1 time_pressure=256 status=completed
+Started seed=2 time_pressure=256
+Finished seed=2 time_pressure=256 status=completed
+Started seed=3 time_pressure=256
+Finished seed=3 time_pressure=256 status=completed
+Started seed=4 time_pressure=256
+Finished seed=4 time_pressure=256 status=completed
+Started seed=0 time_pressure=128
+Finished seed=0 time_pressure=128 status=completed
+Started seed=1 time_pressure=128
+Finished seed=1 time_pressure=128 status=completed
+Started seed=2 time_pressure=128
+Finished seed=2 time_pressure=128 status=completed
+Started seed=3 time_pressure=128
+Finished seed=3 time_pressure=128 status=completed
+Started seed=4 time_pressure=128
+Finished seed=4 time_pressure=128 status=completed
+Started seed=0 time_pressure=64
+Finished seed=0 time_pressure=64 status=completed
+Started seed=1 time_pressure=64
+Finished seed=1 time_pressure=64 status=completed
+Started seed=2 time_pressure=64
+Finished seed=2 time_pressure=64 status=completed
+Started seed=3 time_pressure=64
+Finished seed=3 time_pressure=64 status=completed
+Started seed=4 time_pressure=64
+Finished seed=4 time_pressure=64 status=completed
+Started seed=0 time_pressure=32
+Finished seed=0 time_pressure=32 status=completed
+Started seed=1 time_pressure=32
+Finished seed=1 time_pressure=32 status=completed
+Started seed=2 time_pressure=32
+Finished seed=2 time_pressure=32 status=completed
+Started seed=3 time_pressure=32
+Finished seed=3 time_pressure=32 status=completed
+Started seed=4 time_pressure=32
+Finished seed=4 time_pressure=32 status=completed
+Started seed=0 time_pressure=16
+Finished seed=0 time_pressure=16 status=completed
+Started seed=1 time_pressure=16
+Finished seed=1 time_pressure=16 status=completed
+Started seed=2 time_pressure=16
+Finished seed=2 time_pressure=16 status=completed
+Started seed=3 time_pressure=16
+Finished seed=3 time_pressure=16 status=completed
+Started seed=4 time_pressure=16
+Finished seed=4 time_pressure=16 status=completed
+Started seed=0 time_pressure=8
+Finished seed=0 time_pressure=8 status=completed
+Started seed=1 time_pressure=8
+Finished seed=1 time_pressure=8 status=completed
+Started seed=2 time_pressure=8
+Finished seed=2 time_pressure=8 status=completed
+Started seed=3 time_pressure=8
+Finished seed=3 time_pressure=8 status=completed
+Started seed=4 time_pressure=8
+Finished seed=4 time_pressure=8 status=completed
+ok
+test_actor_network_error_is_not_a_game_of_fallback_stays (test_baselines.EpisodeTests.test_actor_network_error_is_not_a_game_of_fallback_stays) ... ok
+test_advisor_refresh_after_last_short_chunk_uses_new_state (test_baselines.EpisodeTests.test_advisor_refresh_after_last_short_chunk_uses_new_state) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+ok
+test_failed_or_empty_generation_does_not_invent_moves (test_baselines.EpisodeTests.test_failed_or_empty_generation_does_not_invent_moves) ... ok
+test_goal_counts_y9_despite_empty_terminal_observation (test_baselines.EpisodeTests.test_goal_counts_y9_despite_empty_terminal_observation) ... ok
+test_interrupt_preserves_collision_count_and_does_not_rank_partial (test_baselines.EpisodeTests.test_interrupt_preserves_collision_count_and_does_not_rank_partial) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+ok
+test_timeout_reward_gzip_replay_and_all_model_evidence (test_baselines.EpisodeTests.test_timeout_reward_gzip_replay_and_all_model_evidence) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=6 action=U collision=False
+seed=0 tp=8 turn=7 action=U collision=False
+seed=0 tp=8 turn=8 action=U collision=True
+seed=0 tp=8 turn=9 action=U collision=False
+seed=0 tp=8 turn=10 action=U collision=False
+seed=0 tp=8 turn=11 action=U collision=False
+seed=0 tp=8 turn=12 action=U collision=True
+seed=0 tp=8 turn=13 action=U collision=False
+seed=0 tp=8 turn=14 action=U collision=False
+seed=0 tp=8 turn=15 action=U collision=False
+seed=0 tp=8 turn=16 action=U collision=True
+seed=0 tp=8 turn=17 action=U collision=False
+seed=0 tp=8 turn=18 action=U collision=False
+seed=0 tp=8 turn=19 action=U collision=False
+seed=0 tp=8 turn=20 action=U collision=True
+seed=0 tp=8 turn=21 action=U collision=False
+seed=0 tp=8 turn=22 action=U collision=False
+seed=0 tp=8 turn=23 action=U collision=False
+seed=0 tp=8 turn=24 action=U collision=True
+seed=0 tp=8 turn=25 action=U collision=False
+seed=0 tp=8 turn=26 action=U collision=False
+seed=0 tp=8 turn=27 action=U collision=False
+seed=0 tp=8 turn=28 action=U collision=True
+seed=0 tp=8 turn=29 action=U collision=False
+seed=0 tp=8 turn=30 action=U collision=False
+seed=0 tp=8 turn=31 action=U collision=False
+seed=0 tp=8 turn=32 action=U collision=True
+seed=0 tp=8 turn=33 action=U collision=False
+seed=0 tp=8 turn=34 action=U collision=False
+seed=0 tp=8 turn=35 action=U collision=False
+seed=0 tp=8 turn=36 action=U collision=True
+seed=0 tp=8 turn=37 action=U collision=False
+seed=0 tp=8 turn=38 action=U collision=False
+seed=0 tp=8 turn=39 action=U collision=False
+seed=0 tp=8 turn=40 action=U collision=True
+seed=0 tp=8 turn=41 action=U collision=False
+seed=0 tp=8 turn=42 action=U collision=False
+seed=0 tp=8 turn=43 action=U collision=False
+seed=0 tp=8 turn=44 action=U collision=True
+seed=0 tp=8 turn=45 action=U collision=False
+seed=0 tp=8 turn=46 action=U collision=False
+seed=0 tp=8 turn=47 action=U collision=False
+seed=0 tp=8 turn=48 action=U collision=True
+seed=0 tp=8 turn=49 action=U collision=False
+seed=0 tp=8 turn=50 action=U collision=False
+seed=0 tp=8 turn=51 action=U collision=False
+seed=0 tp=8 turn=52 action=U collision=True
+seed=0 tp=8 turn=53 action=U collision=False
+seed=0 tp=8 turn=54 action=U collision=False
+seed=0 tp=8 turn=55 action=U collision=False
+seed=0 tp=8 turn=56 action=U collision=True
+seed=0 tp=8 turn=57 action=U collision=False
+seed=0 tp=8 turn=58 action=U collision=False
+seed=0 tp=8 turn=59 action=U collision=False
+seed=0 tp=8 turn=60 action=U collision=True
+seed=0 tp=8 turn=61 action=U collision=False
+seed=0 tp=8 turn=62 action=U collision=False
+seed=0 tp=8 turn=63 action=U collision=False
+seed=0 tp=8 turn=64 action=U collision=True
+seed=0 tp=8 turn=65 action=U collision=False
+seed=0 tp=8 turn=66 action=U collision=False
+seed=0 tp=8 turn=67 action=U collision=False
+seed=0 tp=8 turn=68 action=U collision=True
+seed=0 tp=8 turn=69 action=U collision=False
+seed=0 tp=8 turn=70 action=U collision=False
+seed=0 tp=8 turn=71 action=U collision=False
+seed=0 tp=8 turn=72 action=U collision=True
+seed=0 tp=8 turn=73 action=U collision=False
+seed=0 tp=8 turn=74 action=U collision=False
+seed=0 tp=8 turn=75 action=U collision=False
+seed=0 tp=8 turn=76 action=U collision=True
+seed=0 tp=8 turn=77 action=U collision=False
+seed=0 tp=8 turn=78 action=U collision=False
+seed=0 tp=8 turn=79 action=U collision=False
+seed=0 tp=8 turn=80 action=U collision=True
+seed=0 tp=8 turn=81 action=U collision=False
+seed=0 tp=8 turn=82 action=U collision=False
+seed=0 tp=8 turn=83 action=U collision=False
+seed=0 tp=8 turn=84 action=U collision=True
+seed=0 tp=8 turn=85 action=U collision=False
+seed=0 tp=8 turn=86 action=U collision=False
+seed=0 tp=8 turn=87 action=U collision=False
+seed=0 tp=8 turn=88 action=U collision=True
+seed=0 tp=8 turn=89 action=U collision=False
+seed=0 tp=8 turn=90 action=U collision=False
+seed=0 tp=8 turn=91 action=U collision=False
+seed=0 tp=8 turn=92 action=U collision=True
+seed=0 tp=8 turn=93 action=U collision=False
+seed=0 tp=8 turn=94 action=U collision=False
+seed=0 tp=8 turn=95 action=U collision=False
+seed=0 tp=8 turn=96 action=U collision=True
+seed=0 tp=8 turn=97 action=U collision=False
+seed=0 tp=8 turn=98 action=U collision=False
+seed=0 tp=8 turn=99 action=U collision=False
+seed=0 tp=8 turn=100 action=U collision=True
+ok
+test_changed_published_metrics_fail_comparison (test_saved_analysis.SavedAnalysisTests.test_changed_published_metrics_fail_comparison) ... ok
+test_missing_duplicate_and_incomplete_cells_are_rejected (test_saved_analysis.SavedAnalysisTests.test_missing_duplicate_and_incomplete_cells_are_rejected) ... ok
+test_raw_evidence_replays_and_rebuilds_published_values (test_saved_analysis.SavedAnalysisTests.test_raw_evidence_replays_and_rebuilds_published_values) ... ok
+test_timeouts_remain_in_denominator_and_reward (test_saved_analysis.SavedAnalysisTests.test_timeouts_remain_in_denominator_and_reward) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 13.223s
+
+OK
+PASS: replayed 30 episodes; exact match to published rows; wrote /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp9ykzydys
+frozen-baselines: collected=21 ran=21 passed=21 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0

@@ -1,0 +1,73 @@
+{
+  "origin/main": {
+    "sha": "3669d64cd6f65f68660fc630de9c51e967a3f6d8",
+    "paths": {
+      "train_efficient_reasoning/run_baselines.py": true,
+      "decision_model_experiments/experiment_runner.py": true,
+      "scripts/verify_offline.py": true,
+      "docs/final-report.md": true,
+      "docs/report/main.tex": false,
+      "docs/report/main.pdf": false,
+      "docs/anticipate.md": false,
+      "anticipate/results/ablation/ablation.jsonl": false,
+      "anticipate/results/final/live.jsonl": false,
+      "anticipate/pod/final_run.sh": false
+    },
+    "results": [
+      "anticipate/results/planner_check_1000.jsonl",
+      "anticipate/results/planner_check_2000.jsonl"
+    ]
+  },
+  "origin/anticipatory-reasoning": {
+    "sha": "7500e1a3d1fd2349d7b50f61b37750821fb4e1a2",
+    "paths": {
+      "train_efficient_reasoning/run_baselines.py": false,
+      "decision_model_experiments/experiment_runner.py": true,
+      "scripts/verify_offline.py": false,
+      "docs/final-report.md": true,
+      "docs/report/main.tex": false,
+      "docs/report/main.pdf": false,
+      "docs/anticipate.md": false,
+      "anticipate/results/ablation/ablation.jsonl": false,
+      "anticipate/results/final/live.jsonl": false,
+      "anticipate/pod/final_run.sh": true
+    },
+    "results": [
+      "anticipate/results/planner_check_1000.jsonl",
+      "anticipate/results/planner_check_2000.jsonl"
+    ]
+  },
+  "origin/ablation-anticipation": {
+    "sha": "ebbf135eb1b8c988ed8381c99b4e78fe584f4982",
+    "paths": {
+      "train_efficient_reasoning/run_baselines.py": false,
+      "decision_model_experiments/experiment_runner.py": true,
+      "scripts/verify_offline.py": false,
+      "docs/final-report.md": true,
+      "docs/report/main.tex": true,
+      "docs/report/main.pdf": true,
+      "docs/anticipate.md": true,
+      "anticipate/results/ablation/ablation.jsonl": true,
+      "anticipate/results/final/live.jsonl": false,
+      "anticipate/pod/final_run.sh": true
+    },
+    "results": [
+      "anticipate/results/ablation/ablation.jsonl",
+      "anticipate/results/ablation/ablation.log",
+      "anticipate/results/ablation/launch.log",
+      "anticipate/results/ablation/launch_ablation.sh",
+      "anticipate/results/ablation/manifest.json",
+      "anticipate/results/ablation/offline_tests.log",
+      "anticipate/results/ablation/pip_freeze.txt",
+      "anticipate/results/ablation/scripted_retreat.csv",
+      "anticipate/results/ablation/setup.log",
+      "anticipate/results/ablation/setup_ablation.sh",
+      "anticipate/results/ablation/summary/ablation.png",
+      "anticipate/results/ablation/summary/ablation_cases.csv",
+      "anticipate/results/ablation/summary/ablation_summary.csv",
+      "anticipate/results/planner_check_1000.jsonl",
+      "anticipate/results/planner_check_2000.jsonl"
+    ]
+  },
+  "comparison_note": "Unique branch commits are not equivalent to unmerged behavior; main contains integrated anticipate modules with later regression/documentation changes."
+}

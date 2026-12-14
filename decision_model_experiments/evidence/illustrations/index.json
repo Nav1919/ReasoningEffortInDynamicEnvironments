@@ -1,0 +1,58 @@
+{
+  "observation_episode_nimble_tp_50.json.gz": {
+    "original_path": "logs/observation_episode_nimble_tp_50.json",
+    "uncompressed_sha256": "f89f5d0244307c543cdd776eaa87bf0426bb26052dfeb14a1e3028a1594450b1"
+  },
+  "both_episode_nimble_tp_50.json.gz": {
+    "original_path": "logs/both_episode_nimble_tp_50.json",
+    "uncompressed_sha256": "3fe949452b382e965289649414877f6345c0f67a89b7c978ccaaced2c118ce08"
+  },
+  "observer_qwen8b_thinking_off.json.gz": {
+    "original_path": "logs/observer_qwen8b_thinking_off.json",
+    "uncompressed_sha256": "fe19c5604da745e5f70143e9f505157f83361f576e060d6a5e5d63ff49b2090f"
+  },
+  "reasoning_actor_seed0_2.json.gz": {
+    "original_path": "logs/reasoning_actor_seed0_2.json",
+    "uncompressed_sha256": "ace8086e337f707f7ce17588c720a0bda01e88ebc94283224e6093dd1a87349f"
+  },
+  "hardcoded_reasoning_time_pressure__summary.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_time_pressure/summary.json",
+    "uncompressed_sha256": "ad86e00d8cc28462203062000565eaf666363c7ffebbc64b976dd0a42454ae65"
+  },
+  "hardcoded_reasoning_time_pressure__pressure_256.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_time_pressure/pressure_256.json",
+    "uncompressed_sha256": "1c589d1d4af5dc0d92a2047b06780f6e09c1de0283378339af4a7e6fa4dd1c4d"
+  },
+  "hardcoded_reasoning_time_pressure__pressure_64.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_time_pressure/pressure_64.json",
+    "uncompressed_sha256": "ed5ff86aba32b2ebd9d0d5e5b64a70b3b80a5ba855e06adb4a12168855a6ded1"
+  },
+  "hardcoded_reasoning_tp128_iter1__summary.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_tp128_iter1/summary.json",
+    "uncompressed_sha256": "2c8da977614b9d7a37c7f3a2b7cdb81a95b153ee13f77ae2eab54d6cc374098a"
+  },
+  "hardcoded_reasoning_tp128_iter1__pressure_128.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_tp128_iter1/pressure_128.json",
+    "uncompressed_sha256": "bb671a074fa029f970962e19d5f8254173b25c0201763c5a3e1094866f5634ff"
+  },
+  "hardcoded_reasoning_tp128_iter2__summary.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_tp128_iter2/summary.json",
+    "uncompressed_sha256": "2ff321903dbef304a83efb776633dc8088b24097434a994afdaef14100997921"
+  },
+  "hardcoded_reasoning_tp128_iter2__pressure_128.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_tp128_iter2/pressure_128.json",
+    "uncompressed_sha256": "086938731b26eb86f5ef110ee4e2af4ecfbf6b44eb0f3bd40d1a1cd711b3ca7a"
+  },
+  "hardcoded_reasoning_shorter_pressures__summary.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_shorter_pressures/summary.json",
+    "uncompressed_sha256": "7d99efc51e373ee3d79c7a249d307013314edc06259f43ca41f101c9885e5d96"
+  },
+  "hardcoded_reasoning_shorter_pressures__pressure_64.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_shorter_pressures/pressure_64.json",
+    "uncompressed_sha256": "382ec0f7441b0df6d9ddf5665b843905d5dcf68551cc0ff231e583aa59d91c42"
+  },
+  "hardcoded_reasoning_shorter_pressures__pressure_8.json.gz": {
+    "original_path": "logs/hardcoded_reasoning_shorter_pressures/pressure_8.json",
+    "uncompressed_sha256": "4138f32984e152e7d5e0f5549c1edcbcc8a053945ec90319aa51ff915006924e"
+  }
+}
