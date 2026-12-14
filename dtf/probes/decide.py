@@ -1,3 +1,7 @@
+# Separate worksheet safety accuracy, adherence to the answer's own labels,
+# and the action's actual safety in the replayed environment.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Score safety calls, adherence and simulator safety. Import run(...).
 Inputs: snapshots, model client and setup or shared worksheet rows via score.
 Outputs: decision stage score and component frequencies.
@@ -14,6 +18,8 @@ def action(parsed, setup):
     answer = parsed["answer"]
     if not setup.binding:
         return answer
+    # Binding derives the action from the model's stated labels, even if its
+    # free-form answer selected a different move.
     labels = {line["move"]: line["safety"] for line in parsed["lines"]}
     return preferred_move(labels) if len(parsed["lines"]) == 3 else None
 

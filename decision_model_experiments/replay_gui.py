@@ -1,3 +1,8 @@
+# Display verified Freeway traces with step navigation and saved decision context.
+# Open a trace with python -m decision_model_experiments.replay PATH. The pygame debugger uses trace replay states and does not issue model calls.
+# Tests: tests/test_decision_replay.py includes dummy-SDL rendering and navigation.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54
+
 """Pygame step debugger for a verified decision-model ReplayTrace.
 
 Launch through `python -m decision_model_experiments.replay EPISODE.json`.

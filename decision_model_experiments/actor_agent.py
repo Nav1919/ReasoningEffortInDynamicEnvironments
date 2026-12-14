@@ -1,3 +1,11 @@
+# Select U, D, or S from runner-provided context using the System One client.
+# Import ActorAgent(client) and call act(context, current_y). The input is the
+#   assembled board and any visible advice. The result records the action or fallback
+#   and retains the model reply.
+# Tests: tests/test_actor_agent.py and tests/test_experiment_runner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/57
+
 """Choose a Freeway action from a runner-built context.
 
 The actor is the System One decision model. It does not know the

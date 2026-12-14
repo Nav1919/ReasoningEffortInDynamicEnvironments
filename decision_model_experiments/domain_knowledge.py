@@ -1,3 +1,9 @@
+# Supply fixed knowledge-work framing as a no-model comparison condition.
+# Import DomainKnowledgeAgent and call advise(observation). It accepts the shared
+#   advisor interface and returns the same configured text on each call.
+# Tests: tests/test_domain_knowledge.py and tests/test_experiment_runner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58
+
 """Return one fixed knowledge-work framing of Freeway. No model call is made.
 
 This is the domain control for the generic advisor. Every call returns the

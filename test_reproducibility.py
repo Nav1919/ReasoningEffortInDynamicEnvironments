@@ -1,3 +1,8 @@
+# Verify replay_freeway.py and freeway_study.py on published evidence.
+# Usage: python -m unittest test_reproducibility -v.
+# Pinned simulator replays saved games and rebuilds relocated tables without inference.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 """Offline integration checks using published evidence; no model requests.
 Run: python -m unittest test_reproducibility.py
 """

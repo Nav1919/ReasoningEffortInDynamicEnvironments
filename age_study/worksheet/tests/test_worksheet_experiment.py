@@ -1,3 +1,11 @@
+# Check worksheet prompts, train-only examples, grading, collection, and the fake smoke summary.
+# Run python -m unittest discover -s age_study/worksheet/tests -p test_worksheet_experiment.py -v.
+# Uses saved snapshots, handmade replies, and mocked chat.
+# Covers age_study/worksheet/examples.py, age_study/worksheet/parse.py,
+# age_study/worksheet/grade.py, age_study/worksheet/prompts.py, age_study/worksheet/smoke_test.py,
+# age_study/worksheet/summary.py, age_study/collect_calls.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66.
+
 """Check prompts, examples, parsing, grading and collection offline.
 Run python -m unittest discover -s age_study/worksheet/tests -v.
 Inputs: handmade replies, saved snapshots and fake chat. Output: test results.

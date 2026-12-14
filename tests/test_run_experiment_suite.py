@@ -1,3 +1,10 @@
+# Validate decision_model_experiments/run_experiment_suite.py.
+# Synthetic episodes and stubbed child runs check seed matching, distributions, CLI
+#   forwarding, and output separation.
+# Run: python -m unittest discover -s tests -p test_run_experiment_suite.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/59
+
 # Offline checks for the matched agent suite. They stub the episode runner,
 # so they do not call Ollama and they are not a model score.
 import argparse

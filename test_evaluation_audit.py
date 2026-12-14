@@ -1,3 +1,8 @@
+# Verify evaluation_audit.py evidence integrity and completeness.
+# Usage: python -m unittest test_evaluation_audit -v.
+# Synthetic bundles cover missing, corrupt and mismatched evidence.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/45
+
 """Synthetic-only tests of evaluation_audit.py; no simulator or model calls.
 
 Run: python -m unittest test_evaluation_audit -v

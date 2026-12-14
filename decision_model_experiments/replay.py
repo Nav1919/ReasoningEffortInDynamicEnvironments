@@ -1,3 +1,8 @@
+# Verify saved decision-model trajectories and make them available for inspection.
+# Run python -m decision_model_experiments.replay PATH --verify-only. Inputs are JSON or gzip logs and the pinned RealtimeGym simulator. Verification consumes recorded actions without inference.
+# Tests: tests/test_decision_replay.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54
+
 """Verify and inspect saved decision-model Freeway episodes without inference.
 
 Run from the repository root with the existing Freeway dependencies:
@@ -86,6 +91,8 @@ class ReplayTrace:
                  "Starting seed differs; check the simulator revision")
         _require(plain(observation) == initial,
                  "Starting state differs; check the simulator revision")
+        # Record the initial board as well as each resulting board so index 0
+        # remains a valid view even for an episode with no actions.
         states = [ReplayState.capture(env)]
         collisions = 0
         cycles = {cycle["id"]: cycle for cycle in episode["observer_cycles"]}

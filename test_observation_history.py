@@ -1,3 +1,8 @@
+# Verify observation_history.py retrieval, copy isolation and demo output.
+# Usage: python -m unittest test_observation_history -v.
+# Synthetic history entries and bounded real simulator runs.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/44
+
 """Behavior/failure checks and bounded real-simulator snapshot demonstration.
 
 Run: python -m unittest test_observation_history -v; no model calls or downloads.

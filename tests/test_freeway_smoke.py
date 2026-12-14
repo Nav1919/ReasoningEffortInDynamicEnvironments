@@ -1,3 +1,10 @@
+# Validate scripts/freeway_smoke.py.
+# Fake environments cover boundary cases, then an independent pinned simulator
+#   subprocess is compared with the saved ten-step fixture.
+# Run: python -m unittest discover -s tests -p test_freeway_smoke.py -v
+# Use the historical Python 3.13.5 smoke runtime.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/37
+
 """Validate runner settings, tuple semantics and real Freeway repeatability.
 
 Run: python -m unittest discover -s tests -v (pinned runtime on PYTHONPATH).

@@ -1,3 +1,8 @@
+# Validate dtf.runtime, dtf.dry_run, and dtf/run_all.sh with synthetic replies,
+# local cache files and fake shell programs. No model or pod is contacted.
+# Run: python -m unittest discover -s dtf/tests -v
+# Original tests: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66.
+
 """Test cache, health gate and pod trap offline. Run DTF unittest discovery.
 Inputs: fake responses and shell commands. Outputs: assertions and no real deployment.
 """

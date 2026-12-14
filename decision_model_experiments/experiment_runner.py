@@ -1,3 +1,11 @@
+# Run one seeded Freeway episode and record exact agent context and simulator
+#   transitions.
+# Run python -m decision_model_experiments.experiment_runner --help. The reveal schedule uses the named whitespace approximation. Real model modes need the configured local endpoints. Replay consumes the emitted JSON.
+# Tests: tests/test_experiment_runner.py and tests/test_decision_replay.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/61
+
 """Run one discrete Freeway episode with token-reveal time pressure.
 
 The runner owns the episode loop, the reveal schedule, and the actor
@@ -156,6 +164,8 @@ def reveal_prefix_lengths(token_count, time_pressure):
         raise ValueError("token_count cannot be negative")
     if token_count == 0:
         return []
+    # Cap the final prefix at the actual trace length so a partial chunk
+    # cannot reveal words the model never generated.
     n_chunks = math.ceil(token_count / time_pressure)
     return [
         min((index + 1) * time_pressure, token_count)

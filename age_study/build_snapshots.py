@@ -1,3 +1,10 @@
+# Create a reusable snapshot bank from deterministic simulator rollouts for paired reasoning
+# experiments.
+# Use python -m age_study.build_snapshots --help. Seeded Freeway inputs become JSONL observations
+# with replay prefixes, features, and split labels.
+# Added regression coverage: age_study/tests/test_age_regressions.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/73).
+
 """Step 1: save decision states (no model calls).
 
 Scripted rollouts (greedy-safe with random exploration) on Freeway E and H,
@@ -17,8 +24,8 @@ from age_study.common import (DIFFICULTY_ENV, build_prompt, complexity_features,
                               make_env, plain, player_y, split_of)
 
 
-def rollout_snapshots(difficulty, seed, rollout, rng, every, max_turn, eps):
-    env, actual = make_env(difficulty, seed)
+def rollout_snapshots(difficulty, seed, rollout, rng, every, max_turn, eps, *, env_factory=None):
+    env, actual = (env_factory or make_env)(difficulty, seed)
     prefix, out = "", []
     while not env.terminal and env.game_turn < max_turn:
         y = player_y(env)
@@ -40,14 +47,15 @@ def rollout_snapshots(difficulty, seed, rollout, rng, every, max_turn, eps):
     return out
 
 
-def build(per_source, rollouts, every, max_turn, eps, seed):
+def build(per_source, rollouts, every, max_turn, eps, seed, *,
+          env_seeds=range(8), env_factory=None, split_for=split_of):
     rng = random.Random(seed)
     records = []
     for difficulty in ("E", "H"):
-        for env_seed in range(8):
+        for env_seed in env_seeds:
             pool, seen = [], set()
             for r in range(rollouts):
-                for rec in rollout_snapshots(difficulty, env_seed, r, rng, every, max_turn, eps):
+                for rec in rollout_snapshots(difficulty, env_seed, r, rng, every, max_turn, eps, env_factory=env_factory):
                     if rec["dyn_key"] not in seen:
                         seen.add(rec["dyn_key"])
                         pool.append(rec)
@@ -63,7 +71,8 @@ def build(per_source, rollouts, every, max_turn, eps, seed):
                         chosen.append(by_y[y].pop())
             for rec in chosen:
                 rec.pop("dyn_key")
-                rec["split"] = split_of(env_seed)
+                # All checkpoints from this initial world inherit its data split.
+                rec["split"] = split_for(env_seed)
                 rec["source"] = f"{difficulty}-s{env_seed}-r{rec['rollout']}"
                 rec["id"] = f"{difficulty}-s{env_seed}-t{rec['turn']}-{len(records)}"
                 records.append(rec)

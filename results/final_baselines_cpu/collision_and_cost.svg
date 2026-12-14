@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="662.4pt" height="266.4pt" viewBox="0 0 662.4 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T10:25:23.593949</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4
+L 662.4 266.4
+L 662.4 0
+L 0 0
+z
+" style="fill: #faf8f2"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 29.808 107.6256
+L 234.75456 107.6256
+L 234.75456 79.92
+L 29.808 79.92
+z
+" style="fill: #e5edf1; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="50.302656" y="96.889988" transform="rotate(-0 50.302656 96.889988)">Strategy</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 234.75456 107.6256
+L 355.31136 107.6256
+L 355.31136 79.92
+L 234.75456 79.92
+z
+" style="fill: #e5edf1; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="343.25568" y="96.890456" transform="rotate(-0 343.25568 96.890456)">Mean collisions</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 355.31136 107.6256
+L 481.896 107.6256
+L 481.896 79.92
+L 355.31136 79.92
+z
+" style="fill: #e5edf1; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="469.237536" y="96.890456" transform="rotate(-0 469.237536 96.890456)">Tokens / call</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 481.896 107.6256
+L 632.592 107.6256
+L 632.592 79.92
+L 481.896 79.92
+z
+" style="fill: #e5edf1; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="617.5224" y="96.890456" transform="rotate(-0 617.5224 96.890456)">Seconds / call</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 29.808 135.3312
+L 234.75456 135.3312
+L 234.75456 107.6256
+L 29.808 107.6256
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="50.302656" y="124.596056" transform="rotate(-0 50.302656 124.596056)">Always advance</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 234.75456 135.3312
+L 355.31136 135.3312
+L 355.31136 107.6256
+L 234.75456 107.6256
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="343.25568" y="124.595588" transform="rotate(-0 343.25568 124.595588)">0.50</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 355.31136 135.3312
+L 481.896 135.3312
+L 481.896 107.6256
+L 355.31136 107.6256
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="469.237536" y="124.595588" transform="rotate(-0 469.237536 124.595588)">—</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 481.896 135.3312
+L 632.592 135.3312
+L 632.592 107.6256
+L 481.896 107.6256
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="617.5224" y="124.595588" transform="rotate(-0 617.5224 124.595588)">—</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 29.808 163.0368
+L 234.75456 163.0368
+L 234.75456 135.3312
+L 29.808 135.3312
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="50.302656" y="152.301656" transform="rotate(-0 50.302656 152.301656)">Greedy controller</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 234.75456 163.0368
+L 355.31136 163.0368
+L 355.31136 135.3312
+L 234.75456 135.3312
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="343.25568" y="152.301188" transform="rotate(-0 343.25568 152.301188)">0.45</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 355.31136 163.0368
+L 481.896 163.0368
+L 481.896 135.3312
+L 355.31136 135.3312
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="469.237536" y="152.301188" transform="rotate(-0 469.237536 152.301188)">—</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 481.896 163.0368
+L 632.592 163.0368
+L 632.592 135.3312
+L 481.896 135.3312
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="617.5224" y="152.301188" transform="rotate(-0 617.5224 152.301188)">—</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 29.808 190.7424
+L 234.75456 190.7424
+L 234.75456 163.0368
+L 29.808 163.0368
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="50.302656" y="180.007256" transform="rotate(-0 50.302656 180.007256)">Quick LLM</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 234.75456 190.7424
+L 355.31136 190.7424
+L 355.31136 163.0368
+L 234.75456 163.0368
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="343.25568" y="180.006788" transform="rotate(-0 343.25568 180.006788)">0.50</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 355.31136 190.7424
+L 481.896 190.7424
+L 481.896 163.0368
+L 355.31136 163.0368
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="469.237536" y="180.006788" transform="rotate(-0 469.237536 180.006788)">2.00</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 481.896 190.7424
+L 632.592 190.7424
+L 632.592 163.0368
+L 481.896 163.0368
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="617.5224" y="180.006788" transform="rotate(-0 617.5224 180.006788)">12.16</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 29.808 218.448
+L 234.75456 218.448
+L 234.75456 190.7424
+L 29.808 190.7424
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="50.302656" y="207.712856" transform="rotate(-0 50.302656 207.712856)">Budgeted deliberate LLM</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 234.75456 218.448
+L 355.31136 218.448
+L 355.31136 190.7424
+L 234.75456 190.7424
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="343.25568" y="207.712388" transform="rotate(-0 343.25568 207.712388)">0.55</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 355.31136 218.448
+L 481.896 218.448
+L 481.896 190.7424
+L 355.31136 190.7424
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="469.237536" y="207.712388" transform="rotate(-0 469.237536 207.712388)">128.00</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 481.896 218.448
+L 632.592 218.448
+L 632.592 190.7424
+L 481.896 190.7424
+z
+" style="fill: #faf8f2; stroke: #faf8f2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313a" x="617.5224" y="207.712388" transform="rotate(-0 617.5224 207.712388)">10.71</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="29.808" y="29.304" transform="rotate(-0 29.808 29.304)">Freeway collisions and inference cost</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="29.808" y="55.944" transform="rotate(-0 29.808 55.944)">20 matched snapshots per strategy · Up to 5 turns</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313a" x="29.808" y="241.092" transform="rotate(-0 29.808 241.092)">Tokens include reasoning. CPU latency is elapsed time per model call.</text>
+  </g>
+ </g>
+</svg>

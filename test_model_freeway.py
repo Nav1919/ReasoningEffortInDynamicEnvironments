@@ -1,3 +1,8 @@
+# Verify run_model_freeway.py action parsing and prompts.
+# Usage: python -m unittest test_model_freeway -v.
+# In-memory responses and board fixtures, with no Ollama call.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 # Small regression checks for the boundary between model text and game actions.
 # They do not call Ollama and cannot be mistaken for episode performance.
 import copy

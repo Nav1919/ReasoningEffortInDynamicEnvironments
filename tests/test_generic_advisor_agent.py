@@ -1,3 +1,9 @@
+# Validate decision_model_experiments/generic_advisor_agent.py.
+# In-memory observations check deterministic default and custom advice without
+#   inference.
+# Run: python -m unittest discover -s tests -p test_generic_advisor_agent.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58
+
 # Offline checks for the fixed Freeway advice. No model client is involved.
 import unittest
 

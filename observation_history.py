@@ -1,3 +1,9 @@
+# Keep exact-turn snapshots for episode-local delay experiments.
+# Usage: python observation_history.py --help.
+# Stores and returns copies to isolate previous observations.
+# Tests: test_observation_history.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/44
+
 """Deep-copying, episode-local observation snapshots indexed by caller turns.
 
 Import ObservationHistory; append(turn, observation, terminal=False), then

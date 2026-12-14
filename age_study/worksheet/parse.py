@@ -1,3 +1,9 @@
+# Extract action lines and the final selected move so worksheets remain diagnosable even when
+# partially malformed.
+# Import parse_worksheet(text). Only visible reply text is required. Parsed records include a
+# format flag and diagnostics.
+# Tests: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Parse worksheet replies. Import parse_worksheet(text).
 Input: visible reply text. Output: parsed move lines, answer, format flag and
 diagnostics. Malformed replies return partial results.

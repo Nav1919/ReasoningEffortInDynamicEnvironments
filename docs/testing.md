@@ -1,71 +1,85 @@
-# Check the saved Freeway experiments
+# Run the offline checks
 
-First follow the installation steps in the README. Then run:
+The offline suite checks simulator transitions, model adapters with fake
+responses, research output contracts, and saved evidence. It makes no model
+requests. Start with the [standard Python 3.13.2 environment](user-guide.md#install-the-standard-environment).
 
-```sh
-python -m unittest discover -v
-```
+## Run every offline suite
 
-Also run the separate offline suite under `tests/`, including the Freeway
-smoke suite:
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-Root-level discovery does not recurse into the non-package `tests/` folder,
-so both commands are needed. The Freeway smoke suite requires the
-[pinned headless runtime](freeway-setup.md).
-
-The saved-Freeway checks run without Ollama or model downloads. They check
-the game rules, action parsing, timing calculations, and all 15 saved game replays.
-They also rebuild the saved tables in a temporary folder and check every published
-file against its saved checksum. Deliberately damaged records must fail replay.
-`tests/test_decision_models.py` adds offline checks for the shared Ollama
-reasoning and instant-model clients and strict action parsing.
-`tests/test_observer_agent.py` stubs that client and checks the observer
-prompt asks for reasoning only.
-`tests/test_advisor_agent.py` checks the advisor prompt asks for a lane
-forecast several turns ahead and that `advise` returns the final answer
-without the reasoning trace. `tests/test_generic_advisor_agent.py` checks the fixed
-advice string.
-`tests/test_actor_agent.py` stubs the same client and checks the actor
-asks for only U/D/S, rejects prose or truncated replies, and falls back to S.
-`tests/test_reasoning_actor_agent.py` checks the Qwen actor uses the same
-board reading, calls the reasoning model, accepts only a finished letter,
-and falls back to S.
-`tests/test_experiment_runner.py` checks the runner-owned reveal schedule
-(`x=10`, `time_pressure=3` → prefixes of length 3, 6, 9, 10; empty or
-short traces do not invent extra steps) using the named `whitespace`
-approximation, and that `build_actor_context` includes the live observation
-in every experiment and adds advice or an observer trace for `--advisor`,
-`--generic`, and `--observer`. It also runs the episode loop with stub
-agents: `--state` never calls a second model; the inner loop uses the
-actual token count and asks again after that text is fully revealed;
-ending mid-trace does not call `act` again; a stubbed episode writes the
-expected JSON keys; and a RealtimeGym reset/step smoke uses those stubs.
-Those tests also do not call Ollama.
-`tests/test_run_experiment_suite.py` stubs that runner and checks the matched
-comparison: player y over time, final scores kept inside one environment seed,
-and per-seed move distributions. It does not call a model.
+The historical smoke replay also compares the runtime versions recorded in
+its fixture. It needs Python **3.13.5**, NumPy **2.2.6**, pygame **2.6.1**, and
+the pinned RealtimeGym source. Leave the standard environment active while
+creating a separate smoke environment. Replace `/path/to/python3.13.5` with
+the full path to that interpreter:
 
 ```sh
-python -m unittest tests.test_decision_models tests.test_observer_agent tests.test_advisor_agent tests.test_generic_advisor_agent tests.test_actor_agent tests.test_reasoning_actor_agent tests.test_experiment_runner tests.test_run_experiment_suite -v
+smoke_work=$(mktemp -d)
+smoke_source="$smoke_work/RealtimeGym"
+revision=3d5b3ef37dafee25ca2e8d2e8d71f5fe842eda7b
+/path/to/python3.13.5 -m venv "$smoke_work/venv"
+"$smoke_work/venv/bin/python" -m pip install -r requirements-freeway-smoke.txt
+git init -q "$smoke_source"
+git -C "$smoke_source" fetch --depth 1 https://github.com/SALT-NLP/RealtimeGym.git "$revision"
+git -C "$smoke_source" checkout --detach "$revision"
+python scripts/verify_offline.py \
+  --smoke-python "$smoke_work/venv/bin/python" \
+  --smoke-pythonpath "$smoke_source/src"
 ```
 
-For example, changing a saved collision from true to false must be detected.
-These checks confirm that the saved results can be checked. They do not show that
-the AI plays well. The same command runs automatically for each pull request.
+The verifier uses headless SDL and prints counts for each of the eight suites.
+It returns a failing status if any suite fails or collects no tests. Hosted
+CI invokes the same verifier in stages so it can finish the historical check
+before switching Python versions. [Workflow](../.github/workflows/offline-tests.yml)
+· [Historical smoke setup](freeway-setup.md)
 
+## Run targeted offline checks
 
-Decision-model trace replay adds offline integrity and GUI checks:
+Use these from the standard environment. The historical smoke suite is
+included through the separate runtime above. For individual suites on a
+headless machine, set `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=dummy`, and
+`PYGAME_HIDE_SUPPORT_PROMPT=1`.
+
+| Suite | Command |
+|---|---|
+| All standard suites | `python scripts/verify_offline.py --standard-only` |
+| Core Freeway and audits | `python scripts/verify_offline.py --suite root` |
+| Decision models, setup, and verifier | `python scripts/verify_offline.py --suite decision-model` |
+| Observation age and CPU baselines | `python scripts/verify_offline.py --suite observation-age` |
+| Worksheets | `python scripts/verify_offline.py --suite worksheet` |
+| Anticipatory reasoning | `python scripts/verify_offline.py --suite anticipatory` |
+| Diagnose-then-Fix | `python scripts/verify_offline.py --suite diagnose-then-fix` |
+| Frozen actor/advisor baselines | `python scripts/verify_offline.py --suite frozen-baselines` |
+
+For a single file, run `python -m unittest discover -s tests -p 'test_decision_replay.py' -v`,
+for example. The replay tests use deterministic simulator moves and synthetic
+model text. They validate recorded prompts, detect damaged logs, and exercise
+the debugger with dummy SDL drivers. [Replay guide](../decision_model_experiments/replay.md)
+
+The [baseline report](offline-verification-baseline.md) records what the
+original root-only discovery omitted. The [regression validation report](development/regression-validation.md)
+records the expanded local suite, and the [source-to-test index](development/source-documentation.md)
+lists exact test files and corresponding PRs.
+
+## Actor–advisor submission validation (December 14, 2026)
+
+From the repository root in the standard environment:
 
 ```sh
-python -m unittest discover -s tests -p 'test_decision_replay.py' -v
+python scripts/verify_offline.py --standard-only
+python -m train_efficient_reasoning.analysis.actor_advisor --output-dir /tmp/actor-advisor-analysis
+python -m decision_model_experiments.replay train_efficient_reasoning/evidence/actor_advisor_30/trajectories/seed_1_tp_64.json.gz --verify-only
 ```
 
-`tests/test_decision_replay.py` uses real seeded simulator transitions and explicitly
-synthetic model text. It rejects damaged evidence, retains partial/failed episodes,
-checks exact saved prompts and revealed reasoning, and exercises pygame input and
-rendering through dummy SDL drivers. See the [replay guide](../decision_model_experiments/replay.md)
-and [actual validation record](../decision_model_experiments/replay-handoff.md).
+The first command exercises seven standard suites. This audit passed 411 tests
+(407 unchanged tests and four new saved-analysis checks), with zero failures,
+errors or skips. The new checks reject incomplete/duplicate/missing cells,
+retain timeouts in the five-map denominator, replay all 30 raw episodes and
+reject disagreement with published metrics. Exact output, the Python/runtime
+versions, and limits are in the [validation handoff](actor-advisor-validation.md).
+The historical smoke suite was not rerun on its required separate runtime;
+these counts do not replace earlier eight-suite or coverage records.
+
+The older `anticipatory-reasoning` branch has no `scripts/verify_offline.py`
+or frozen-baselines package. Use the exact main-based PR revision for these
+commands. The report PDF and ablation evidence are on a separate version;
+see [the report handoff](final-report.md) for explicit links.

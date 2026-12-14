@@ -1,3 +1,9 @@
+# Compare observation-only answers with pinned simulator transitions using saved development
+# states.
+# Run python -m age_study.worksheet.check_answer_key --help. Snapshot JSONL provides seed and
+# prefix, and the checker reports per-split agreement.
+# Tests: age_study/worksheet/tests/test_answer_key.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65).
+
 """Check worksheet collision labels against replayed Freeway states.
 
 Run python -m age_study.worksheet.check_answer_key [snapshots.jsonl].

@@ -1,3 +1,7 @@
+# Apply interventions without changing the input setup. Worked examples come
+# from the training split so evaluation boards cannot inform a repair prompt.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Define the five Freeway interventions. Import Setup, MENU, apply_fix.
 Inputs: immutable setup and menu choice. Output: a new setup and train-only examples.
 """

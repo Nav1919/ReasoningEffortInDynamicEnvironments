@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Orchestrate live DTF stages and publication on an already configured pod.
+# Use the invocation below and see dtf/RUNBOOK.md for the external prerequisites.
+# Offline lifecycle tests: dtf/tests/test_runtime.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Gap: real provider, pod, and publishing checks require infrastructure.
+
 # Run the bounded DTF suite on a pod: bash dtf/run_all.sh FORK_URL RESULTS_BRANCH [MAX_HOURS].
 # Inputs: endpoint configuration, FIXER_API_KEY, GITHUB_TOKEN, RUNPOD_POD_ID.
 # Outputs: stage logs and cache in a results commit; pod cleanup after the push attempt.

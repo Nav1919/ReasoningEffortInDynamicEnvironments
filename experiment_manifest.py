@@ -1,3 +1,9 @@
+# Validate study settings before execution.
+# Usage: python experiment_manifest.py --help.
+# Reads JSON and reports schema, identity, seed and configuration violations.
+# Tests: test_experiment_manifest.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/46
+
 """Validate a proposed experiment manifest without simulator imports or inference.
 
 Usage: python experiment_manifest.py MANIFEST.json [COMPARISON.json ...]

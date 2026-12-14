@@ -1,3 +1,10 @@
+# Check observation-only worksheet truth against hand-calculated traffic rules and real simulator
+# transitions.
+# Run python -m unittest discover -s age_study/worksheet/tests -p test_answer_key.py -v. Uses
+# synthetic boards and 20 saved training starts.
+# Covers age_study/worksheet/answer_key.py, age_study/worksheet/check_answer_key.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65.
+
 """Test Freeway worksheets with handmade boards and saved TRAIN snapshots.
 
 Run python -m unittest discover -s age_study/worksheet/tests -v.

@@ -1,3 +1,9 @@
+# Measure observation age and traffic change offline.
+# Usage: python freshness_audit.py --help.
+# Reads saved decisions and reports missing application data separately.
+# Tests: test_freshness_audit.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/42
+
 """Read-only observation-age and traffic-change audit of saved Freeway episodes.
 
 Usage: python freshness_audit.py EPISODE.json[.gz] [...]

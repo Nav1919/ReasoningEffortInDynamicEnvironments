@@ -1,3 +1,8 @@
+# Measure whether equivalent board representations support accurate answers
+# about occupancy, distance, counts, motion, and player position.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Tests: dtf/tests/test_runtime.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Probe board perception. Import run(boards, model_client, setup).
 Inputs: Freeway snapshot records and model client. Output: reading score breakdowns.
 Adapted from shohinirheasarkar/DiagnoseThenFix diagnose/probes.py (a23072bc)
@@ -123,6 +128,7 @@ def run(boards, model_client, setup, example=None):
             answer = json.loads(response.text)["answer"]
         except (ValueError, TypeError, KeyError):
             answer = None
+        # Require both the JSON value and its type: Python considers True == 1.
         correct = type(answer) is type(truth) and answer == truth
         counts[fmt][kind] += correct
         if fmt == setup.board_format:

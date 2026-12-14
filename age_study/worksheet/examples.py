@@ -1,3 +1,9 @@
+# Select seeded train-only examples that illustrate observable collision reasoning without
+# introducing held-out content.
+# Import pick_examples(snapshots, n=3, seed=0). Saved training snapshots become rendered
+# worked-example text.
+# Tests: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Render worked examples. Import pick_examples(snapshots, n=3, seed=0).
 Input: TRAIN snapshots only, example count, and sampling seed.
 Output: rendered examples covering an unsafe U and a slow car in a move's lane.

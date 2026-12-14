@@ -1,3 +1,9 @@
+# Verify pilot trajectories against deterministic simulator transitions.
+# Usage: python replay_freeway.py --help.
+# Reads saved actions and observations; replays with no inference.
+# Tests: test_reproducibility.py, test_evidence_integrity.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 """Verify saved Freeway actions offline against the pinned simulator.
 
 Usage: python replay_freeway.py EPISODE.json[.gz]

@@ -1,3 +1,8 @@
+# Validate evidence checksums and rejection of damaged replay records.
+# Usage: python -m unittest test_evidence_integrity -v.
+# Uses published evidence and corrupted copies without inference.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 """Check saved file integrity and reject damaged game records without AI calls."""
 import copy
 import hashlib

@@ -1,0 +1,76 @@
+{
+  "worksheet": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 512, \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ],
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\\n\\nYour answer was missing the Answer line. Parser error: Line 1: expected a move or Answer: U/S/D. Expected exactly U, S, D, Answer in that order. Reply with only the four-line worksheet block.\"}], \"max_tokens\": 512, \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ],
+  "thinking_unbudgeted": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 8192, \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"chat_template_kwargs\": {\"enable_thinking\": true}}"
+    ],
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\\n\\nYour answer was missing the Answer line. Parser error: Expected exactly U, S, D, Answer in that order. Reply with only the four-line worksheet block.\"}], \"max_tokens\": 512, \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ],
+  "thinking_budget": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 2000, \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"chat_template_kwargs\": {\"enable_thinking\": true}}"
+    ],
+    [
+      "/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"prompt\": \"template\\n<assistant>\\n<think>\\nCheck the destination lane.\\nThen project the next span. \\n\\nTime is up. Write the worksheet now.\\n</think>\\n\\n\", \"max_tokens\": 512}"
+    ],
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\\n\\nYour answer was missing the Answer line. Parser error: Line 1: expected a move or Answer: U/S/D. Expected exactly U, S, D, Answer in that order. Reply with only the four-line worksheet block.\"}], \"max_tokens\": 512, \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ],
+  "dtf_thinking_unbudgeted": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 8192, \"chat_template_kwargs\": {\"enable_thinking\": true}}"
+    ],
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\\n\\nYour answer was missing the Answer line. Parser error: Expected exactly U, S, D, Answer in that order. Reply with only the four-line worksheet block.\"}], \"max_tokens\": 512, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ],
+  "dtf_thinking_budget": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 2000, \"chat_template_kwargs\": {\"enable_thinking\": true}}"
+    ],
+    [
+      "/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"prompt\": \"template\\n<assistant>\\n<think>\\nCheck the destination lane.\\nThen project the next span. \\n\\nTime is up. Write the worksheet now.\\n</think>\\n\\n\", \"max_tokens\": 512}"
+    ],
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\\n\\nYour answer was missing the Answer line. Parser error: Line 1: expected a move or Answer: U/S/D. Expected exactly U, S, D, Answer in that order. Reply with only the four-line worksheet block.\"}], \"max_tokens\": 512, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ],
+  "dtf_worksheet": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 512, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ],
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\\n\\nYour answer was missing the Answer line. Parser error: Line 1: expected a move or Answer: U/S/D. Expected exactly U, S, D, Answer in that order. Reply with only the four-line worksheet block.\"}], \"max_tokens\": 512, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ],
+  "reading": [
+    [
+      "/chat/completions",
+      "{\"model\": \"Qwen/Qwen3-8B\", \"temperature\": 0.6, \"top_p\": 0.95, \"seed\": 7, \"messages\": [{\"role\": \"user\", \"content\": \"BOARD\"}], \"max_tokens\": 16, \"chat_template_kwargs\": {\"enable_thinking\": false}}"
+    ]
+  ]
+}

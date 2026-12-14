@@ -1,3 +1,8 @@
+# Verify freeway_scenarios.py deterministic checkpoint generation and labels.
+# Usage: python -m unittest test_freeway_scenarios -v.
+# Uses a pinned simulator and bounded search as an independent label oracle.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/38
+
 """Check checkpoint replay and bounded labels against independent enumeration.
 
 Run: .venv/bin/python -m unittest test_freeway_scenarios -v. Inputs: local simulator

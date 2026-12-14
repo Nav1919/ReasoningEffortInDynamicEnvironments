@@ -1,0 +1,163 @@
+$ python -m train_efficient_reasoning.run_single_experiment --help
+usage: run_single_experiment.py [-h] --seed {0,1,2,3,4,5,6,7}
+                                --time-pressure TIME_PRESSURE
+                                [--reasoner-model REASONER_MODEL]
+                                [--actor-model ACTOR_MODEL]
+                                --log-path LOG_PATH [--manifest MANIFEST]
+
+Run one frozen-prompt Freeway trajectory, with separate actor/advisor models.
+CLI: python -m train_efficient_reasoning.run_single_experiment --seed 1
+--time-pressure 256 --log-path NEW.json Import run_experiment(...). It returns
+a dictionary with y_max, t, and collisions, plus the saved episode. Callers
+score those values themselves. Inputs: model tags, seed selector and words
+revealed per action. Output: atomic, checkpointed JSON compatible with
+decision_model_experiments.replay. No window or wall-clock environment
+ticking. Tests: tests/test_baselines.py in this package. See README.md for the
+fixed budget, recorded outcome, and prompt provenance.
+
+options:
+  -h, --help            show this help message and exit
+  --seed {0,1,2,3,4,5,6,7}
+  --time-pressure TIME_PRESSURE
+  --reasoner-model REASONER_MODEL
+  --actor-model ACTOR_MODEL
+  --log-path LOG_PATH
+  --manifest MANIFEST   Validate the batch's frozen configuration
+EXIT_CODE=0
+$ python -m train_efficient_reasoning.run_baselines --help
+usage: run_baselines.py [-h] --output-dir OUTPUT_DIR
+                        [--reasoner-model REASONER_MODEL]
+                        [--actor-model ACTOR_MODEL] [--resume]
+                        [--retry-failed]
+
+Run the 6-cutoff x 5-map baseline grid, one episode at a time. CLI: python -m
+train_efficient_reasoning.run_baselines --output-dir NEW_DIR --reasoner-model
+qwen3:8b --actor-model qwen3:8b Inputs: installed models and output folder.
+Outputs: frozen manifest, summary.csv, 30 clearly named replay-compatible
+.json.gz trajectories, and per-job stdout. Each episode is run_experiment in
+this process. --resume continues missing jobs; --retry-failed adds new
+attempts, preserving old records. Tests: tests/test_baselines.py. Hypothesis,
+compute allowance and checks are documented in README.md. This module never
+supplies environment actions.
+
+options:
+  -h, --help            show this help message and exit
+  --output-dir OUTPUT_DIR
+  --reasoner-model REASONER_MODEL
+  --actor-model ACTOR_MODEL
+  --resume
+  --retry-failed
+EXIT_CODE=0
+$ python -m train_efficient_reasoning.create_plots --help
+usage: create_plots.py [-h] --log-dir LOG_DIR --output-dir OUTPUT_DIR
+
+Create offline PNG/SVG figures from validated trajectory logs. CLI: python -m
+train_efficient_reasoning.create_plots --log-dir RUN_DIR --output-dir
+FIGURE_DIR Input: manifest.json and the trajectory JSON logs it names. Those
+logs are the same objects written by run_single_experiment. This does not read
+summary.csv; summary_rows rebuilds the table from the trajectories, so plot
+rows match that CSV. Output: the three-panel baseline figure (caller-scored
+reward, y_max, and collisions), a sweep of the candidate score gamma*(100-t) +
+alpha*y_max - beta*n_collisions on those same completed logs, plus exact
+plotting data and coverage counts. Baseline reward is 100 − t for completed
+episodes only. The sweep plugs logged t, y_max, and collisions into a fixed
+constant grid. It does not fit the constants. Replays completed games and
+rejects mixed settings. Never calls a model. Failed or pending jobs are gaps,
+not zero scores. Tests: tests/test_baselines.py.
+
+options:
+  -h, --help            show this help message and exit
+  --log-dir LOG_DIR
+  --output-dir OUTPUT_DIR
+EXIT_CODE=0
+$ python -m decision_model_experiments.experiment_runner --help
+usage: experiment_runner.py [-h] (--state | --advisor | --observer |
+                            --generic | --domain | --reasoning)
+                            [--time-pressure TIME_PRESSURE] [--guidance]
+                            [--observer-tokens OBSERVER_TOKENS]
+                            [--reasoning-tokens REASONING_TOKENS]
+                            [--qwen-actor] [--seed {0,1,2,3,4,5,6,7}]
+                            [--model MODEL] [--decision-model DECISION_MODEL]
+                            [--model-seed MODEL_SEED] [--thinking {off,on}]
+                            [--board {full,structured}]
+                            [--render | --no-render] [--log-path LOG_PATH]
+
+Run one Freeway episode. The actor always sees the live state. Optionally
+reveal advisor advice, an observer trace, fixed game advice, or a knowledge-
+work framing of the same advice. --reasoning lets the Qwen model choose the
+move itself.
+
+options:
+  -h, --help            show this help message and exit
+  --state               Live state only. No second model.
+  --advisor             Reveal the advisor's final answer, then the live
+                        state. The reasoning trace is not shown.
+  --observer            Reveal the observer trace, thinking included, then the
+                        live state. Add --qwen-actor to let qwen3:8b choose
+                        the move from that trace.
+  --generic             Reveal the fixed Freeway advice, then the live state.
+  --domain              Reveal a fixed knowledge-work framing of Freeway, then
+                        the live state. No second model.
+  --reasoning           qwen3:8b chooses U, D, or S from the live state. The
+                        environment waits for each decision. No advisor,
+                        observer, or System One actor. Add --thinking off for
+                        the same model with no reasoning trace. That actor
+                        evaluates each legal action, then answers ACTION: U,
+                        D, or S.
+  --time-pressure TIME_PRESSURE
+                        New advice or reasoning tokens revealed per
+                        environment step. Unused for --state, and unused for
+                        --reasoning unless --guidance is set. With --guidance,
+                        one qwen3:8b response is split into chunks of this
+                        size. The next response is written only after the
+                        current one has been fully revealed.
+  --guidance            With --reasoning and thinking on, qwen3:8b writes one
+                        response and the runner reveals it --time-pressure
+                        tokens at a time. The prompt states that chunk size.
+                        The generation ceiling stays --reasoning-tokens.
+  --observer-tokens, -x OBSERVER_TOKENS
+                        Advisor or observer generation budget x. Unused for
+                        --state, --generic, --domain, and --reasoning. With
+                        thinking on, this budget is spent on thinking first.
+  --reasoning-tokens REASONING_TOKENS
+                        Generation ceiling for --reasoning. The model may stop
+                        earlier. Default with thinking on: 8192. Default with
+                        thinking off: 256. Unused for other modes.
+  --qwen-actor          With --observer, qwen3:8b chooses U, D, or S from the
+                        revealed reasoning and the live state. That choice
+                        does not think. --time-pressure is how many new
+                        reasoning tokens are shown before each move.
+  --seed {0,1,2,3,4,5,6,7}
+  --model MODEL
+  --decision-model DECISION_MODEL
+                        System One model that chooses U, D, or S (default:
+                        d1).
+  --model-seed MODEL_SEED
+  --thinking {off,on}   Advisor, observer, or reasoning-actor thinking. On
+                        keeps a hidden trace; off asks for the answer
+                        directly. Unused for --state, --generic, and --domain.
+                        The System One actor never sees the advisor's trace
+                        and does not think. For --reasoning, off runs qwen3:8b
+                        with no reasoning trace. It evaluates each legal
+                        action on the current observation, then answers
+                        ACTION: U, D, or S.
+  --board {full,structured}
+  --render, --no-render
+                        Show the pygame Freeway window while the episode runs.
+  --log-path LOG_PATH   JSON output path. Refuses to overwrite an existing
+                        file.
+EXIT_CODE=0
+$ python -m decision_model_experiments.replay train_efficient_reasoning/evidence/actor_advisor_30/trajectories/seed_1_tp_64.json.gz --verify-only
+{
+  "verification": "transitions verified",
+  "verified_steps": 21,
+  "collisions": 10,
+  "episode_error": null
+}
+EXIT_CODE=0
+$ python -m train_efficient_reasoning.create_plots --log-dir train_efficient_reasoning/evidence/actor_advisor_30 --output-dir /private/tmp/actor-advisor-rebuilt-plots
+/private/tmp/actor-advisor-rebuilt-plots/baseline_metrics.png
+/private/tmp/actor-advisor-rebuilt-plots/baseline_metrics.svg
+/private/tmp/actor-advisor-rebuilt-plots/reward_formula_sweep.png
+/private/tmp/actor-advisor-rebuilt-plots/reward_formula_sweep.svg
+EXIT_CODE=0

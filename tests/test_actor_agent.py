@@ -1,3 +1,10 @@
+# Validate decision_model_experiments/actor_agent.py.
+# Prompt parity, legal actions, raw failures, and Stay fallback use mocked transport
+#   responses.
+# Run: python -m unittest discover -s tests -p test_actor_agent.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/57
+
 # Offline checks for the actor prompt, strict parse, and fallback S.
 # They stub the model client and do not call Ollama.
 import inspect

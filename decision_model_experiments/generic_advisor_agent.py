@@ -1,3 +1,9 @@
+# Supply fixed mechanics advice as a no-model control for the learned advisor.
+# Import GenericAdvisorAgent and call advise(observation). It returns its configured
+#   mechanics text on every observation.
+# Tests: tests/test_generic_advisor_agent.py and tests/test_experiment_runner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/58
+
 """Return one fixed Freeway advice string. No model call is made.
 
 The generic advisor is the control for a learned advisor. Every call returns

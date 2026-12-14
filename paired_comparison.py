@@ -1,3 +1,9 @@
+# Summarize comparable quick and deliberate outcomes.
+# Usage: python paired_comparison.py --help.
+# Separates invalid, failed and missing pairs in saved records.
+# Tests: test_paired_comparison.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/43
+
 """Strict offline matched-mode analysis (standard library only).
 
 Run: python paired_comparison.py INPUT.json --output REPORT.json

@@ -1,3 +1,10 @@
+# Compare prompt variants on reachable Freeway states.
+# Usage: python diagnose_freeway.py with local Ollama.
+# Reads simulator observations and prints candidate moves and safety outcomes.
+# Added regression coverage: test_freeway_run_contracts.py
+#   (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/72).
+# Remaining coverage: Live provider availability remains unverified.
+
 """Compare three prompts on four reachable frozen Freeway states via Ollama.
 
 Usage: python diagnose_freeway.py. Output: logs/controlled_freeway_TIMESTAMP.json.

@@ -1,3 +1,7 @@
+# Diagnose the first stage below its threshold. Use scores and examples
+# from validation when forming repair suggestions.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Find the first failing validation stage. Import make_report(results, thresholds).
 Inputs: probe scores and cutoffs. Output: deterministic JSON-able diagnosis.
 """
@@ -25,6 +29,8 @@ def make_report(probe_results, thresholds):
         result = probe_results[first]
         scored = {key: value for key, value in result.get("subcategories", {}).items() if value is not None}
         weakest = min(scored, key=lambda key: (scored[key], key)) if scored else None
+        # Give the fixer examples from distinct validation boards, prioritizing
+        # the weakest subcategory and using a stable tie order.
         candidates = [item for item in result.get("examples", ()) if item.get("split") == "val"]
         candidates.sort(key=lambda item: (item.get("category") != weakest, item["id"],
                                           json.dumps(item, sort_keys=True)))

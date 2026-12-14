@@ -1,3 +1,10 @@
+# Apply the worksheet response contract and optional training examples to the existing board
+# prompt.
+# Import build_prompt(observation, mode, examples=None). worksheet_v1.txt supplies the canonical
+# instructions.
+# Tests: age_study/worksheet/tests/test_worksheet_experiment.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+# Tests: age_study/worksheet/tests/test_thinking_budget.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66, https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/67).
+
 """Build worksheet prompts. Import build_prompt(observation, mode, examples=None).
 Inputs: an observation, worksheet/thinking mode, and optional rendered examples.
 Output: the actor prompt with its reply instructions replaced by the worksheet.

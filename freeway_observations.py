@@ -1,3 +1,9 @@
+# Render the same observable board in six text formats.
+# Usage: python freeway_observations.py --help.
+# Uses simulator coordinates and excludes hidden state.
+# Tests: test_freeway_observations.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/50
+
 """Canonical observable Freeway state and six deterministic text renderers.
 
 Preview: python freeway_observations.py --file data/freeway_scenarios.json --id 0

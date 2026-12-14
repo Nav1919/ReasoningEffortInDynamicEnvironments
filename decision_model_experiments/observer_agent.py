@@ -1,3 +1,11 @@
+# Generate the reasoning trace used by the runner’s observer mode.
+# Import ObserverAgent(client) and call think(observation). The runner controls how
+#   much of the returned trace the actor sees. The client is injectable for offline
+#   tests.
+# Tests: tests/test_observer_agent.py and tests/test_experiment_runner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/40,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54
+
 """Turn a Freeway observation into reusable reasoning advice.
 
 The observer is not the decision model. It writes reasoning only; it does not

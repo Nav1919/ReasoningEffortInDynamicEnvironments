@@ -1,3 +1,10 @@
+# Run a Qwen actor directly, with thinking, or with guided trace reveal.
+# Import ReasoningActorAgent and pass a ModelClient. Each mode has its own expected
+#   action format and retry behavior. Raw attempts are retained for trace inspection.
+# Tests: tests/test_reasoning_actor_agent.py and tests/test_experiment_runner.py.
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/59,
+#   https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/61
+
 """Choose a Freeway action with the Qwen reasoning model.
 
 The reasoning actor plays alone. It receives the same context string as the

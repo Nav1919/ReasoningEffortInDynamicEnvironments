@@ -1,3 +1,9 @@
+# Compute collision labels and car spans for every move from the visible state rather than a live
+# environment handle.
+# Import true_worksheet(observation). See the simulator assumptions below for turn order,
+# wrapping, and lane coordinates.
+# Tests: age_study/worksheet/tests/test_answer_key.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/65).
+
 """Build Freeway collision worksheets using only a saved observation.
 
 Import and call true_worksheet(observation). Input: a Freeway observation

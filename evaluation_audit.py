@@ -1,3 +1,9 @@
+# Validate completeness of held-out evidence.
+# Usage: python evaluation_audit.py --help.
+# Reads manifests and records; reports missing, ineligible or corrupt evidence.
+# Tests: test_evaluation_audit.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/45
+
 """Read-only completeness gate for a proposed held-out audit bundle (stdlib only).
 
 Run: python evaluation_audit.py BUNDLE.json --format json|text --source-root DIR

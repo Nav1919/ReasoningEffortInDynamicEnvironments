@@ -1,3 +1,9 @@
+# Collect or summarize original Freeway pilot data.
+# Usage: python freeway_study.py summarize --output evidence/freeway_20261008.
+# Offline summary uses recorded episodes and pinned simulator; live collection needs Ollama.
+# Tests: test_freeway_study.py, test_reproducibility.py, test_evidence_integrity.py.
+# Testing PR: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/33
+
 """Build, query, run, or summarize reproducible Freeway pilot experiments.
 
 Usage: python freeway_study.py --help; README.md distinguishes offline commands

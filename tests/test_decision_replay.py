@@ -1,3 +1,9 @@
+# Validate decision_model_experiments/replay.py and replay_gui.py.
+# Synthetic model text and real seeded simulator transitions exercise corrupt-log
+#   rejection, terminal states, and pygame navigation with dummy SDL.
+# Run: python -m unittest discover -s tests -p test_decision_replay.py -v
+# Test PRs: https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/54
+
 """Offline replay/debugger regression checks; never call Ollama.
 
 Run: python -m unittest discover -s tests -p 'test_decision_replay.py' -v

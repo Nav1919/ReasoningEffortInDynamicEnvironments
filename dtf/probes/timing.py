@@ -1,3 +1,7 @@
+# Use generated tokens and nominal simulator rates to measure logical delay.
+# Report lane gain relative to the same move applied without that delay.
+# Tests: dtf/tests/test_dtf.py (https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/66).
+
 """Measure response delay and lanes lost. Import run(...) or score shared worksheets.
 Inputs: snapshots, model client and setup. Output: metrics for the six rate/age worlds.
 """
@@ -29,6 +33,7 @@ def score(rows, setup, quick=(), comparison=(), env_factory=common.make_env):
             delay = common.delay_turns(spent, rate)
             other_delay = common.delay_turns(other_tokens.get(board["id"], tokens), rate)
             for age in common.AGES:
+                # Use a common cutoff long enough for both candidate delays.
                 horizon = age + max(delay, other_delay, common.delay_turns(own_max, rate)) + 1 + common.HORIZON_AFTER_ACTION
                 move = action(selected, setup) or "S"
                 timely = replay.evaluate(env, y, age, move, horizon)["utility"]
