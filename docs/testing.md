@@ -59,27 +59,3 @@ The [baseline report](offline-verification-baseline.md) records what the
 original root-only discovery omitted. The [regression validation report](development/regression-validation.md)
 records the expanded local suite, and the [source-to-test index](development/source-documentation.md)
 lists exact test files and corresponding PRs.
-
-## Actor–advisor submission validation (December 14, 2026)
-
-From the repository root in the standard environment:
-
-```sh
-python scripts/verify_offline.py --standard-only
-python -m train_efficient_reasoning.analysis.actor_advisor --output-dir /tmp/actor-advisor-analysis
-python -m decision_model_experiments.replay train_efficient_reasoning/evidence/actor_advisor_30/trajectories/seed_1_tp_64.json.gz --verify-only
-```
-
-The first command exercises seven standard suites. This audit passed 411 tests
-(407 unchanged tests and four new saved-analysis checks), with zero failures,
-errors or skips. The new checks reject incomplete/duplicate/missing cells,
-retain timeouts in the five-map denominator, replay all 30 raw episodes and
-reject disagreement with published metrics. Exact output, the Python/runtime
-versions, and limits are in the [validation handoff](actor-advisor-validation.md).
-The historical smoke suite was not rerun on its required separate runtime;
-these counts do not replace earlier eight-suite or coverage records.
-
-The older `anticipatory-reasoning` branch has no `scripts/verify_offline.py`
-or frozen-baselines package. Use the exact main-based PR revision for these
-commands. The report PDF and ablation evidence are on a separate version;
-see [the report handoff](final-report.md) for explicit links.
