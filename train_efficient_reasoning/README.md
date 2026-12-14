@@ -4,29 +4,30 @@ Five small modules implement a reasoning advisor, a non-thinking actor, a single
 episode, a matched 30-episode sweep, and offline figures. Both roles default to
 `qwen3:8b`; model names can be supplied independently. No training is implemented.
 
-## Quick start on your branch
+## Inspect the saved 30-episode sweep offline
 
-First bring the implementation from `agent/efficient-reasoning-baselines` onto
-your branch. To inspect it before creating the merge commit:
+The implementation is already on `main`; no merge from an agent branch is
+needed. Follow the [standard installation](../docs/user-guide.md#install-the-standard-environment),
+which includes Matplotlib. No model service is needed for this command:
 
 ```sh
-git merge --no-ff --no-commit agent/efficient-reasoning-baselines
-git diff --cached --stat
-git diff --cached
-git commit
+python -m train_efficient_reasoning.analysis.actor_advisor --output-dir /tmp/actor-advisor-analysis
 ```
 
-The original checkout has five empty, untracked placeholder files in this
-folder. If Git reports that they would be overwritten, back up that untracked
-folder under an unused name before merging. Keep any files you have edited.
-The agent has not merged or changed your branch for you.
+It replays all 30 archived trajectories, checks exact agreement with the
+published plotting rows, and writes a six-row table and two contrasting traces.
+See the [evidence inventory](evidence/actor_advisor_30/README.md) and
+[submission audit](../docs/actor-advisor-validation.md). The nested analysis
+package leaves the fingerprinted live-runner files unchanged.
+
+## Run a new sweep (requires inference)
 
 Then, **from the repository root**, with the Ollama application running and
 `qwen3:8b` installed, run:
 
 ```sh
 # Install plotting dependencies once; the project Freeway environment must exist.
-.venv/bin/python -m pip install -r train_efficient_reasoning/requirements.txt
+.venv/bin/python -m pip install -r requirements-freeway.txt
 
 # Start all 30 episodes. Choose a NEW output directory name.
 .venv/bin/python -m train_efficient_reasoning.run_baselines \
@@ -78,6 +79,18 @@ The hypothesis is that larger revealed prefixes expose useful reasoning before
 an action, reducing early collisions and improving reward. A plateau is possible
 once an entire trace fits. These five maps are development starts, not held-out
 evaluation, and one run per map does not establish model-output reproducibility.
+
+## Historical sweep versus current prompts
+
+The published `baselines_8b_run01` sweep was collected December 5, 2026.
+Its advisor template hash is `335d479b24e09d9d4cceea9f66ddecd6241cdb0b65aa6cb93bc3ec91d02a25d1`;
+the current implementation below has a different template. Use the archived
+manifest and exact saved prompts when describing those results. All six
+historical source fingerprints have matching per-file snapshots in
+[evidence](evidence/actor_advisor_30/generation_source/README.md), but no single
+Git commit matching the entire manifest was found. Current code replays the
+saved actions; it does not recreate their original model generations. Do not
+resume this historical batch with current code or relabel it as a new run.
 
 ## Frozen prompts and settings
 
@@ -134,7 +147,7 @@ Use the existing project environment and installed Ollama model; no model is
 downloaded by these scripts. Add plotting dependencies once:
 
 ```sh
-.venv/bin/python -m pip install -r train_efficient_reasoning/requirements.txt
+.venv/bin/python -m pip install -r requirements-freeway.txt
 ```
 
 Additional commands from the repository root:
@@ -243,8 +256,8 @@ Offline checks use synthetic model responses and real simulator replay:
 .venv/bin/python -m unittest train_efficient_reasoning.tests.test_baselines -v
 ```
 
-Code and verification are Codex-assisted. See HANDOFF.md for actual commands,
-failures, live-run coverage, artifact locations, usage and remaining uncertainty.
+Code and verification are Codex-assisted. See the [validation handoff](../docs/actor-advisor-validation.md)
+for actual commands, evidence, costs and remaining uncertainty.
 
 
 ## Byte-fingerprinted implementation files
@@ -268,3 +281,7 @@ simulator replay, and temporary logs. The original suite was added in
 | [`create_plots.py`](create_plots.py) | Validates saved episodes and uses Matplotlib to generate baseline and reward-sweep figures. Use `python -m train_efficient_reasoning.create_plots --help`. Plot inputs are a saved log directory and its manifest. | Frozen-baseline plot tests use real replayed logs and retain missing cells as gaps. |
 
 [PR #76](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/pull/76) proposes a regression test for refusing resume after a source fingerprint mismatch. It uses a temporary manifest and confirms the runner starts no episode and leaves the recorded manifest intact.
+
+Offline analysis: [`analysis/actor_advisor.py`](analysis/actor_advisor.py) reads the saved
+manifest and trajectories and writes aggregates, trace values and figures.
+Checks: [`tests/test_saved_analysis.py`](tests/test_saved_analysis.py).
