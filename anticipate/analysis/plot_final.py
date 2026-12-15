@@ -90,12 +90,51 @@ def figure_c(agg, out):
     fig.savefig(out / "fig_C_all_conditions_live.png"); plt.close(fig)
 
 
+def efficiency_figure(result, out):
+    """Compare compute per game for the same 12 starts in each configuration."""
+    fig, axes = plt.subplots(1, 2, figsize=(8, 2.85), sharey=True, layout="constrained")
+    settings = result["live"]
+    y = np.arange(len(settings))[::-1]
+    labels = [f"{'Medium' if s['speed'] == 1000 else 'Fast'}, {s['budget'] // 1000}k" for s in settings]
+    for ax, metric, divisor, label in zip(
+        axes, ("requests", "tokens"), (1, 1000), ("Inference requests per game", "Generated tokens per game (thousands)")
+    ):
+        for key, label_arm, color, marker, offset in (
+            ("fixed_budget", "Think Now", "#555B66", "o", 0.12),
+            ("anticipatory", "Think Earlier", "#007C83", "s", -0.12),
+        ):
+            mean, low, high = np.array([
+                [s["metrics"][metric][key][stat] for stat in ("mean", "low", "high")]
+                for s in settings
+            ]).T / divisor
+            ax.hlines(y + offset, low, high, color=color, lw=1.2)
+            ax.scatter(mean, y + offset, s=22, marker=marker, color=color, label=label_arm, zorder=3)
+        ax.set_xlabel(label, fontsize=9)
+        ax.set_xlim(left=-1)
+        ax.set_ylim(-0.55, len(y) - 0.45)
+        ax.grid(axis="x", color="#E5E7EB")
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="both", labelsize=9)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(y, labels)
+    axes[1].legend(loc="lower right", frameon=False, fontsize=8)
+    fig.savefig(out / "fig_game_efficiency.pdf")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--agg", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--agg", type=Path)
+    source.add_argument("--game-robustness", type=Path, help="supplemental game_robustness.json")
     parser.add_argument("--out", default=Path("anticipate/figures"), type=Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.game_robustness:
+        efficiency_figure(json.loads(args.game_robustness.read_text(encoding="utf-8")), args.out)
+        print(f"wrote efficiency figure to {args.out}")
+        return
     agg = json.loads(args.agg.read_text())
     style()
     figure_a(agg, args.out); figure_b(agg, args.out); figure_c(agg, args.out)

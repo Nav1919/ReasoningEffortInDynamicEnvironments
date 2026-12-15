@@ -26,7 +26,15 @@ ACTIONS = "USD"
 DELTAS = {"U": 1, "S": 0, "D": -1}
 REFERENCES = ("reflex_only", "code_planner")
 PER_TURN = ("instant", "full_thinking", "fixed_budget", "time_window")
-BUDGETED = ("fixed_budget", "anticipatory")
+# Think Earlier and its two ablations. Each plans several moves into PlanCache.
+#   anticipatory_nowboard: same trigger, lead, plan length and start turn, but
+#     the prompt shows the current board instead of the forecast landing board.
+#   anticipatory_periodic: same forecast landing board, but no hazard trigger;
+#     it plans PERIODIC_MOVES moves whenever no plan is pending or cached.
+ABLATIONS = ("anticipatory_nowboard", "anticipatory_periodic")
+PLANNERS = ("anticipatory", *ABLATIONS)
+BUDGETED = ("fixed_budget", *PLANNERS)
+PERIODIC_MOVES = 10
 VARIANTS = ("A", "B", "C")
 MODEL_SEED = 7
 
@@ -38,7 +46,7 @@ class Condition:
     variant: str = "A"
 
     def __post_init__(self):
-        if self.name not in (*REFERENCES, *PER_TURN, "anticipatory"):
+        if self.name not in (*REFERENCES, *PER_TURN, *PLANNERS):
             raise ValueError(f"Unknown condition: {self.name}")
         if self.variant not in VARIANTS or (self.name in BUDGETED and (self.B is None or self.B < 1)):
             raise ValueError("Invalid prompt variant or thinking budget")
@@ -50,14 +58,24 @@ class Condition:
         if self.name in REFERENCES:
             return None
         budget = self.budget(speed)
-        if self.name == "anticipatory":
+        if self.name in PLANNERS:
             hazard = path["hazard_in"]
-            if not should_start(hazard, budget, speed):
-                return None
             lead = thinking_turns(budget, speed)
-            landing = landing_state(observation, path, lead)
-            n_moves = min(hazard - lead + 1, 10)
-            prompt = plan_prompt(landing, budget, n_moves, land_in=lead, variant=self.variant)
+            if self.name == "anticipatory_periodic":
+                # The reflex path must reach the landing turn (no goal or trap first).
+                if lead >= len(path["heights"]) or path["heights"][lead] == 9:
+                    return None
+                n_moves = PERIODIC_MOVES
+            else:
+                if not should_start(hazard, budget, speed):
+                    return None
+                n_moves = min(hazard - lead + 1, 10)
+            if self.name == "anticipatory_nowboard":
+                prompt = plan_prompt(observation, budget, n_moves, land_in=lead,
+                                     variant=self.variant, board="now")
+            else:
+                landing = landing_state(observation, path, lead)
+                prompt = plan_prompt(landing, budget, n_moves, land_in=lead, variant=self.variant)
             return Request(prompt, self.name, budget, turn + lead, n_moves)
 
         prompt = build_prompt(observation, thinking=self.name != "instant")
@@ -102,7 +120,7 @@ class FakeModel:
 
     def __call__(self, request):
         name = request.condition
-        if name == "anticipatory":
+        if name in PLANNERS:
             return ModelReply("Plan: " + " ".join("D" * request.n_moves), request.budget + 8, 2)
         if name == "time_window":
             return ModelReply("U", request.budget, 2 if request.budget > 1 else 1)
@@ -141,7 +159,7 @@ class VLLMModel:
             return ModelReply(text, tokens or 0, prompt_tokens=usage.get("prompt_tokens"), error=error)
 
         budget = request.budget
-        answer_cap = WORKSHEET_MAX_TOKENS if name == "anticipatory" else FAST_MAX_TOKENS
+        answer_cap = WORKSHEET_MAX_TOKENS if name in PLANNERS else FAST_MAX_TOKENS
         if name == "time_window":
             budget, answer_cap = _window_caps(budget)
 
@@ -153,7 +171,7 @@ class VLLMModel:
         record = generate_variant(
             request.prompt, "thinking_budget", MODEL_SEED, send, tok=self.tok,
             worksheet=False, thinking_budget=budget,
-            force_close=FORCE_PLAN if name == "anticipatory" else FORCE_ANSWER,
+            force_close=FORCE_PLAN if name in PLANNERS else FORCE_ANSWER,
         )
         tokens = record["total_tokens"]
         error = record["error"]

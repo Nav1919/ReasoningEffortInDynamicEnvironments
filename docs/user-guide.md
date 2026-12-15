@@ -32,7 +32,7 @@ The [simulator setup notes](freeway_setup.md) describe the original environment.
 |---|---|
 | Standard offline tests, deterministic replay, and fake pilots | The standard environment |
 | Complete test suite, including historical smoke | A separate Python 3.13.5 runtime with NumPy 2.2.6, pygame 2.6.1, and pinned simulator source. [Setup and command](testing.md#run-every-offline-suite) |
-| Observation-age analysis from scored records | scikit-learn in addition to pandas, NumPy, and Matplotlib. The full offline test lock does not cover this optional dependency. |
+| Observation-age analysis from scored records | The standard environment includes scikit-learn, pandas, NumPy, and Matplotlib. Use the existing scored data or replay the archived model responses first. |
 | Video export | Pillow, ffmpeg, matching replay input, and font files. [Video setup](../anticipate/video/VIDEO_SCRIPT.md) |
 | Live local inference | Ollama and the exact model for the chosen experiment. The original pilot and the matched CPU run use `qwen3:4b-q4_K_M`. Decision-model and frozen actor/advisor runners have their own configuration. |
 | Remote inference | A separately configured service and experiment budget. The linked runbooks document the settings used by their respective studies. [Observation-age runbook](../age_study/RUNPOD.md) · [DTF runbook](../dtf/RUNBOOK.md) |

@@ -1,0 +1,2324 @@
+{
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 473,
+    "unit": "difficulty + seed",
+    "stratified_by": "difficulty",
+    "interval": "95% percentile, pointwise"
+  },
+  "audit": {
+    "records": 2016,
+    "live": 216,
+    "frozen": 1800
+  },
+  "live": [
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "n_pairs": 12,
+      "metrics": {
+        "crossing": {
+          "fixed_budget": {
+            "mean": 0.16666666666666666,
+            "low": 0.0,
+            "high": 0.3333333333333333
+          },
+          "anticipatory": {
+            "mean": 0.9166666666666666,
+            "low": 0.75,
+            "high": 1.0
+          },
+          "difference": {
+            "mean": 0.75,
+            "low": 0.5,
+            "high": 1.0
+          }
+        },
+        "crashes": {
+          "fixed_budget": {
+            "mean": 22.333333333333332,
+            "low": 15.083333333333334,
+            "high": 30.666666666666668
+          },
+          "anticipatory": {
+            "mean": 0.5,
+            "low": 0.0,
+            "high": 1.3333333333333333
+          },
+          "difference": {
+            "mean": -21.833333333333332,
+            "low": -30.166666666666668,
+            "high": -14.666666666666666
+          }
+        },
+        "tokens": {
+          "fixed_budget": {
+            "mean": 92047.33333333333,
+            "low": 78184.0,
+            "high": 100240.83333333333
+          },
+          "anticipatory": {
+            "mean": 1911.9166666666667,
+            "low": 578.3333333333334,
+            "high": 4359.916666666667
+          },
+          "difference": {
+            "mean": -90135.41666666667,
+            "low": -99361.50625,
+            "high": -76231.79375
+          }
+        },
+        "requests": {
+          "fixed_budget": {
+            "mean": 183.66666666666666,
+            "low": 156.0,
+            "high": 200.0
+          },
+          "anticipatory": {
+            "mean": 3.1666666666666665,
+            "low": 1.0,
+            "high": 7.166666666666667
+          },
+          "difference": {
+            "mean": -180.5,
+            "low": -198.50416666666666,
+            "high": -152.83333333333334
+          }
+        }
+      },
+      "jobs_per_game": {
+        "fixed_budget": 91.83333333333333,
+        "anticipatory": 1.5833333333333333
+      }
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "n_pairs": 12,
+      "metrics": {
+        "crossing": {
+          "fixed_budget": {
+            "mean": 0.3333333333333333,
+            "low": 0.16666666666666666,
+            "high": 0.5
+          },
+          "anticipatory": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "difference": {
+            "mean": 0.6666666666666666,
+            "low": 0.5,
+            "high": 0.8333333333333334
+          }
+        },
+        "crashes": {
+          "fixed_budget": {
+            "mean": 10.166666666666666,
+            "low": 7.166666666666667,
+            "high": 13.833333333333334
+          },
+          "anticipatory": {
+            "mean": 0.3333333333333333,
+            "low": 0.08333333333333333,
+            "high": 0.6666666666666666
+          },
+          "difference": {
+            "mean": -9.833333333333334,
+            "low": -13.583333333333334,
+            "high": -6.833333333333333
+          }
+        },
+        "tokens": {
+          "fixed_budget": {
+            "mean": 77321.25,
+            "low": 58503.808333333334,
+            "high": 97979.09791666655
+          },
+          "anticipatory": {
+            "mean": 1943.5,
+            "low": 1239.4166666666667,
+            "high": 2987.3333333333335
+          },
+          "difference": {
+            "mean": -75377.75,
+            "low": -95988.65208333333,
+            "high": -56751.57708333334
+          }
+        },
+        "requests": {
+          "fixed_budget": {
+            "mean": 76.0,
+            "low": 57.916666666666664,
+            "high": 95.5
+          },
+          "anticipatory": {
+            "mean": 1.8333333333333333,
+            "low": 1.1666666666666667,
+            "high": 2.8333333333333335
+          },
+          "difference": {
+            "mean": -74.16666666666667,
+            "low": -93.66666666666667,
+            "high": -56.25
+          }
+        }
+      },
+      "jobs_per_game": {
+        "fixed_budget": 38.833333333333336,
+        "anticipatory": 0.9166666666666666
+      }
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "n_pairs": 12,
+      "metrics": {
+        "crossing": {
+          "fixed_budget": {
+            "mean": 0.3333333333333333,
+            "low": 0.16666666666666666,
+            "high": 0.5
+          },
+          "anticipatory": {
+            "mean": 0.8333333333333334,
+            "low": 0.6666666666666666,
+            "high": 1.0
+          },
+          "difference": {
+            "mean": 0.5,
+            "low": 0.25,
+            "high": 0.75
+          }
+        },
+        "crashes": {
+          "fixed_budget": {
+            "mean": 10.083333333333334,
+            "low": 7.166666666666667,
+            "high": 13.666666666666666
+          },
+          "anticipatory": {
+            "mean": 2.5,
+            "low": 0.16666666666666666,
+            "high": 5.166666666666667
+          },
+          "difference": {
+            "mean": -7.583333333333333,
+            "low": -11.916666666666666,
+            "high": -3.5
+          }
+        },
+        "tokens": {
+          "fixed_budget": {
+            "mean": 23056.5,
+            "low": 16788.166666666668,
+            "high": 30075.166666666668
+          },
+          "anticipatory": {
+            "mean": 3284.5,
+            "low": 738.9166666666666,
+            "high": 6383.916666666667
+          },
+          "difference": {
+            "mean": -19772.0,
+            "low": -27367.483333333334,
+            "high": -13055.083333333334
+          }
+        },
+        "requests": {
+          "fixed_budget": {
+            "mean": 46.0,
+            "low": 33.5,
+            "high": 60.0
+          },
+          "anticipatory": {
+            "mean": 5.833333333333333,
+            "low": 1.3333333333333333,
+            "high": 11.166666666666666
+          },
+          "difference": {
+            "mean": -40.166666666666664,
+            "low": -55.166666666666664,
+            "high": -27.0
+          }
+        }
+      },
+      "jobs_per_game": {
+        "fixed_budget": 23.0,
+        "anticipatory": 2.9166666666666665
+      }
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "n_pairs": 12,
+      "metrics": {
+        "crossing": {
+          "fixed_budget": {
+            "mean": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "anticipatory": {
+            "mean": 0.5833333333333334,
+            "low": 0.5,
+            "high": 0.75
+          },
+          "difference": {
+            "mean": 0.08333333333333333,
+            "low": 0.0,
+            "high": 0.25
+          }
+        },
+        "crashes": {
+          "fixed_budget": {
+            "mean": 6.833333333333333,
+            "low": 5.5,
+            "high": 8.25
+          },
+          "anticipatory": {
+            "mean": 5.75,
+            "low": 4.0,
+            "high": 7.333333333333333
+          },
+          "difference": {
+            "mean": -1.0833333333333333,
+            "low": -2.5,
+            "high": 0.0
+          }
+        },
+        "tokens": {
+          "fixed_budget": {
+            "mean": 20680.333333333332,
+            "low": 17263.416666666668,
+            "high": 25088.833333333332
+          },
+          "anticipatory": {
+            "mean": 2394.1666666666665,
+            "low": 0.0,
+            "high": 5474.0
+          },
+          "difference": {
+            "mean": -18286.166666666668,
+            "low": -22715.333333333332,
+            "high": -14759.916666666666
+          }
+        },
+        "requests": {
+          "fixed_budget": {
+            "mean": 20.333333333333332,
+            "low": 17.0,
+            "high": 24.5
+          },
+          "anticipatory": {
+            "mean": 2.3333333333333335,
+            "low": 0.0,
+            "high": 5.333333333333333
+          },
+          "difference": {
+            "mean": -18.0,
+            "low": -22.333333333333332,
+            "high": -14.583333333333334
+          }
+        }
+      },
+      "jobs_per_game": {
+        "fixed_budget": 10.416666666666666,
+        "anticipatory": 1.1666666666666667
+      }
+    }
+  ],
+  "frozen": [
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "snapshot_pairs": 100,
+      "source_games": {
+        "E2": 10,
+        "E3": 4,
+        "E4": 3,
+        "E5": 8,
+        "E6": 11,
+        "E7": 5,
+        "H2": 6,
+        "H3": 11,
+        "H4": 11,
+        "H5": 11,
+        "H6": 10,
+        "H7": 10
+      },
+      "height_gained": {
+        "mean": 1.7484217171717171,
+        "low": 1.3749810606060604,
+        "high": 2.178038194444444
+      },
+      "crashes": {
+        "mean": -1.8409722222222218,
+        "low": -2.4574037247474747,
+        "high": -1.2962073863636367
+      }
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "snapshot_pairs": 100,
+      "source_games": {
+        "E2": 10,
+        "E3": 4,
+        "E4": 3,
+        "E5": 8,
+        "E6": 11,
+        "E7": 5,
+        "H2": 6,
+        "H3": 11,
+        "H4": 11,
+        "H5": 11,
+        "H6": 10,
+        "H7": 10
+      },
+      "height_gained": {
+        "mean": 0.25606060606060604,
+        "low": -0.23787878787878788,
+        "high": 0.775
+      },
+      "crashes": {
+        "mean": -0.4372474747474748,
+        "low": -0.6428030303030302,
+        "high": -0.26489583333333355
+      }
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "snapshot_pairs": 100,
+      "source_games": {
+        "E2": 10,
+        "E3": 4,
+        "E4": 3,
+        "E5": 8,
+        "E6": 11,
+        "E7": 5,
+        "H2": 6,
+        "H3": 11,
+        "H4": 11,
+        "H5": 11,
+        "H6": 10,
+        "H7": 10
+      },
+      "height_gained": {
+        "mean": 0.046464646464646465,
+        "low": -0.39141414141414144,
+        "high": 0.5489962121212116
+      },
+      "crashes": {
+        "mean": -0.3054292929292929,
+        "low": -0.5046748737373737,
+        "high": -0.1098327020202034
+      }
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "snapshot_pairs": 100,
+      "source_games": {
+        "E2": 10,
+        "E3": 4,
+        "E4": 3,
+        "E5": 8,
+        "E6": 11,
+        "E7": 5,
+        "H2": 6,
+        "H3": 11,
+        "H4": 11,
+        "H5": 11,
+        "H6": 10,
+        "H7": 10
+      },
+      "height_gained": {
+        "mean": 0.15833333333333333,
+        "low": -0.075,
+        "high": 0.4166666666666667
+      },
+      "crashes": {
+        "mean": -0.0375,
+        "low": -0.07916666666666666,
+        "high": 0.0
+      }
+    }
+  ],
+  "live_game_rows": [
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 17,
+      "crashes": 3,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 17062,
+      "requests": 34,
+      "jobs": 17,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 4,
+      "game": "E3",
+      "tokens": 100242,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 48,
+      "max_height": 3,
+      "game": "E4",
+      "tokens": 100270,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 5,
+      "game": "E5",
+      "tokens": 100200,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 25,
+      "max_height": 3,
+      "game": "E6",
+      "tokens": 100256,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 85,
+      "crashes": 12,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 85184,
+      "requests": 170,
+      "jobs": 85,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 50,
+      "max_height": 1,
+      "game": "H2",
+      "tokens": 100200,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 4,
+      "game": "H3",
+      "tokens": 100200,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 33,
+      "max_height": 2,
+      "game": "H4",
+      "tokens": 100354,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 7,
+      "game": "H5",
+      "tokens": 100200,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 6,
+      "game": "H6",
+      "tokens": 100200,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 25,
+      "max_height": 3,
+      "game": "H7",
+      "tokens": 100200,
+      "requests": 200,
+      "jobs": 100,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 12,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E5",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E6",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 20,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H2",
+      "tokens": 1117,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 6
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 21,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H3",
+      "tokens": 1207,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 6
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 5,
+      "max_height": 2,
+      "game": "H4",
+      "tokens": 15879,
+      "requests": 26,
+      "jobs": 13,
+      "plan_turns": 78
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 19,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H5",
+      "tokens": 1275,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 8
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 21,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H6",
+      "tokens": 1107,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 8
+    },
+    {
+      "speed": 1000,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 24,
+      "crashes": 1,
+      "max_height": 9,
+      "game": "H7",
+      "tokens": 2358,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 13
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 12000,
+      "requests": 11,
+      "jobs": 6,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 12026,
+      "requests": 12,
+      "jobs": 6,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 14028,
+      "requests": 14,
+      "jobs": 7,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 11,
+      "max_height": 7,
+      "game": "E5",
+      "tokens": 110349,
+      "requests": 108,
+      "jobs": 56,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 21,
+      "max_height": 3,
+      "game": "E6",
+      "tokens": 127253,
+      "requests": 119,
+      "jobs": 65,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 13755,
+      "requests": 11,
+      "jobs": 7,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 15,
+      "max_height": 5,
+      "game": "H2",
+      "tokens": 102116,
+      "requests": 102,
+      "jobs": 51,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 4,
+      "game": "H3",
+      "tokens": 100100,
+      "requests": 100,
+      "jobs": 50,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 15,
+      "max_height": 7,
+      "game": "H4",
+      "tokens": 115894,
+      "requests": 115,
+      "jobs": 58,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 7,
+      "game": "H5",
+      "tokens": 100100,
+      "requests": 100,
+      "jobs": 50,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 6,
+      "game": "H6",
+      "tokens": 100100,
+      "requests": 100,
+      "jobs": 50,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 20,
+      "max_height": 3,
+      "game": "H7",
+      "tokens": 120134,
+      "requests": 120,
+      "jobs": 60,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 12,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E5",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E6",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 20,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H2",
+      "tokens": 2098,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 5
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 26,
+      "crashes": 1,
+      "max_height": 9,
+      "game": "H3",
+      "tokens": 4209,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 8
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 38,
+      "crashes": 2,
+      "max_height": 9,
+      "game": "H4",
+      "tokens": 8451,
+      "requests": 8,
+      "jobs": 4,
+      "plan_turns": 19
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 19,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H5",
+      "tokens": 2220,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 7
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 29,
+      "crashes": 1,
+      "max_height": 9,
+      "game": "H6",
+      "tokens": 4188,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 13
+    },
+    {
+      "speed": 1000,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 20,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H7",
+      "tokens": 2156,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 9
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 3006,
+      "requests": 6,
+      "jobs": 3,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 3006,
+      "requests": 6,
+      "jobs": 3,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 4008,
+      "requests": 8,
+      "jobs": 4,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 11,
+      "max_height": 7,
+      "game": "E5",
+      "tokens": 34096,
+      "requests": 68,
+      "jobs": 34,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 20,
+      "max_height": 3,
+      "game": "E6",
+      "tokens": 40122,
+      "requests": 80,
+      "jobs": 40,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 3006,
+      "requests": 6,
+      "jobs": 3,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 3,
+      "game": "H2",
+      "tokens": 33066,
+      "requests": 66,
+      "jobs": 33,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 4,
+      "game": "H3",
+      "tokens": 33066,
+      "requests": 66,
+      "jobs": 33,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 14,
+      "max_height": 7,
+      "game": "H4",
+      "tokens": 33122,
+      "requests": 66,
+      "jobs": 33,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 7,
+      "game": "H5",
+      "tokens": 25050,
+      "requests": 50,
+      "jobs": 25,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 6,
+      "game": "H6",
+      "tokens": 25050,
+      "requests": 50,
+      "jobs": 25,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 20,
+      "max_height": 3,
+      "game": "H7",
+      "tokens": 40080,
+      "requests": 80,
+      "jobs": 40,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 12,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E5",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E6",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 30,
+      "crashes": 1,
+      "max_height": 9,
+      "game": "H2",
+      "tokens": 2111,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 6
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 4,
+      "game": "H3",
+      "tokens": 12660,
+      "requests": 24,
+      "jobs": 12,
+      "plan_turns": 31
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 2,
+      "game": "H4",
+      "tokens": 20201,
+      "requests": 34,
+      "jobs": 17,
+      "plan_turns": 16
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 19,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H5",
+      "tokens": 1098,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 5
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 29,
+      "crashes": 1,
+      "max_height": 9,
+      "game": "H6",
+      "tokens": 2187,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 9
+    },
+    {
+      "speed": 250,
+      "budget": 1000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 20,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "H7",
+      "tokens": 1157,
+      "requests": 2,
+      "jobs": 1,
+      "plan_turns": 7
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 4018,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 12,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 4004,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 4004,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 66,
+      "crashes": 6,
+      "max_height": 9,
+      "game": "E5",
+      "tokens": 27018,
+      "requests": 26,
+      "jobs": 14,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E6",
+      "tokens": 4004,
+      "requests": 4,
+      "jobs": 2,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": true,
+      "turns_to_goal": 19,
+      "crashes": 1,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 7933,
+      "requests": 7,
+      "jobs": 4,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 3,
+      "game": "H2",
+      "tokens": 34034,
+      "requests": 34,
+      "jobs": 17,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 4,
+      "game": "H3",
+      "tokens": 34034,
+      "requests": 34,
+      "jobs": 17,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 9,
+      "max_height": 7,
+      "game": "H4",
+      "tokens": 37127,
+      "requests": 36,
+      "jobs": 19,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 7,
+      "game": "H5",
+      "tokens": 26026,
+      "requests": 26,
+      "jobs": 13,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 6,
+      "game": "H6",
+      "tokens": 26026,
+      "requests": 26,
+      "jobs": 13,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "fixed_budget",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 10,
+      "max_height": 7,
+      "game": "H7",
+      "tokens": 39936,
+      "requests": 39,
+      "jobs": 20,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E2",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E3",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 13,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E4",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 12,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E5",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E6",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 11,
+      "crashes": 0,
+      "max_height": 9,
+      "game": "E7",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 3,
+      "game": "H2",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 16,
+      "max_height": 4,
+      "game": "H3",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 9,
+      "max_height": 6,
+      "game": "H4",
+      "tokens": 18479,
+      "requests": 18,
+      "jobs": 9,
+      "plan_turns": 18
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 7,
+      "game": "H5",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": false,
+      "turns_to_goal": null,
+      "crashes": 12,
+      "max_height": 6,
+      "game": "H6",
+      "tokens": 0,
+      "requests": 0,
+      "jobs": 0,
+      "plan_turns": 0
+    },
+    {
+      "speed": 250,
+      "budget": 2000,
+      "arm": "anticipatory",
+      "reached_goal": true,
+      "turns_to_goal": 76,
+      "crashes": 4,
+      "max_height": 9,
+      "game": "H7",
+      "tokens": 10251,
+      "requests": 10,
+      "jobs": 5,
+      "plan_turns": 15
+    }
+  ],
+  "fast_2000": {
+    "lead_turns": 8,
+    "hard_games": [
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 16,
+        "max_height": 3,
+        "game": "H2",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "6": 17,
+          "5": 17,
+          "4": 17,
+          "3": 17,
+          "2": 16,
+          "1": 16
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 16,
+        "max_height": 4,
+        "game": "H3",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "6": 17,
+          "5": 17,
+          "4": 17,
+          "3": 17,
+          "2": 16,
+          "1": 16
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 9,
+        "max_height": 6,
+        "game": "H4",
+        "tokens": 18479,
+        "requests": 18,
+        "jobs": 9,
+        "plan_turns": 18,
+        "hazards": {
+          "10": 9,
+          "9": 9,
+          "8": 9,
+          "7": 9,
+          "6": 9,
+          "5": 9,
+          "4": 9,
+          "3": 9,
+          "2": 9,
+          "1": 9
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 12,
+        "max_height": 7,
+        "game": "H5",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "8": 13,
+          "7": 13,
+          "6": 13,
+          "5": 13,
+          "4": 12,
+          "3": 12,
+          "2": 12,
+          "1": 12
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 12,
+        "max_height": 6,
+        "game": "H6",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "8": 13,
+          "7": 13,
+          "6": 13,
+          "5": 13,
+          "4": 12,
+          "3": 12,
+          "2": 12,
+          "1": 12
+        }
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 76,
+        "crashes": 4,
+        "max_height": 9,
+        "game": "H7",
+        "tokens": 10251,
+        "requests": 10,
+        "jobs": 5,
+        "plan_turns": 15,
+        "hazards": {
+          "10": 5,
+          "9": 5,
+          "8": 5,
+          "7": 5,
+          "6": 5,
+          "5": 10,
+          "4": 10,
+          "3": 9,
+          "2": 9,
+          "1": 4
+        }
+      }
+    ],
+    "hard_hazard_turns": 557,
+    "hard_eligible_turns": 14,
+    "code_search": [
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E2",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E3",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 13,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E4",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 12,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E5",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E6",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E7",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 20,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "H2",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "6": 1,
+          "5": 1,
+          "4": 1,
+          "3": 1,
+          "2": 1
+        }
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 21,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "H3",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "6": 1,
+          "5": 2,
+          "4": 2,
+          "3": 2,
+          "2": 2
+        }
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 19,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "H4",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "10": 1,
+          "9": 1,
+          "8": 1,
+          "7": 1,
+          "6": 1,
+          "5": 1,
+          "4": 1,
+          "3": 1,
+          "2": 1
+        }
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 19,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "H5",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "8": 1,
+          "7": 1,
+          "6": 1,
+          "5": 1,
+          "4": 1,
+          "3": 1,
+          "2": 1
+        }
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 21,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "H6",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "8": 1,
+          "7": 1,
+          "6": 1,
+          "5": 1,
+          "4": 1,
+          "3": 1,
+          "2": 1
+        }
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 20,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "H7",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "10": 1,
+          "9": 1,
+          "8": 1,
+          "7": 1,
+          "6": 1,
+          "5": 2,
+          "4": 2,
+          "3": 2,
+          "2": 1
+        }
+      }
+    ],
+    "default_rule": [
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E2",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E3",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 13,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E4",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 12,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E5",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E6",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": true,
+        "turns_to_goal": 11,
+        "crashes": 0,
+        "max_height": 9,
+        "game": "E7",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {}
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 16,
+        "max_height": 3,
+        "game": "H2",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "6": 17,
+          "5": 17,
+          "4": 17,
+          "3": 17,
+          "2": 16,
+          "1": 16
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 16,
+        "max_height": 4,
+        "game": "H3",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "6": 17,
+          "5": 17,
+          "4": 17,
+          "3": 17,
+          "2": 16,
+          "1": 16
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 9,
+        "max_height": 7,
+        "game": "H4",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "10": 9,
+          "9": 9,
+          "8": 9,
+          "7": 9,
+          "6": 9,
+          "5": 9,
+          "4": 9,
+          "3": 9,
+          "2": 9,
+          "1": 9
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 12,
+        "max_height": 7,
+        "game": "H5",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "8": 13,
+          "7": 13,
+          "6": 13,
+          "5": 13,
+          "4": 12,
+          "3": 12,
+          "2": 12,
+          "1": 12
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 12,
+        "max_height": 6,
+        "game": "H6",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "8": 13,
+          "7": 13,
+          "6": 13,
+          "5": 13,
+          "4": 12,
+          "3": 12,
+          "2": 12,
+          "1": 12
+        }
+      },
+      {
+        "reached_goal": false,
+        "turns_to_goal": null,
+        "crashes": 10,
+        "max_height": 7,
+        "game": "H7",
+        "tokens": 0,
+        "requests": 0,
+        "jobs": 0,
+        "plan_turns": 0,
+        "hazards": {
+          "10": 10,
+          "9": 10,
+          "8": 10,
+          "7": 10,
+          "6": 10,
+          "5": 10,
+          "4": 10,
+          "3": 10,
+          "2": 10,
+          "1": 10
+        }
+      }
+    ]
+  },
+  "input_sha256": "b3db28ed5ad352a906a1b291d14bfa159cd176602132ccaecb0d547b5c343011"
+}

@@ -59,3 +59,7 @@ The [baseline report](offline-verification-baseline.md) records what the
 original root-only discovery omitted. The [regression validation report](development/regression-validation.md)
 records the expanded local suite, and the [source-to-test index](development/source-documentation.md)
 lists exact test files and corresponding PRs.
+
+The [submission validation record](submission-validation.md) gives the current
+checkout's suite counts and reproduction checks. Its test total is separate from
+the historical coverage figures in the report.

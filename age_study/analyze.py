@@ -2,8 +2,8 @@
 # settings on validation, and report the specified split.
 # Use python -m age_study.analyze --help. Reads scored JSONL and writes tables and figures using
 # pandas, scikit-learn, and Matplotlib.
-# No direct tests. Phase 2D testing gap: selector split isolation, paired estimates, and
-# deterministic summaries.
+# Unit checks: age_study/tests/test_selector_analysis.py covers fitting, decision selection,
+# training-only token estimates, and paired trajectory resampling.
 
 """Step 4: fit selectors on train, tune on val, report on test. No LLM calls.
 
@@ -54,7 +54,8 @@ N_BOOT = 2000
 
 
 def load(data):
-    rows = [json.loads(l) for l in open(Path(data) / "scored.jsonl")]
+    with (Path(data) / "scored.jsonl").open(encoding="utf-8") as scored:
+        rows = [json.loads(line) for line in scored]
     mean_delib = float(np.mean([r["cands"]["deliberate"]["tokens"] for r in rows
                                 if r["split"] == "train"]))
     recs = []
