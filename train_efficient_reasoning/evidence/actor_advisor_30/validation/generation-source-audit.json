@@ -1,0 +1,24 @@
+{
+  "note": "Per-file matches do not establish one exact generating commit; absence can reflect uncommitted code at collection time.",
+  "matches": {
+    "__init__.py": [
+      "86aa52c8132f69ce1ab4bf34c8ab34e79f034e72"
+    ],
+    "actor.py": [
+      "3caddb0cbdc588cd4116588a9aabee0828c48ed3"
+    ],
+    "advisor.py": [
+      "3caddb0cbdc588cd4116588a9aabee0828c48ed3"
+    ],
+    "create_plots.py": [
+      "244b8694de69b805a3a9ddf255e61e22947f6e9f"
+    ],
+    "run_baselines.py": [
+      "09002d40ae687d25b32cba1bc2a203948315d311"
+    ],
+    "run_single_experiment.py": [
+      "95649aaeefac9443f541ac8f7c7bde58c9d4a7bc"
+    ]
+  },
+  "all_manifest_files_match_commits": []
+}

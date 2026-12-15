@@ -1,0 +1,11 @@
+{
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:07:20) [Clang 20.1.8 ]",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.3",
+  "pygame": "2.6.1",
+  "matplotlib": "3.11.2",
+  "simulator_source_sha256": "9a0a252cb1db44830920268f745f0dadd3a00e4ccbe6863b36a38daa3126367a",
+  "audit_date": "2026-12-14",
+  "base_commit": "3669d64cd6f65f68660fc630de9c51e967a3f6d8",
+  "offline_only": true
+}

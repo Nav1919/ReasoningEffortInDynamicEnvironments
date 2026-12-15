@@ -1,9 +1,9 @@
 # Reasoning Effort in Dynamic Environments
 
 Shohini Rhea Sarkar · Pranav Panicker · Akash Wudali<br>
-University of Maryland · Course project
+University of Maryland · CMSC473 course project
 
-[Final report (PDF)](docs/report/main.pdf) · [Deliverables and report guide](docs/final-report.md) · [User guide](docs/user-guide.md) · [Offline tests](docs/testing.md) · [Source-to-test index](docs/development/source-documentation.md) · [Final presentation](https://www.canva.com/design/DAHdD35WrdI/hfNGkPw674-_fTQUditsqQ/edit)
+[Final report (PDF)](docs/report/main.pdf) · [Deliverables and report guide](docs/final-report.md) · [User guide](docs/user-guide.md) · [Results](docs/user-guide.md#find-and-interpret-results) · [Offline tests](docs/testing.md) · [Source-to-test index](docs/development/source-documentation.md) · [Final presentation](https://www.canva.com/design/DAHdD35WrdI/hfNGkPw674-_fTQUditsqQ/edit)
 
 ## When thinking takes time
 
@@ -66,6 +66,7 @@ The replay verifies **48 turns and 6 collisions**. It runs without model calls o
 | Diagnose-then-Fix | [Implementation](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/) · [Runbook](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/RUNBOOK.md) | [Tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/tests/) · [Synthetic example](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/dtf/examples/fake_run/) |
 | Frozen actor/advisor baselines | [Runner and guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/train_efficient_reasoning/README.md) | [Tests](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/train_efficient_reasoning/tests/test_baselines.py) · [Saved figures](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/train_efficient_reasoning/figures/baselines_8b_run01/) |
 | Offline evidence and routing | [Tool map](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md#offline-audits-and-routing) | [Validation records](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/tree/781ef388351133aa779f067b7454be7c5b34d6e5/docs/weekend/) · [Source and test index](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/development/source-documentation.md) |
+| Actor–advisor submission audit | [Offline analysis](train_efficient_reasoning/analysis/actor_advisor.py) · [Evidence and reveal-rate table](train_efficient_reasoning/evidence/actor_advisor_30/README.md) | [Validation and branch audit](docs/actor-advisor-validation.md) · [Trace figure](train_efficient_reasoning/evidence/actor_advisor_30/analysis/advice_over_time.png) |
 
 The [results guide](https://github.com/Nav1919/ReasoningEffortInDynamicEnvironments/blob/781ef388351133aa779f067b7454be7c5b34d6e5/docs/user-guide.md#find-and-interpret-results) identifies archived evidence, synthetic examples, and branch-only work.
 

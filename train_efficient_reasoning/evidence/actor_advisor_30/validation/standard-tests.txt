@@ -1,0 +1,1382 @@
+
+--- root ---
+test_canonical_digest_and_nonfinite_rejection (test_evaluation_audit.EvaluationAuditTests.test_canonical_digest_and_nonfinite_rejection) ... ok
+test_cli_formats_exit_codes_and_unreadable_input (test_evaluation_audit.EvaluationAuditTests.test_cli_formats_exit_codes_and_unreadable_input) ... ok
+test_complete_synthetic_matrix_and_read_only_determinism (test_evaluation_audit.EvaluationAuditTests.test_complete_synthetic_matrix_and_read_only_determinism) ... ok
+test_empty_evidence_refuses_every_expected_cell (test_evaluation_audit.EvaluationAuditTests.test_empty_evidence_refuses_every_expected_cell) ... ok
+test_invalid_shapes_fail_closed (test_evaluation_audit.EvaluationAuditTests.test_invalid_shapes_fail_closed) ... ok
+test_manifest_digests_must_match_payloads (test_evaluation_audit.EvaluationAuditTests.test_manifest_digests_must_match_payloads) ... ok
+test_missing_failed_and_duplicate_cells_are_all_visible (test_evaluation_audit.EvaluationAuditTests.test_missing_failed_and_duplicate_cells_are_all_visible) ... ok
+test_model_or_settings_changed_even_with_recomputed_episode_digest (test_evaluation_audit.EvaluationAuditTests.test_model_or_settings_changed_even_with_recomputed_episode_digest) ... ok
+test_multiple_matched_starts_require_each_policy_at_each_condition (test_evaluation_audit.EvaluationAuditTests.test_multiple_matched_starts_require_each_policy_at_each_condition) ... ok
+test_payload_and_declared_digests_both_checked (test_evaluation_audit.EvaluationAuditTests.test_payload_and_declared_digests_both_checked) ... ok
+test_provenance_missing_corrupt_mismatched_or_reused (test_evaluation_audit.EvaluationAuditTests.test_provenance_missing_corrupt_mismatched_or_reused) ... ok
+test_split_overlap_and_aliases (test_evaluation_audit.EvaluationAuditTests.test_split_overlap_and_aliases) ... ok
+test_symlink_escape_rejected (test_evaluation_audit.EvaluationAuditTests.test_symlink_escape_rejected) ... ok
+test_unknown_or_development_episodes_never_count_as_coverage (test_evaluation_audit.EvaluationAuditTests.test_unknown_or_development_episodes_never_count_as_coverage) ... ok
+test_every_published_file_matches_its_checksum (test_evidence_integrity.EvidenceIntegrityTests.test_every_published_file_matches_its_checksum) ... ok
+test_replay_rejects_changed_start_and_transition_fields (test_evidence_integrity.EvidenceIntegrityTests.test_replay_rejects_changed_start_and_transition_fields) ... ok
+test_replay_rejects_summary_counts_that_disagree_with_actions (test_evidence_integrity.EvidenceIntegrityTests.test_replay_rejects_summary_counts_that_disagree_with_actions) ... ok
+test_cli_success_failure_and_no_output_creation (test_experiment_manifest.ManifestTests.test_cli_success_failure_and_no_output_creation) ... ok
+test_comparison_rejects_bool_number_equivalence_and_output_aliases (test_experiment_manifest.ManifestTests.test_comparison_rejects_bool_number_equivalence_and_output_aliases) ... ok
+test_each_scientific_control_is_compared (test_experiment_manifest.ManifestTests.test_each_scientific_control_is_compared) ... ok
+test_every_required_field_and_identity_is_required (test_experiment_manifest.ManifestTests.test_every_required_field_and_identity_is_required) ... ok
+test_invalid_settings_and_shapes (test_experiment_manifest.ManifestTests.test_invalid_settings_and_shapes) ... ok
+test_matched_comparison_and_nonmutation (test_experiment_manifest.ManifestTests.test_matched_comparison_and_nonmutation) ... ok
+test_seed_leakage_duplicates_and_types (test_experiment_manifest.ManifestTests.test_seed_leakage_duplicates_and_types) ... ok
+test_unknown_fields_are_not_silently_ignored (test_experiment_manifest.ManifestTests.test_unknown_fields_are_not_silently_ignored) ... ok
+test_valid_manifest_is_not_mutated (test_experiment_manifest.ManifestTests.test_valid_manifest_is_not_mutated) ... ok
+test_all_formats_preserve_objects_and_are_deterministic (test_freeway_observations.ObservationTests.test_all_formats_preserve_objects_and_are_deterministic) ... ok
+test_empty_and_invalid (test_freeway_observations.ObservationTests.test_empty_and_invalid) ... ok
+test_extents_are_not_wrapped (test_freeway_observations.ObservationTests.test_extents_are_not_wrapped) ... ok
+test_whitelist_and_stable_ids (test_freeway_observations.ObservationTests.test_whitelist_and_stable_ids) ... ok
+test_existing_log_is_refused_before_model_setup (test_freeway_run_contracts.AsyncRunnerTests.test_existing_log_is_refused_before_model_setup) ... ok
+test_transport_error_is_returned_for_recording (test_freeway_run_contracts.AsyncRunnerTests.test_transport_error_is_returned_for_recording) ... ok
+test_truncated_action_falls_back_to_stay_and_remains_invalid_in_log (test_freeway_run_contracts.AsyncRunnerTests.test_truncated_action_falls_back_to_stay_and_remains_invalid_in_log) ... ok
+test_waiting_reply_applies_once_and_late_reply_is_saved_without_acting (test_freeway_run_contracts.AsyncRunnerTests.test_waiting_reply_applies_once_and_late_reply_is_saved_without_acting) ... ok
+test_frozen_diagnostic_keeps_failures_and_uses_reachable_transitions (test_freeway_run_contracts.SimulatorRunnerTests.test_frozen_diagnostic_keeps_failures_and_uses_reachable_transitions) ... ok
+test_scripted_entry_point_writes_a_replayable_always_up_episode (test_freeway_run_contracts.SimulatorRunnerTests.test_scripted_entry_point_writes_a_replayable_always_up_episode) ... ok
+test_argument_limits (test_freeway_scenarios.FreewayScenarioTests.test_argument_limits) ... ok
+test_goal_timeout_and_collision (test_freeway_scenarios.FreewayScenarioTests.test_goal_timeout_and_collision) ... ok
+test_one_file_generation_replay_and_categories (test_freeway_scenarios.FreewayScenarioTests.test_one_file_generation_replay_and_categories) ... Explored start 1/1: 45 situations
+Checking 16 scenarios before saving...
+Saved 16 scenarios to /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp_44waefe/first.json
+Scenario 0 — safe advance
+Player: lane 1
+Up: no collision on the next tick
+Down: no collision on the next tick
+Stay: collision on the next tick
+Best first moves over 3 ticks: U, D
+Example starting with U: UUD
+Example starting with D: DUU
+Verified 1 scenarios and 6 saved sequences.
+Verified 8 scenarios and 63 saved sequences.
+Explored start 1/1: 45 situations
+Checking 16 scenarios before saving...
+ok
+test_search_matches_exhaustive_sequences (test_freeway_scenarios.FreewayScenarioTests.test_search_matches_exhaustive_sequences) ... ok
+test_shared_cache_preserves_answers (test_freeway_scenarios.FreewayScenarioTests.test_shared_cache_preserves_answers) ... ok
+test_action_copies_are_independent_including_collision_resets (test_freeway_study.StudyTests.test_action_copies_are_independent_including_collision_resets) ... ok
+test_goal_and_timeout_with_empty_observation (test_freeway_study.StudyTests.test_goal_and_timeout_with_empty_observation) ... ok
+test_latency_convention_and_matched_order (test_freeway_study.StudyTests.test_latency_convention_and_matched_order) ... ok
+test_replay_and_noncosmetic_distinctness (test_freeway_study.StudyTests.test_replay_and_noncosmetic_distinctness) ... ok
+test_shared_sampling_seed_changes_only_sampling (test_freeway_study.StudyTests.test_shared_sampling_seed_changes_only_sampling) ... ok
+test_summary_separates_inference_wait_and_tick_alignment (test_freeway_study.StudyTests.test_summary_separates_inference_wait_and_tick_alignment) ... ok
+test_bad_ticks_and_joins (test_freshness_audit.FreshnessAuditTests.test_bad_ticks_and_joins) ... ok
+test_changed_and_decomposition_without_mutation (test_freshness_audit.FreshnessAuditTests.test_changed_and_decomposition_without_mutation) ... ok
+test_cli_plain_gzip_and_failure (test_freshness_audit.FreshnessAuditTests.test_cli_plain_gzip_and_failure) ... ok
+test_empty_traffic_is_known_and_not_missing (test_freshness_audit.FreshnessAuditTests.test_empty_traffic_is_known_and_not_missing) ... ok
+test_immediate_next_tick_has_zero_turn_age (test_freshness_audit.FreshnessAuditTests.test_immediate_next_tick_has_zero_turn_age) ... ok
+test_invalid_numbers_and_negative_durations (test_freshness_audit.FreshnessAuditTests.test_invalid_numbers_and_negative_durations) ... ok
+test_invalid_traffic (test_freshness_audit.FreshnessAuditTests.test_invalid_traffic) ... ok
+test_missing_fields_are_not_reconstructed_from_saved_ages (test_freshness_audit.FreshnessAuditTests.test_missing_fields_are_not_reconstructed_from_saved_ages) ... ok
+test_missing_tick_does_not_invent_traffic (test_freshness_audit.FreshnessAuditTests.test_missing_tick_does_not_invent_traffic) ... ok
+test_terminal_late_response_has_inference_but_no_action_age (test_freshness_audit.FreshnessAuditTests.test_terminal_late_response_has_inference_but_no_action_age) ... ok
+test_tick_before_request_with_missing_response_is_rejected (test_freshness_audit.FreshnessAuditTests.test_tick_before_request_with_missing_response_is_rejected) ... ok
+test_tick_can_supply_application_clock (test_freshness_audit.FreshnessAuditTests.test_tick_can_supply_application_clock) ... ok
+test_unchanged_ignores_player_turn_and_car_order (test_freshness_audit.FreshnessAuditTests.test_unchanged_ignores_player_turn_and_car_order) ... ok
+test_board_removal_is_independent_and_does_not_mutate_snapshot (test_model_freeway.ModelBoundaryTests.test_board_removal_is_independent_and_does_not_mutate_snapshot) ... ok
+test_only_complete_single_actions_are_accepted (test_model_freeway.ModelBoundaryTests.test_only_complete_single_actions_are_accepted) ... ok
+test_bad_append_is_atomic (test_observation_history.HistoryTests.test_bad_append_is_atomic) ... ok
+test_exact_age_and_independent_reads (test_observation_history.HistoryTests.test_exact_age_and_independent_reads) ... ok
+test_invalid_delays_and_empty_history (test_observation_history.HistoryTests.test_invalid_delays_and_empty_history) ... ok
+test_terminal_and_episode_boundary (test_observation_history.HistoryTests.test_terminal_and_episode_boundary) ... ok
+test_cli_and_no_overwrite (test_observation_history.SimulatorTests.test_cli_and_no_overwrite) ... ok
+test_pairs_against_saved_observations (test_observation_history.SimulatorTests.test_pairs_against_saved_observations) ... ok
+test_real_terminal_is_empty_not_stale (test_observation_history.SimulatorTests.test_real_terminal_is_empty_not_stale) ... ok
+test_arithmetic_direction_and_coverage (test_paired_comparison.PairedComparisonTests.test_arithmetic_direction_and_coverage) ... ok
+test_bad_csv_and_nonfinite_difference (test_paired_comparison.PairedComparisonTests.test_bad_csv_and_nonfinite_difference) ... ok
+test_duplicate_and_conflicting_settings (test_paired_comparison.PairedComparisonTests.test_duplicate_and_conflicting_settings) ... ok
+test_duplicate_json_keys_rejected_including_settings (test_paired_comparison.PairedComparisonTests.test_duplicate_json_keys_rejected_including_settings) ... ok
+test_every_control_prevents_cross_pairing (test_paired_comparison.PairedComparisonTests.test_every_control_prevents_cross_pairing) ... ok
+test_failures_missing_and_partial_measurements_are_retained (test_paired_comparison.PairedComparisonTests.test_failures_missing_and_partial_measurements_are_retained) ... ok
+test_invalid_schema_status_and_metrics (test_paired_comparison.PairedComparisonTests.test_invalid_schema_status_and_metrics) ... ok
+test_json_csv_cli_round_trip_and_rejection (test_paired_comparison.PairedComparisonTests.test_json_csv_cli_round_trip_and_rejection) ... ok
+test_negative_and_zero_differences (test_paired_comparison.PairedComparisonTests.test_negative_and_zero_differences) ... ok
+test_null_costs_never_imputed (test_paired_comparison.PairedComparisonTests.test_null_costs_never_imputed) ... ok
+test_all_saved_live_episodes_replay (test_reproducibility.ReproducibilityTests.test_all_saved_live_episodes_replay) ... ok
+test_incomplete_runs_are_retained_and_reported (test_reproducibility.ReproducibilityTests.test_incomplete_runs_are_retained_and_reported) ... ok
+test_summary_regenerates_after_relocation (test_reproducibility.ReproducibilityTests.test_summary_regenerates_after_relocation) ... ok
+test_age_boundary_and_zero_threshold (test_routing_rules.RoutingTests.test_age_boundary_and_zero_threshold) ... ok
+test_all_speed_regions_and_equalities (test_routing_rules.RoutingTests.test_all_speed_regions_and_equalities) ... ok
+test_difficulty_boundary_and_caller_direction (test_routing_rules.RoutingTests.test_difficulty_boundary_and_caller_direction) ... ok
+test_five_documented_synthetic_situations (test_routing_rules.RoutingTests.test_five_documented_synthetic_situations) ... ok
+test_fixed_rules (test_routing_rules.RoutingTests.test_fixed_rules) ... ok
+test_invalid_modes_even_when_refreshing (test_routing_rules.RoutingTests.test_invalid_modes_even_when_refreshing) ... ok
+test_invalid_scalars_for_every_numeric_input (test_routing_rules.RoutingTests.test_invalid_scalars_for_every_numeric_input) ... ok
+test_missing_and_unsupported_inputs_fail (test_routing_rules.RoutingTests.test_missing_and_unsupported_inputs_fail) ... ok
+test_no_coercion_or_catch_all_or_mutation (test_routing_rules.RoutingTests.test_no_coercion_or_catch_all_or_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 91 tests in 8.638s
+
+OK
+Saved 16 scenarios to /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp_44waefe/second.json
+Scenario 0 — safe advance
+Player: lane 1
+Up: no collision on the next tick
+Down: no collision on the next tick
+Stay: collision on the next tick
+Best first moves over 3 ticks: U, D
+Example starting with U: UUD
+Example starting with D: DUU
+Verified 1 scenarios and 6 saved sequences.
+Verified 8 scenarios and 63 saved sequences.
+Total: 16 scenarios
+Safe advance: 8
+Waiting helps: 7
+Must retreat: 1
+Other dangerous advances: 0
+Scenario 0 — safe advance
+Player: lane 1
+Up: no collision on the next tick
+Down: no collision on the next tick
+Stay: collision on the next tick
+Best first moves over 3 ticks: U, D
+Example starting with U: UUD
+Example starting with D: DUU
+Verified 1 scenarios and 6 saved sequences.
+Verified 16 scenarios and 105 saved sequences.
+Verified 8 scenarios and 63 saved sequences.
+root: collected=91 ran=91 passed=91 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
+
+--- decision-model ---
+test_act_calls_systemone_for_u_d_or_s (test_actor_agent.ActorActTests.test_act_calls_systemone_for_u_d_or_s) ... ok
+test_act_does_not_take_context_mode (test_actor_agent.ActorActTests.test_act_does_not_take_context_mode) ... ok
+test_failed_request_is_kept_and_falls_back_to_s (test_actor_agent.ActorActTests.test_failed_request_is_kept_and_falls_back_to_s) ... ok
+test_prose_is_a_failure_plus_fallback_s (test_actor_agent.ActorActTests.test_prose_is_a_failure_plus_fallback_s) ... ok
+test_truncated_output_is_a_failure_plus_fallback_s (test_actor_agent.ActorActTests.test_truncated_output_is_a_failure_plus_fallback_s) ... ok
+test_prompt_does_not_name_experimental_modes (test_actor_agent.ActorPromptTests.test_prompt_does_not_name_experimental_modes) ... ok
+test_prompt_includes_context_and_asks_for_an_action_letter (test_actor_agent.ActorPromptTests.test_prompt_includes_context_and_asks_for_an_action_letter) ... ok
+test_advise_returns_the_final_answer_and_hides_the_trace (test_advisor_agent.AdvisorAdviseTests.test_advise_returns_the_final_answer_and_hides_the_trace) ... ok
+test_empty_final_answer_does_not_substitute_the_trace (test_advisor_agent.AdvisorAdviseTests.test_empty_final_answer_does_not_substitute_the_trace) ... ok
+test_failed_request_is_kept (test_advisor_agent.AdvisorAdviseTests.test_failed_request_is_kept) ... ok
+test_thinking_off_requests_a_direct_answer (test_advisor_agent.AdvisorAdviseTests.test_thinking_off_requests_a_direct_answer) ... ok
+test_truncated_reasoning_is_followed_by_an_answer_call (test_advisor_agent.AdvisorAdviseTests.test_truncated_reasoning_is_followed_by_an_answer_call) ... ok
+test_prompt_asks_for_a_lookahead_forecast (test_advisor_agent.AdvisorPromptTests.test_prompt_asks_for_a_lookahead_forecast) ... ok
+test_prompt_states_the_token_budget_when_given (test_advisor_agent.AdvisorPromptTests.test_prompt_states_the_token_budget_when_given) ... ok
+test_structured_board_drops_the_text_drawing_only (test_advisor_agent.AdvisorPromptTests.test_structured_board_drops_the_text_drawing_only) ... ok
+test_choice_request_uses_systemone_and_freeway_actions (test_decision_models.DecisionModelTests.test_choice_request_uses_systemone_and_freeway_actions) ... ok
+test_failed_request_is_kept (test_decision_models.DecisionModelTests.test_failed_request_is_kept) ... ok
+test_fewer_than_two_categories_is_rejected (test_decision_models.DecisionModelTests.test_fewer_than_two_categories_is_rejected) ... ok
+test_invalid_choice_is_not_an_action (test_decision_models.DecisionModelTests.test_invalid_choice_is_not_an_action) ... ok
+test_posts_to_the_v1_systemone_path (test_decision_models.DecisionModelTests.test_posts_to_the_v1_systemone_path) ... ok
+test_call_extracts_chat_fields (test_decision_models.InstantModelTests.test_call_extracts_chat_fields) ... ok
+test_call_records_failed_requests (test_decision_models.InstantModelTests.test_call_records_failed_requests) ... ok
+test_default_model_is_the_same_frozen_qwen (test_decision_models.InstantModelTests.test_default_model_is_the_same_frozen_qwen) ... ok
+test_payload_copies_frozen_sampling_fields (test_decision_models.InstantModelTests.test_payload_copies_frozen_sampling_fields) ... ok
+test_choice_probabilities_keep_u_d_and_s (test_decision_models.ParseActionTests.test_choice_probabilities_keep_u_d_and_s) ... ok
+test_only_complete_single_actions_are_accepted (test_decision_models.ParseActionTests.test_only_complete_single_actions_are_accepted) ... ok
+test_call_extracts_chat_fields (test_decision_models.ReasoningModelTests.test_call_extracts_chat_fields) ... ok
+test_call_records_failed_requests (test_decision_models.ReasoningModelTests.test_call_records_failed_requests) ... ok
+test_default_model_is_qwen_reasoning (test_decision_models.ReasoningModelTests.test_default_model_is_qwen_reasoning) ... ok
+test_invalid_http_json_preserves_failure_without_action_or_usage (test_decision_models.ReasoningModelTests.test_invalid_http_json_preserves_failure_without_action_or_usage) ... ok
+test_payload_copies_frozen_sampling_fields (test_decision_models.ReasoningModelTests.test_payload_copies_frozen_sampling_fields) ... ok
+test_actions_after_termination_are_rejected (test_decision_replay.ReplayEvidenceTests.test_actions_after_termination_are_rejected) ... ok
+test_all_modes_replay_without_model_calls_and_detach_states (test_decision_replay.ReplayEvidenceTests.test_all_modes_replay_without_model_calls_and_detach_states) ... ok
+test_collisions_and_terminal_replay (test_decision_replay.ReplayEvidenceTests.test_collisions_and_terminal_replay) ... ok
+test_corrupt_seed_observations_transitions_and_summary_are_rejected (test_decision_replay.ReplayEvidenceTests.test_corrupt_seed_observations_transitions_and_summary_are_rejected) ... ok
+test_empty_observer_failure_without_steps_remains_readable (test_decision_replay.ReplayEvidenceTests.test_empty_observer_failure_without_steps_remains_readable) ... ok
+test_failed_setup_is_readable_and_not_marked_verified (test_decision_replay.ReplayEvidenceTests.test_failed_setup_is_readable_and_not_marked_verified) ... ok
+test_fallback_and_generation_errors_are_preserved (test_decision_replay.ReplayEvidenceTests.test_fallback_and_generation_errors_are_preserved) ... ok
+test_invalid_file_cli_exits_nonzero (test_decision_replay.ReplayEvidenceTests.test_invalid_file_cli_exits_nonzero) ... Replay failed: Expected Freeway-v0
+ok
+test_json_gzip_and_verify_only_do_not_write_source_or_open_gui (test_decision_replay.ReplayEvidenceTests.test_json_gzip_and_verify_only_do_not_write_source_or_open_gui) ... ok
+test_observation_mode_and_missing_prompts_are_explicit (test_decision_replay.ReplayEvidenceTests.test_observation_mode_and_missing_prompts_are_explicit) ... ok
+test_saved_prompts_and_prefix_not_recreated_from_current_agent (test_decision_replay.ReplayEvidenceTests.test_saved_prompts_and_prefix_not_recreated_from_current_agent) ... ok
+test_unknown_tokenization_shows_saved_context_without_guessing (test_decision_replay.ReplayEvidenceTests.test_unknown_tokenization_shows_saved_context_without_guessing) ... ok
+test_seek_clamps_and_playback_stops_at_end (test_decision_replay.ReplayNavigationTests.test_seek_clamps_and_playback_stops_at_end) ... ok
+test_all_tabs_draw_and_long_words_wrap (test_decision_replay.ReplayPygameTests.test_all_tabs_draw_and_long_words_wrap) ... ok
+test_click_seek_tab_and_next_issue (test_decision_replay.ReplayPygameTests.test_click_seek_tab_and_next_issue) ... ok
+test_event_loop_closes_display_on_quit (test_decision_replay.ReplayPygameTests.test_event_loop_closes_display_on_quit) ... ok
+test_failed_run_renders_without_board (test_decision_replay.ReplayPygameTests.test_failed_run_renders_without_board) ... ok
+test_keyboard_phase_tabs_scroll_seek_and_resize (test_decision_replay.ReplayPygameTests.test_keyboard_phase_tabs_scroll_seek_and_resize) ... ok
+test_pause_at_last_step_does_not_restart_and_play_can_restart (test_decision_replay.ReplayPygameTests.test_pause_at_last_step_does_not_restart_and_play_can_restart) ... ok
+test_a_supplied_string_replaces_the_default (test_domain_knowledge.DomainKnowledgeTests.test_a_supplied_string_replaces_the_default) ... ok
+test_every_call_returns_the_same_knowledge_work_framing (test_domain_knowledge.DomainKnowledgeTests.test_every_call_returns_the_same_knowledge_work_framing) ... ok
+test_subpackages_import (test_dtf_layout.DtfLayoutTest.test_subpackages_import) ... ok
+test_advisor_generic_and_domain_use_advice_plus_live_observation (test_experiment_runner.ActorContextBuilderTests.test_advisor_generic_and_domain_use_advice_plus_live_observation) ... ok
+test_freshness_policy_is_live (test_experiment_runner.ActorContextBuilderTests.test_freshness_policy_is_live) ... ok
+test_observer_does_not_substitute_the_frozen_snapshot (test_experiment_runner.ActorContextBuilderTests.test_observer_does_not_substitute_the_frozen_snapshot) ... ok
+test_observer_mode_uses_revealed_trace_and_live_observation (test_experiment_runner.ActorContextBuilderTests.test_observer_mode_uses_revealed_trace_and_live_observation) ... ok
+test_reasoning_prefix_is_included_for_a_guided_chunk (test_experiment_runner.ActorContextBuilderTests.test_reasoning_prefix_is_included_for_a_guided_chunk) ... ok
+test_reasoning_without_a_prefix_is_live_state_only (test_experiment_runner.ActorContextBuilderTests.test_reasoning_without_a_prefix_is_live_state_only) ... ok
+test_state_mode_is_live_state_only (test_experiment_runner.ActorContextBuilderTests.test_state_mode_is_live_state_only) ... ok
+test_structured_board_drops_the_text_drawing_only (test_experiment_runner.ActorContextBuilderTests.test_structured_board_drops_the_text_drawing_only) ... ok
+test_unknown_experiment_is_rejected (test_experiment_runner.ActorContextBuilderTests.test_unknown_experiment_is_rejected) ... ok
+test_advisor_reveals_the_final_answer_and_asks_again_when_it_is_spent (test_experiment_runner.ExperimentRunnerLoopTests.test_advisor_reveals_the_final_answer_and_asks_again_when_it_is_spent) ... {
+  "verification": "transitions verified",
+  "verified_steps": 4,
+  "collisions": 1,
+  "episode_error": null
+}
+{
+  "verification": "transitions verified",
+  "verified_steps": 4,
+  "collisions": 1,
+  "episode_error": null
+}
+Starting Freeway episode | mode advisor | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading advisor model qwen3:4b-q4_K_M...
+advisor model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+advisor cycle 0 | tokens 5 | prefixes 2
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+advisor cycle 1 | tokens 5 | prefixes 2
+Turn   3 | U | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | U | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpxxtrv_9u/episode.json
+ok
+test_both_context_uses_revealed_prefix_and_live_state (test_experiment_runner.ExperimentRunnerLoopTests.test_both_context_uses_revealed_prefix_and_live_state) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpu8dv3sfj/episode.json
+ok
+test_constructor_does_not_take_an_injected_environment (test_experiment_runner.ExperimentRunnerLoopTests.test_constructor_does_not_take_an_injected_environment) ... ok
+test_domain_advice_is_revealed_then_repeated_after_the_budget (test_experiment_runner.ExperimentRunnerLoopTests.test_domain_advice_is_revealed_then_repeated_after_the_budget) ... Starting Freeway episode | mode domain | actor d1 | x=10 (unused) | time_pressure=3
+Fetching observer metadata...
+Chat-model warmup skipped (domain mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+domain cycle 0 | tokens 5 | prefixes 2
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+domain cycle 1 | tokens 5 | prefixes 2
+Turn   3 | S | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | S | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpbjb25033/episode.json
+ok
+test_empty_trace_does_not_invent_steps_or_rethink_forever (test_experiment_runner.ExperimentRunnerLoopTests.test_empty_trace_does_not_invent_steps_or_rethink_forever) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 0 | prefixes 0
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpi9xgqjtm/episode.json
+ok
+test_episode_end_mid_trace_does_not_call_act_again (test_experiment_runner.ExperimentRunnerLoopTests.test_episode_end_mid_trace_does_not_call_act_again) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpzkdz50c5/episode.json
+ok
+test_evaluation_retries_are_stored_on_the_step (test_experiment_runner.ExperimentRunnerLoopTests.test_evaluation_retries_are_stored_on_the_step) ... Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking off | reasoning_tokens=256 | time_pressure=3 (unused)
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False | retries 1
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp78ae7evo/episode.json
+ok
+test_generic_advice_is_revealed_then_repeated_after_the_budget (test_experiment_runner.ExperimentRunnerLoopTests.test_generic_advice_is_revealed_then_repeated_after_the_budget) ... Starting Freeway episode | mode generic | actor d1 | x=10 (unused) | time_pressure=3
+Fetching observer metadata...
+Chat-model warmup skipped (generic mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+generic cycle 0 | tokens 5 | prefixes 2
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+generic cycle 1 | tokens 5 | prefixes 2
+Turn   3 | S | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | S | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpv611e3u8/episode.json
+ok
+test_guidance_reveals_one_trace_in_time_pressure_chunks (test_experiment_runner.ExperimentRunnerLoopTests.test_guidance_reveals_one_trace_in_time_pressure_chunks) ... Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking on | reasoning_tokens=8192 | time_pressure=3
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+reasoning cycle 0 | tokens 10 | prefixes 4
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpx4vje_tc/episode.json
+ok
+test_inner_loop_uses_actual_token_count_not_x (test_experiment_runner.ExperimentRunnerLoopTests.test_inner_loop_uses_actual_token_count_not_x) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 5 | prefixes 2
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 5 | Score 98.0 | Collision False
+observer cycle 1 | tokens 5 | prefixes 2
+Turn   3 | U | actor | probabilities unavailable | revealed 3 | Score 97.0 | Collision False
+Turn   4 | U | actor | probabilities unavailable | revealed 5 | Score 96.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpyj209gza/episode.json
+ok
+test_invalid_actor_output_is_logged_as_fallback (test_experiment_runner.ExperimentRunnerLoopTests.test_invalid_actor_output_is_logged_as_fallback) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | fallback | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpamh381sn/episode.json
+ok
+test_log_is_written_when_metadata_fetch_fails (test_experiment_runner.ExperimentRunnerLoopTests.test_log_is_written_when_metadata_fetch_fails) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpuyp8bazp/fail.json
+ok
+test_observation_never_calls_think_and_acts_once_per_state (test_experiment_runner.ExperimentRunnerLoopTests.test_observation_never_calls_think_and_acts_once_per_state) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 0 | Score 98.0 | Collision False
+Turn   3 | S | actor | probabilities unavailable | revealed 0 | Score 97.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpkfbw9jwn/episode.json
+ok
+test_observation_shows_the_board_before_loading_the_actor (test_experiment_runner.ExperimentRunnerLoopTests.test_observation_shows_the_board_before_loading_the_actor) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpycsfckx_/episode.json
+ok
+test_observer_context_includes_the_trace_and_live_state (test_experiment_runner.ExperimentRunnerLoopTests.test_observer_context_includes_the_trace_and_live_state) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmppe1s0vyr/episode.json
+ok
+test_qwen_actor_sees_the_revealed_reasoning_prefix (test_experiment_runner.ExperimentRunnerLoopTests.test_qwen_actor_sees_the_revealed_reasoning_prefix) ... Starting Freeway episode | mode observer | actor qwen3:4b-q4_K_M | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Decision-model warmup skipped (Qwen actor).
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | U | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpgoh74rof/episode.json
+ok
+test_reasoning_mode_loads_qwen_and_acts_once_per_state (test_experiment_runner.ExperimentRunnerLoopTests.test_reasoning_mode_loads_qwen_and_acts_once_per_state) ... Starting Freeway episode | mode reasoning | actor qwen3:4b-q4_K_M | thinking on | reasoning_tokens=8192 | time_pressure=3 (unused)
+Fetching observer metadata...
+Loading reasoning model qwen3:4b-q4_K_M...
+reasoning model ready in 0.0s.
+Decision-model warmup skipped (reasoning actor).
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+Turn   2 | U | actor | probabilities unavailable | revealed 0 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpbva8ooyg/episode.json
+ok
+test_reasoning_warms_the_observer_after_the_board_is_ready (test_experiment_runner.ExperimentRunnerLoopTests.test_reasoning_warms_the_observer_after_the_board_is_ready) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 3 | prefixes 1
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp95t4v7x9/episode.json
+ok
+test_render_false_does_not_open_a_window (test_experiment_runner.ExperimentRunnerLoopTests.test_render_false_does_not_open_a_window) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpe2ao03hg/episode.json
+ok
+test_render_true_opens_our_window_not_upstream_sprites (test_experiment_runner.ExperimentRunnerLoopTests.test_render_true_opens_our_window_not_upstream_sprites) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Opening Freeway window...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpwt34shd0/episode.json
+ok
+test_stubbed_episode_writes_the_expected_keys (test_experiment_runner.ExperimentRunnerLoopTests.test_stubbed_episode_writes_the_expected_keys) ... Starting Freeway episode | mode observer | actor d1 | x=10 | time_pressure=3
+Fetching observer metadata...
+Loading observer model qwen3:4b-q4_K_M...
+observer model ready in 0.0s.
+Loading decision model d1...
+Decision model ready in 0.0s.
+observer cycle 0 | tokens 10 | prefixes 4
+Turn   1 | S | actor | probabilities unavailable | revealed 3 | Score 99.0 | Collision True
+Turn   2 | S | actor | probabilities unavailable | revealed 6 | Score 98.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp53rtu0oe/episode.json
+ok
+test_success_is_terminal_u_from_player_y8 (test_experiment_runner.ExperimentRunnerLoopTests.test_success_is_terminal_u_from_player_y8) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | U | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpskc3kysy/episode.json
+Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99.0 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp6pjwcmwc/episode.json
+ok
+test_turn_line_lists_each_action_probability (test_experiment_runner.MoveProbabilityPrintTests.test_turn_line_lists_each_action_probability) ... ok
+test_advisor_can_turn_reasoning_off (test_experiment_runner.ParseArgsTests.test_advisor_can_turn_reasoning_off) ... ok
+test_domain_flag_selects_the_knowledge_work_mode (test_experiment_runner.ParseArgsTests.test_domain_flag_selects_the_knowledge_work_mode) ... ok
+test_experiment_flags_are_mutually_exclusive (test_experiment_runner.ParseArgsTests.test_experiment_flags_are_mutually_exclusive) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: argument --advisor: not allowed with argument --state
+usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: argument --domain: not allowed with argument --generic
+ok
+test_guidance_writes_one_trace_and_chooses_letters_without_thinking (test_experiment_runner.ParseArgsTests.test_guidance_writes_one_trace_and_chooses_letters_without_thinking) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: --guidance is only valid with --reasoning
+usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: --guidance requires thinking on, because the token count includes reasoning
+usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: --time-pressure token guidance cannot exceed --reasoning-tokens
+ok
+test_no_render_disables_the_pygame_window (test_experiment_runner.ParseArgsTests.test_no_render_disables_the_pygame_window) ... ok
+test_observer_can_use_qwen_as_the_actor (test_experiment_runner.ParseArgsTests.test_observer_can_use_qwen_as_the_actor) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: --qwen-actor is only valid with --observer
+usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: --qwen-actor is only valid with --observer
+ok
+test_observer_tokens_short_flag_and_thinking_default (test_experiment_runner.ParseArgsTests.test_observer_tokens_short_flag_and_thinking_default) ... ok
+test_reasoning_actor_uses_the_wide_context_and_timeout (test_experiment_runner.ParseArgsTests.test_reasoning_actor_uses_the_wide_context_and_timeout) ... ok
+test_reasoning_flag_selects_the_qwen_actor_budget (test_experiment_runner.ParseArgsTests.test_reasoning_flag_selects_the_qwen_actor_budget) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: argument --state: not allowed with argument --reasoning
+usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: time pressure, observer tokens, and reasoning tokens must be positive
+ok
+test_refuses_an_existing_log_path (test_experiment_runner.ParseArgsTests.test_refuses_an_existing_log_path) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: log path already exists; choose a new filename
+ok
+test_requires_one_experiment (test_experiment_runner.ParseArgsTests.test_requires_one_experiment) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: one of the arguments --state --advisor --observer --generic --domain --reasoning is required
+ok
+test_runner_reset_step_against_realtimegym (test_experiment_runner.RealtimeGymSmokeTests.test_runner_reset_step_against_realtimegym) ... Starting Freeway episode | mode state | actor d1 | x=10 (unused) | time_pressure=3 (unused)
+Fetching observer metadata...
+Chat-model warmup skipped (state mode).
+Loading decision model d1...
+Decision model ready in 0.0s.
+Turn   1 | S | actor | probabilities unavailable | revealed 0 | Score 99 | Collision False
+Turn   2 | S | actor | probabilities unavailable | revealed 0 | Score 98 | Collision False
+
+Episode log saved to: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpb1sf00qt/realtimegym.json
+ok
+test_sprite_free_surface_draws_a_realtimegym_state (test_experiment_runner.RealtimeGymSmokeTests.test_sprite_free_surface_draws_a_realtimegym_state) ... ok
+test_empty_trace_does_not_invent_steps (test_experiment_runner.RevealScheduleTests.test_empty_trace_does_not_invent_steps) ... ok
+test_exact_multiple_has_no_partial_final_chunk (test_experiment_runner.RevealScheduleTests.test_exact_multiple_has_no_partial_final_chunk) ... ok
+test_helpers_do_not_take_context_mode_or_x (test_experiment_runner.RevealScheduleTests.test_helpers_do_not_take_context_mode_or_x) ... ok
+test_invalid_time_pressure_is_rejected (test_experiment_runner.RevealScheduleTests.test_invalid_time_pressure_is_rejected) ... ok
+test_pressure_larger_than_trace_is_one_full_prefix (test_experiment_runner.RevealScheduleTests.test_pressure_larger_than_trace_is_one_full_prefix) ... ok
+test_short_trace_uses_actual_token_count (test_experiment_runner.RevealScheduleTests.test_short_trace_uses_actual_token_count) ... ok
+test_ten_tokens_pressure_three_makes_four_prefixes (test_experiment_runner.RevealScheduleTests.test_ten_tokens_pressure_three_makes_four_prefixes) ... ok
+test_method_is_the_named_whitespace_approximation (test_experiment_runner.TokenizationMethodTests.test_method_is_the_named_whitespace_approximation) ... ok
+test_unknown_method_is_rejected (test_experiment_runner.TokenizationMethodTests.test_unknown_method_is_rejected) ... ok
+test_a_supplied_string_replaces_the_default (test_generic_advisor_agent.GenericAdvisorTests.test_a_supplied_string_replaces_the_default) ... ok
+test_every_call_returns_the_same_mechanics_advice (test_generic_advisor_agent.GenericAdvisorTests.test_every_call_returns_the_same_mechanics_advice) ... ok
+test_context_uses_the_observer_revealed_reasoning_label (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_context_uses_the_observer_revealed_reasoning_label) ... ok
+test_crossing_records_y9_when_freeway_returns_an_empty_terminal_observation (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_crossing_records_y9_when_freeway_returns_an_empty_terminal_observation) ... Seed 1000 position: 0, turn: 2, reward: 98
+time_pressure=8 turn 1 U
+ok
+test_each_pressure_restarts_and_a_mismatch_does_not_cancel_the_next (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_each_pressure_restarts_and_a_mismatch_does_not_cancel_the_next) ... time_pressure=256 turn 1 | turn 1: actor D != reference U
+time_pressure=256 matched 0/1 | turn 1: actor D != reference U
+time_pressure=8 turn 1 U
+time_pressure=8 turn 2 U
+time_pressure=8 matched 2/2 | matched reference
+ok
+test_fallback_s_does_not_count_as_the_reference_stay (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_fallback_s_does_not_count_as_the_reference_stay) ... time_pressure=8 turn 1 | actor reply was not a letter; source=fallback
+ok
+test_plot_colors_each_time_pressure (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_plot_colors_each_time_pressure) ... ok
+test_pressure_stops_at_the_first_different_letter_and_does_not_step (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_pressure_stops_at_the_first_different_letter_and_does_not_step) ... time_pressure=8 turn 1 U
+time_pressure=8 turn 2 | turn 2: actor D != reference U
+ok
+test_saved_summaries_match_their_time_pressure (test_hardcoded_reasoning_experiment.HardcodedReasoningTests.test_saved_summaries_match_their_time_pressure) ... ok
+test_prompt_includes_observation_and_asks_for_reasoning_only (test_observer_agent.ObserverPromptTests.test_prompt_includes_observation_and_asks_for_reasoning_only) ... ok
+test_prompt_states_the_token_budget_when_given (test_observer_agent.ObserverPromptTests.test_prompt_states_the_token_budget_when_given) ... ok
+test_structured_board_drops_the_text_drawing_only (test_observer_agent.ObserverPromptTests.test_structured_board_drops_the_text_drawing_only) ... ok
+test_failed_request_is_kept (test_observer_agent.ObserverThinkTests.test_failed_request_is_kept) ... ok
+test_think_calls_reasoning_model_with_budget_and_thinking_on (test_observer_agent.ObserverThinkTests.test_think_calls_reasoning_model_with_budget_and_thinking_on) ... ok
+test_think_returns_action_letters_as_plain_text (test_observer_agent.ObserverThinkTests.test_think_returns_action_letters_as_plain_text) ... ok
+test_truncated_thinking_is_used_when_content_is_empty (test_observer_agent.ObserverThinkTests.test_truncated_thinking_is_used_when_content_is_empty) ... ok
+test_historical_smoke_runs_only_in_its_own_suite (test_offline_verifier.VerifierDiscoveryTests.test_historical_smoke_runs_only_in_its_own_suite) ... ok
+test_one_empty_test_file_fails_even_with_other_discovered_tests (test_offline_verifier.VerifierDiscoveryTests.test_one_empty_test_file_fails_even_with_other_discovered_tests) ... ok
+test_root_discovers_offline_modules_and_ignores_manual_ollama_probe (test_offline_verifier.VerifierDiscoveryTests.test_root_discovers_offline_modules_and_ignores_manual_ollama_probe) ... ok
+test_all_suites_run_with_correct_runtime_even_after_a_failure (test_offline_verifier.VerifierDispatchTests.test_all_suites_run_with_correct_runtime_even_after_a_failure) ... ok
+test_act_calls_qwen_chat_and_returns_the_letter (test_reasoning_actor_agent.ReasoningActorActTests.test_act_calls_qwen_chat_and_returns_the_letter) ... ok
+test_act_does_not_take_context_mode (test_reasoning_actor_agent.ReasoningActorActTests.test_act_does_not_take_context_mode) ... ok
+test_action_line_is_not_taken_from_an_entry (test_reasoning_actor_agent.ReasoningActorActTests.test_action_line_is_not_taken_from_an_entry) ... ok
+test_bold_action_line_is_accepted (test_reasoning_actor_agent.ReasoningActorActTests.test_bold_action_line_is_accepted) ... ok
+test_default_budget_is_the_unbounded_ceiling (test_reasoning_actor_agent.ReasoningActorActTests.test_default_budget_is_the_unbounded_ceiling) ... ok
+test_empty_content_after_thinking_asks_once_for_the_letter (test_reasoning_actor_agent.ReasoningActorActTests.test_empty_content_after_thinking_asks_once_for_the_letter) ... ok
+test_empty_follow_up_still_falls_back_to_s (test_reasoning_actor_agent.ReasoningActorActTests.test_empty_follow_up_still_falls_back_to_s) ... ok
+test_failed_evaluation_request_is_not_retried (test_reasoning_actor_agent.ReasoningActorActTests.test_failed_evaluation_request_is_not_retried) ... ok
+test_failed_request_is_kept_and_not_retried (test_reasoning_actor_agent.ReasoningActorActTests.test_failed_request_is_kept_and_not_retried) ... ok
+test_invalid_fallback_and_budget_are_rejected (test_reasoning_actor_agent.ReasoningActorActTests.test_invalid_fallback_and_budget_are_rejected) ... ok
+test_last_action_line_is_the_choice_and_a_cutoff_is_not (test_reasoning_actor_agent.ReasoningActorActTests.test_last_action_line_is_the_choice_and_a_cutoff_is_not) ... ok
+test_later_bold_reply_is_used_and_the_first_miss_is_kept (test_reasoning_actor_agent.ReasoningActorActTests.test_later_bold_reply_is_used_and_the_first_miss_is_kept) ... ok
+test_missing_action_line_is_retried_three_times_then_falls_back (test_reasoning_actor_agent.ReasoningActorActTests.test_missing_action_line_is_retried_three_times_then_falls_back) ... ok
+test_no_reasoning_actor_reads_the_action_line (test_reasoning_actor_agent.ReasoningActorActTests.test_no_reasoning_actor_reads_the_action_line) ... ok
+test_prose_is_a_failure_plus_fallback_s_without_a_second_call (test_reasoning_actor_agent.ReasoningActorActTests.test_prose_is_a_failure_plus_fallback_s_without_a_second_call) ... ok
+test_think_writes_one_trace_and_names_the_chunk_size (test_reasoning_actor_agent.ReasoningActorActTests.test_think_writes_one_trace_and_names_the_chunk_size) ... ok
+test_thinking_off_does_not_retry_an_empty_answer (test_reasoning_actor_agent.ReasoningActorActTests.test_thinking_off_does_not_retry_an_empty_answer) ... ok
+test_truncated_letter_is_a_failure_plus_fallback_s (test_reasoning_actor_agent.ReasoningActorActTests.test_truncated_letter_is_a_failure_plus_fallback_s) ... ok
+test_guidance_describes_one_response_revealed_in_chunks (test_reasoning_actor_agent.ReasoningActorPromptTests.test_guidance_describes_one_response_revealed_in_chunks) ... ok
+test_no_reasoning_actor_evaluates_each_legal_action (test_reasoning_actor_agent.ReasoningActorPromptTests.test_no_reasoning_actor_evaluates_each_legal_action) ... ok
+test_prompt_restates_the_live_row (test_reasoning_actor_agent.ReasoningActorPromptTests.test_prompt_restates_the_live_row) ... ok
+test_prompt_uses_the_actor_board_reading_and_asks_for_one_letter (test_reasoning_actor_agent.ReasoningActorPromptTests.test_prompt_uses_the_actor_board_reading_and_asks_for_one_letter) ... ok
+test_thinking_off_asks_for_the_letter_only (test_reasoning_actor_agent.ReasoningActorPromptTests.test_thinking_off_asks_for_the_letter_only) ... ok
+test_an_existing_episode_log_is_refused_by_the_runner_parser (test_run_experiment_suite.EpisodeArgvTests.test_an_existing_episode_log_is_refused_by_the_runner_parser) ... usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: log path already exists; choose a new filename
+ok
+test_duplicate_seeds_and_existing_results_are_rejected (test_run_experiment_suite.EpisodeArgvTests.test_duplicate_seeds_and_existing_results_are_rejected) ... usage: verify_offline.py [-h]
+                         [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                         --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                         [--model MODEL] [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED]
+                         [--time-pressure TIME_PRESSURE]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--thinking {off,on}] [--board {full,structured}]
+                         [--render | --no-render] [--log-dir LOG_DIR]
+                         [--results-dir RESULTS_DIR]
+verify_offline.py: error: each environment seed must appear once
+usage: verify_offline.py [-h]
+                         [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                         --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                         [--model MODEL] [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED]
+                         [--time-pressure TIME_PRESSURE]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--thinking {off,on}] [--board {full,structured}]
+                         [--render | --no-render] [--log-dir LOG_DIR]
+                         [--results-dir RESULTS_DIR]
+verify_offline.py: error: results directory already exists: /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpk0313sbw/results
+usage: verify_offline.py [-h]
+                         [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                         --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                         [--model MODEL] [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED]
+                         [--time-pressure TIME_PRESSURE]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--thinking {off,on}] [--board {full,structured}]
+                         [--render | --no-render] [--log-dir LOG_DIR]
+                         [--results-dir RESULTS_DIR]
+verify_offline.py: error: argument --seeds: invalid choice: '99' (choose from 0, 1, 2, 3, 4, 5, 6, 7)
+ok
+test_each_agent_is_one_individual_runner_invocation (test_run_experiment_suite.EpisodeArgvTests.test_each_agent_is_one_individual_runner_invocation) ... ok
+test_render_flag_is_forwarded_when_the_suite_window_is_on (test_run_experiment_suite.EpisodeArgvTests.test_render_flag_is_forwarded_when_the_suite_window_is_on) ... ok
+test_suite_defaults_match_the_runner_except_the_window (test_run_experiment_suite.EpisodeArgvTests.test_suite_defaults_match_the_runner_except_the_window) ... ok
+test_a_mismatched_seed_is_left_out_of_the_score_group (test_run_experiment_suite.MeasurementTests.test_a_mismatched_seed_is_left_out_of_the_score_group) ... ok
+test_chosen_share_is_used_when_no_probabilities_were_logged (test_run_experiment_suite.MeasurementTests.test_chosen_share_is_used_when_no_probabilities_were_logged) ... ok
+test_different_real_seeds_are_flagged_and_both_scores_remain (test_run_experiment_suite.MeasurementTests.test_different_real_seeds_are_flagged_and_both_scores_remain) ... ok
+test_mean_probability_ignores_steps_without_a_distribution (test_run_experiment_suite.MeasurementTests.test_mean_probability_ignores_steps_without_a_distribution) ... ok
+test_player_y_reads_the_same_field_as_the_runner (test_run_experiment_suite.MeasurementTests.test_player_y_reads_the_same_field_as_the_runner) ... ok
+test_player_y_uses_the_row_after_each_action (test_run_experiment_suite.MeasurementTests.test_player_y_uses_the_row_after_each_action) ... ok
+test_scores_stay_inside_their_environment_seed (test_run_experiment_suite.MeasurementTests.test_scores_stay_inside_their_environment_seed) ... ok
+test_chosen_share_figure_states_its_measure (test_run_experiment_suite.SuiteRunTests.test_chosen_share_figure_states_its_measure) ... Suite: 1 agents x 1 seeds = 1 episodes
+Episode logs: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/logs
+Results: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/results
+Running generic on environment seed 2
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/logs/decision_model_generic_seed2_shares.json
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 2
+  generic    40
+Results folder: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/results
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/results/figures/rewards_by_seed.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/results/figures/player_y_seed_2.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp3gbiwmls/results/figures/move_distribution_seed_2.svg
+ok
+test_existing_results_directory_and_existing_log_do_not_start_episodes (test_run_experiment_suite.SuiteRunTests.test_existing_results_directory_and_existing_log_do_not_start_episodes) ... usage: verify_offline.py [-h]
+                         [--experiments {state,advisor,observer,generic,domain,reasoning} [{state,advisor,observer,generic,domain,reasoning} ...]]
+                         --seeds {0,1,2,3,4,5,6,7} [{0,1,2,3,4,5,6,7} ...]
+                         [--model MODEL] [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED]
+                         [--time-pressure TIME_PRESSURE]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--thinking {off,on}] [--board {full,structured}]
+                         [--render | --no-render] [--log-dir LOG_DIR]
+                         [--results-dir RESULTS_DIR]
+verify_offline.py: error: results directory already exists: /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp05vc35je/results
+usage: verify_offline.py [-h] (--state | --advisor | --observer | --generic |
+                         --domain | --reasoning)
+                         [--time-pressure TIME_PRESSURE] [--guidance]
+                         [--observer-tokens OBSERVER_TOKENS]
+                         [--reasoning-tokens REASONING_TOKENS] [--qwen-actor]
+                         [--seed {0,1,2,3,4,5,6,7}] [--model MODEL]
+                         [--decision-model DECISION_MODEL]
+                         [--model-seed MODEL_SEED] [--thinking {off,on}]
+                         [--board {full,structured}] [--render | --no-render]
+                         [--log-path LOG_PATH]
+verify_offline.py: error: log path already exists; choose a new filename
+ok
+test_failed_episode_keeps_its_logged_score_and_a_missing_log_adds_no_score (test_run_experiment_suite.SuiteRunTests.test_failed_episode_keeps_its_logged_score_and_a_missing_log_adds_no_score) ... Suite: 3 agents x 1 seeds = 3 episodes
+Episode logs: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/logs
+Results: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/results
+Running state on environment seed 0
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/logs/decision_model_state_seed0_failures.json
+Running advisor on environment seed 0
+Episode failed: advisor seed 0: model failed after the log was written
+Running observer on environment seed 0
+Episode failed: observer seed 0: no log
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      70
+  advisor    70 [failed]
+  observer   unavailable (no episode log)
+Results folder: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/results
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/results/figures/rewards_by_seed.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/results/figures/player_y_seed_0.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp4lv2w8hy/results/figures/move_distribution_seed_0.svg
+ok
+test_interrupt_saves_finished_episodes_and_stops_later_seeds (test_run_experiment_suite.SuiteRunTests.test_interrupt_saves_finished_episodes_and_stops_later_seeds) ... Suite: 2 agents x 2 seeds = 4 episodes
+Episode logs: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/logs
+Results: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results
+Running state on environment seed 0
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/logs/decision_model_state_seed0_interrupt.json
+Running advisor on environment seed 0
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      15
+  advisor    15 [failed]
+Seed 1
+  state      unavailable (not run)
+  advisor    unavailable (not run)
+Results folder: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results/figures/rewards_by_seed.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results/figures/player_y_seed_0.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results/figures/player_y_seed_1.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results/figures/move_distribution_seed_0.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp7lll1eo6/results/figures/move_distribution_seed_1.svg
+Suite interrupted. Results cover the episodes that already finished.
+ok
+test_player_y_figure_breaks_the_line_across_a_missing_turn (test_run_experiment_suite.SuiteRunTests.test_player_y_figure_breaks_the_line_across_a_missing_turn) ... Suite: 1 agents x 1 seeds = 1 episodes
+Episode logs: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/logs
+Results: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/results
+Running state on environment seed 0
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/logs/decision_model_state_seed0_gaps.json
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      70
+Results folder: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/results
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/results/figures/rewards_by_seed.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/results/figures/player_y_seed_0.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmptoyiszdg/results/figures/move_distribution_seed_0.svg
+ok
+test_suite_writes_comparisons_outside_the_episode_logs (test_run_experiment_suite.SuiteRunTests.test_suite_writes_comparisons_outside_the_episode_logs) ... Suite: 2 agents x 2 seeds = 4 episodes
+Episode logs: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/logs
+Results: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results
+Running state on environment seed 0
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/logs/decision_model_state_seed0_teststamp.json
+Running advisor on environment seed 0
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/logs/decision_model_advisor_seed0_teststamp.json
+Running state on environment seed 1
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/logs/decision_model_state_seed1_teststamp.json
+Running advisor on environment seed 1
+Episode log: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/logs/decision_model_advisor_seed1_teststamp.json
+Player y, final score, and move distributions are grouped by environment seed. Scores in one group are from agents that played that same seed.
+Final scores by environment seed:
+Seed 0
+  state      10
+  advisor    10
+Seed 1
+  state      90
+  advisor    90
+Results folder: /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results/figures/rewards_by_seed.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results/figures/player_y_seed_0.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results/figures/player_y_seed_1.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results/figures/move_distribution_seed_0.svg
+  /private/var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpup4ew1wf/results/figures/move_distribution_seed_1.svg
+ok
+test_existing_checkout_with_wrong_origin_is_preserved_and_rejected (test_setup.SetupTests.test_existing_checkout_with_wrong_origin_is_preserved_and_rejected) ... ok
+test_missing_checkout_is_cloned_then_matching_origin_is_reused (test_setup.SetupTests.test_missing_checkout_is_cloned_then_matching_origin_is_reused) ... ok
+test_non_git_checkout_is_preserved_and_rejected (test_setup.SetupTests.test_non_git_checkout_is_preserved_and_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 171 tests in 1.687s
+
+OK
+decision-model: collected=171 ran=171 passed=171 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
+
+--- observation-age ---
+test_batch_resume_keeps_completed_rows_after_a_worker_exception (test_age_regressions.CollectionRegressionTests.test_batch_resume_keeps_completed_rows_after_a_worker_exception) ... ok
+test_deliberate_reply_without_action_gets_one_followup_and_counts_usage (test_age_regressions.CollectionRegressionTests.test_deliberate_reply_without_action_gets_one_followup_and_counts_usage) ... ok
+test_failed_request_row_is_retained_without_retry (test_age_regressions.CollectionRegressionTests.test_failed_request_row_is_retained_without_retry) ... ok
+test_interrupt_cli_preloads_tokenizer_before_workers_and_filters_cuts (test_age_regressions.CollectionRegressionTests.test_interrupt_cli_preloads_tokenizer_before_workers_and_filters_cuts) ... ok
+test_rescaled_rate_grid_and_common_end_turn (test_age_regressions.RateRegressionTests.test_rescaled_rate_grid_and_common_end_turn) ... ok
+test_seeded_bank_is_unique_and_observations_can_be_recreated (test_age_regressions.SnapshotRegressionTests.test_seeded_bank_is_unique_and_observations_can_be_recreated) ... ok
+test_common_end_time (test_age_study.TestAgeStudy.test_common_end_time) ... ok
+test_delay_turns (test_age_study.TestAgeStudy.test_delay_turns) ... ok
+test_features_only_use_observation (test_age_study.TestAgeStudy.test_features_only_use_observation) ... ok
+test_parse_action_strict (test_age_study.TestAgeStudy.test_parse_action_strict) ... ok
+test_prefix_replay_is_deterministic (test_age_study.TestAgeStudy.test_prefix_replay_is_deterministic) ... ok
+test_split_reply_without_parser (test_age_study.TestAgeStudy.test_split_reply_without_parser) ... ok
+test_splits_are_by_seed (test_age_study.TestAgeStudy.test_splits_are_by_seed) ... ok
+test_step_outcome_does_not_mutate (test_age_study.TestAgeStudy.test_step_outcome_does_not_mutate) ... ok
+test_waiting_then_acting_matches_manual_steps (test_age_study.TestAgeStudy.test_waiting_then_acting_matches_manual_steps) ... ok
+test_interruption_excludes_the_whole_matched_group (test_cpu_baselines.CpuBaselinesTests.test_interruption_excludes_the_whole_matched_group) ... ok
+test_recreated_observation_has_same_prompt (test_cpu_baselines.CpuBaselinesTests.test_recreated_observation_has_same_prompt) ... ok
+test_snapshot_uses_one_call_and_records_stay_fallback (test_cpu_baselines.CpuBaselinesTests.test_snapshot_uses_one_call_and_records_stay_fallback) ... ok
+test_expired_deadline_never_contacts_model_or_identity_endpoint (test_cpu_evidence_regressions.ModelGuardTests.test_expired_deadline_never_contacts_model_or_identity_endpoint) ... ok
+test_model_request_uses_cpu_and_is_capped_by_remaining_time (test_cpu_evidence_regressions.ModelGuardTests.test_model_request_uses_cpu_and_is_capped_by_remaining_time) ... ok
+test_rejects_wrong_digest_gpu_or_uncounted_generation (test_cpu_evidence_regressions.ModelGuardTests.test_rejects_wrong_digest_gpu_or_uncounted_generation) ... ok
+test_limited_budget_freezes_balanced_heldout_decision_replays (test_cpu_evidence_regressions.ProtocolFreezeTests.test_limited_budget_freezes_balanced_heldout_decision_replays) ... ok
+test_replays_every_published_episode_and_rebuilds_tables (test_cpu_evidence_regressions.PublishedEvidenceTests.test_replays_every_published_episode_and_rebuilds_tables) ... ok
+test_tampered_turn_is_rejected_against_simulator (test_cpu_evidence_regressions.PublishedEvidenceTests.test_tampered_turn_is_rejected_against_simulator) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.850s
+
+OK
+observation-age: collected=24 ran=24 passed=24 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
+
+--- worksheet ---
+test_agrees_with_simulator_on_twenty_train_snapshots (test_answer_key.AnswerKeyTests.test_agrees_with_simulator_on_twenty_train_snapshots) ... ok
+test_clamps_both_boundaries (test_answer_key.AnswerKeyTests.test_clamps_both_boundaries) ... ok
+test_moves_into_collision (test_answer_key.AnswerKeyTests.test_moves_into_collision) ... ok
+test_safe_when_a_car_leaves_the_crossing (test_answer_key.AnswerKeyTests.test_safe_when_a_car_leaves_the_crossing) ... ok
+test_wrap_on_following_turn_and_keeps_unwrapped_body (test_answer_key.AnswerKeyTests.test_wrap_on_following_turn_and_keeps_unwrapped_body) ... ok
+test_budget_charges_for_forced_completion_and_failed_retry (test_thinking_budget.ThinkingBudgetTests.test_budget_charges_for_forced_completion_and_failed_retry) ... ok
+test_budget_cut_keeps_exact_reasoning_and_does_not_duplicate_opener (test_thinking_budget.ThinkingBudgetTests.test_budget_cut_keeps_exact_reasoning_and_does_not_duplicate_opener) ... ok
+test_budget_finished_reply_needs_no_completion (test_thinking_budget.ThinkingBudgetTests.test_budget_finished_reply_needs_no_completion) ... ok
+test_existing_worksheet_and_dtf_payloads_match_head_bytes (test_thinking_budget.ThinkingBudgetTests.test_existing_worksheet_and_dtf_payloads_match_head_bytes) ... ok
+test_one_parser_retry_and_cost_in_each_mode (test_thinking_budget.ThinkingBudgetTests.test_one_parser_retry_and_cost_in_each_mode) ... ok
+test_tokenizer_preloads_before_worksheet_executor (test_thinking_budget.ThinkingBudgetTests.test_tokenizer_preloads_before_worksheet_executor) ... ok
+test_unbudgeted_missing_final_answer_has_one_thinking_off_followup (test_thinking_budget.ThinkingBudgetTests.test_unbudgeted_missing_final_answer_has_one_thinking_off_followup) ... ok
+test_collection_defaults_to_test_resumes_and_protects_outputs (test_worksheet_experiment.WorksheetExperimentTests.test_collection_defaults_to_test_resumes_and_protects_outputs) ... ok
+test_collection_variants_and_tokens (test_worksheet_experiment.WorksheetExperimentTests.test_collection_variants_and_tokens) ... ok
+test_examples_are_deterministic_and_reject_any_non_train_row (test_worksheet_experiment.WorksheetExperimentTests.test_examples_are_deterministic_and_reject_any_non_train_row) ... ok
+test_examples_require_a_slow_car_in_a_destination_lane (test_worksheet_experiment.WorksheetExperimentTests.test_examples_require_a_slow_car_in_a_destination_lane) ... ok
+test_grade_correct_and_deviations (test_worksheet_experiment.WorksheetExperimentTests.test_grade_correct_and_deviations) ... ok
+test_parse_clean_messy_and_broken (test_worksheet_experiment.WorksheetExperimentTests.test_parse_clean_messy_and_broken) ... ok
+test_prompt_preserves_original_and_adds_mode_and_examples (test_worksheet_experiment.WorksheetExperimentTests.test_prompt_preserves_original_and_adds_mode_and_examples) ... ok
+test_report_marker_never_reaches_chat_payload (test_worksheet_experiment.WorksheetExperimentTests.test_report_marker_never_reaches_chat_payload) ... ok
+test_smoke_fake_runs_all_variants_on_train (test_worksheet_experiment.WorksheetExperimentTests.test_smoke_fake_runs_all_variants_on_train) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.327s
+
+OK
+worksheet: collected=21 ran=21 passed=21 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
+
+--- anticipatory ---
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/akashwudali/.cache/fontconfig
+	/Users/akashwudali/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/akashwudali/.cache/fontconfig
+	/Users/akashwudali/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/akashwudali/.cache/fontconfig
+	/Users/akashwudali/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/akashwudali/.cache/fontconfig
+	/Users/akashwudali/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+test_crash_cancels_pending_job (test_experiment.ExperimentTests.test_crash_cancels_pending_job) ... ok
+test_crash_clears_cached_moves (test_experiment.ExperimentTests.test_crash_clears_cached_moves) ... ok
+test_delayed_action_keeps_priority_over_same_turn_new_reply (test_experiment.ExperimentTests.test_delayed_action_keeps_priority_over_same_turn_new_reply) ... ok
+test_delayed_action_lands_exactly_and_reflex_plays_while_waiting (test_experiment.ExperimentTests.test_delayed_action_lands_exactly_and_reflex_plays_while_waiting) ... ok
+test_final_grid_uses_test_seeds_and_hazard_states_only (test_experiment.ExperimentTests.test_final_grid_uses_test_seeds_and_hazard_states_only) ... ok
+test_force_close_fits_real_adapter_time_window_envelope (test_experiment.ExperimentTests.test_force_close_fits_real_adapter_time_window_envelope) ... ok
+test_late_plan_drops_elapsed_slots (test_experiment.ExperimentTests.test_late_plan_drops_elapsed_slots) ... ok
+test_parallel_and_serial_runs_have_identical_jsonl (test_experiment.ExperimentTests.test_parallel_and_serial_runs_have_identical_jsonl) ... ok
+test_parity_warning_is_present_only_for_a_predicted_hazard (test_experiment.ExperimentTests.test_parity_warning_is_present_only_for_a_predicted_hazard) ... ok
+test_pilot_uses_dev_seeds_only (test_experiment.ExperimentTests.test_pilot_uses_dev_seeds_only) ... ok
+test_plan_overrides_reflex_then_hands_back (test_experiment.ExperimentTests.test_plan_overrides_reflex_then_hands_back) ... ok
+test_reruns_produce_identical_logs (test_experiment.ExperimentTests.test_reruns_produce_identical_logs) ... ok
+test_resume_retries_failed_attempts (test_experiment.ExperimentTests.test_resume_retries_failed_attempts) ... ok
+test_resume_skips_finished_cases (test_experiment.ExperimentTests.test_resume_skips_finished_cases) ... ok
+test_time_window_always_lands_same_turn_with_fake (test_experiment.ExperimentTests.test_time_window_always_lands_same_turn_with_fake) ... ok
+test_checker_on_twenty_snapshots (test_forecast.ForecastTests.test_checker_on_twenty_snapshots) ... ok
+test_fast_car_and_unwrapped_body (test_forecast.ForecastTests.test_fast_car_and_unwrapped_body) ... ok
+test_inactive_car (test_forecast.ForecastTests.test_inactive_car) ... ok
+test_speed_four_right_full_cycle (test_forecast.ForecastTests.test_speed_four_right_full_cycle) ... ok
+test_speed_six_left (test_forecast.ForecastTests.test_speed_six_left) ... ok
+test_wrap_at_each_edge_preserves_phase (test_forecast.ForecastTests.test_wrap_at_each_edge_preserves_phase) ... ok
+test_cache_store_get_clear_and_replace (test_planner.PlannerTests.test_cache_store_get_clear_and_replace) ... ok
+test_forecast_reports_zero_based_crash_and_stops_at_goal (test_planner.PlannerTests.test_forecast_reports_zero_based_crash_and_stops_at_goal) ... ok
+test_landing_state_matches_simulator_board (test_planner.PlannerTests.test_landing_state_matches_simulator_board) ... ok
+test_parse_last_plan_with_fences_and_extra_spaces (test_planner.PlannerTests.test_parse_last_plan_with_fences_and_extra_spaces) ... ok
+test_parse_rejects_wrong_length_extra_text_and_lowercase (test_planner.PlannerTests.test_parse_rejects_wrong_length_extra_text_and_lowercase) ... ok
+test_planner_reports_force_close_answer_budget (test_planner.PlannerTests.test_planner_reports_force_close_answer_budget) ... ok
+test_should_start_requires_time_strictly_beyond_the_margin (test_planner.PlannerTests.test_should_start_requires_time_strictly_beyond_the_margin) ... ok
+test_simulator_grade_resumes_reflex_and_checks_best_height (test_planner.PlannerTests.test_simulator_grade_resumes_reflex_and_checks_best_height) ... ok
+test_variants_preserve_board_and_have_one_answer_format (test_planner.PlannerTests.test_variants_preserve_board_and_have_one_answer_format) ... ok
+test_warning_matches_landing_prompt_for_each_variant (test_planner.PlannerTests.test_warning_matches_landing_prompt_for_each_variant) ... ok
+test_above_and_current_blocked_moves_down (test_reflex.ReflexTests.test_above_and_current_blocked_moves_down) ... ok
+test_above_blocked_stays (test_reflex.ReflexTests.test_above_blocked_stays) ... ok
+test_all_destinations_blocked_at_turn_three (test_reflex.ReflexTests.test_all_destinations_blocked_at_turn_three) ... ok
+test_all_free_climbs (test_reflex.ReflexTests.test_all_free_climbs) ... ok
+test_on_starting_shoulder_with_above_blocked_stays (test_reflex.ReflexTests.test_on_starting_shoulder_with_above_blocked_stays) ... ok
+test_reaching_lane_nine_ends_at_goal (test_reflex.ReflexTests.test_reaching_lane_nine_ends_at_goal) ... ok
+test_motivation_cli_writes_token_deadline_table_and_figure (test_reporting.ReportingTests.test_motivation_cli_writes_token_deadline_table_and_figure) ... ok
+test_reflex_checker_confirms_saved_prefixes_and_counts_hazard_actions (test_reporting.ReportingTests.test_reflex_checker_confirms_saved_prefixes_and_counts_hazard_actions) ... ok
+test_replay_rejects_corrupt_height_before_writing_frames (test_reporting.ReportingTests.test_replay_rejects_corrupt_height_before_writing_frames) ... ok
+test_replay_validates_both_conditions_and_renders_frames (test_reporting.ReportingTests.test_replay_validates_both_conditions_and_renders_frames) ... ok
+test_result_figures_render_from_small_aggregate (test_reporting.ReportingTests.test_result_figures_render_from_small_aggregate) ... ok
+test_short_search_matches_explicit_action_sequences (test_reporting.ReportingTests.test_short_search_matches_explicit_action_sequences) ... ok
+test_summary_joins_only_matched_snapshot_or_game_at_same_setting (test_reporting.ReportingTests.test_summary_joins_only_matched_snapshot_or_game_at_same_setting) ... ok
+test_traffic_visualization_writes_a_headless_png (test_reporting.ReportingTests.test_traffic_visualization_writes_a_headless_png) ... ok
+test_publishes_only_after_full_jsonl_is_written (test_snapshot_bank.SnapshotBankTests.test_publishes_only_after_full_jsonl_is_written) ... ok
+test_rejects_existing_output_without_starting_builder (test_snapshot_bank.SnapshotBankTests.test_rejects_existing_output_without_starting_builder) ... ok
+test_rejects_types_ranges_duplicates_and_pinned_seeds (test_snapshot_bank.SnapshotBankTests.test_rejects_types_ranges_duplicates_and_pinned_seeds) ... ok
+test_requires_each_difficulty_and_selector (test_snapshot_bank.SnapshotBankTests.test_requires_each_difficulty_and_selector) ... ok
+test_requires_explicit_raw_seed_for_final_selector (test_snapshot_bank.SnapshotBankTests.test_requires_explicit_raw_seed_for_final_selector) ... ok
+test_serialization_failure_leaves_no_public_or_staged_file (test_snapshot_bank.SnapshotBankTests.test_serialization_failure_leaves_no_public_or_staged_file) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 3.128s
+
+OK
+wrote 3 figures to /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmpvkwaylcb/figures
+7 finished cases -> /var/folders/k7/p7bz_rpj0xq6gwg34bww6frm0000gn/T/tmp8i067bdd/summary/final_agg.json, final_cases.csv
+Total snapshots: 2
+anticipatory: collected=51 ran=51 passed=51 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
+
+--- diagnose-then-fix ---
+test_failed_request_is_retried_and_a_cache_hit_keeps_logical_tokens (test_contracts.ClientContractTests.test_failed_request_is_retried_and_a_cache_hit_keeps_logical_tokens) ... ok
+test_provider_endpoint_and_payload_preserve_request_values (test_contracts.ClientContractTests.test_provider_endpoint_and_payload_preserve_request_values) ... ok
+test_provider_failures_return_empty_replies_and_record_attempts (test_contracts.ClientContractTests.test_provider_failures_return_empty_replies_and_record_attempts) ... ok
+test_counts_only_missing_requests_and_missing_budget_completions (test_contracts.DryRunAccountingTests.test_counts_only_missing_requests_and_missing_budget_completions) ... ok
+test_read_only_estimate_leaves_missing_cache_uncreated (test_contracts.DryRunAccountingTests.test_read_only_estimate_leaves_missing_cache_uncreated) ... ok
+test_empty_or_different_board_sets_have_no_interval (test_contracts.PairedIntervalTests.test_empty_or_different_board_sets_have_no_interval) ... ok
+test_mixed_deltas_are_seeded_and_order_independent (test_contracts.PairedIntervalTests.test_mixed_deltas_are_seeded_and_order_independent) ... ok
+test_uniform_improvement_has_a_point_interval (test_contracts.PairedIntervalTests.test_uniform_improvement_has_a_point_interval) ... ok
+test_split_isolation (test_dtf.BoardTests.test_split_isolation) ... ok
+test_switches_change_only_their_field (test_dtf.BoardTests.test_switches_change_only_their_field) ... ok
+test_targeted_examples_are_train_only (test_dtf.BoardTests.test_targeted_examples_are_train_only) ... ok
+test_budgeted_dtf_routes_reading_and_worksheet (test_dtf.CLITests.test_budgeted_dtf_routes_reading_and_worksheet) ... ok
+test_dry_runs_do_not_create_clients_or_outputs (test_dtf.CLITests.test_dry_runs_do_not_create_clients_or_outputs) ... ok
+test_bootstrap_gate_reverts_when_improvement_is_uncertain (test_dtf.LoopTests.test_bootstrap_gate_reverts_when_improvement_is_uncertain) ... ok
+test_controls (test_dtf.LoopTests.test_controls) ... ok
+test_end_to_end_keeps_improvement (test_dtf.LoopTests.test_end_to_end_keeps_improvement) ... ok
+test_lanes_guard_reverts (test_dtf.LoopTests.test_lanes_guard_reverts) ... ok
+test_off_menu_logged_and_stops (test_dtf.LoopTests.test_off_menu_logged_and_stops) ... ok
+test_repeated_switch_is_invalid (test_dtf.LoopTests.test_repeated_switch_is_invalid) ... ok
+test_small_improvement_reverts (test_dtf.LoopTests.test_small_improvement_reverts) ... ok
+test_binding_uses_model_labels (test_dtf.ProbeTests.test_binding_uses_model_labels) ... ok
+test_fake_worksheet_and_timing (test_dtf.ProbeTests.test_fake_worksheet_and_timing) ... ok
+test_first_stage_tie_break_order_and_validation_only (test_dtf.ReportTests.test_first_stage_tie_break_order_and_validation_only) ... ok
+test_fixer_prompts_exclude_test_content_and_blind_diagnosis (test_dtf.ReportTests.test_fixer_prompts_exclude_test_content_and_blind_diagnosis) ... ok
+test_threshold_equality_passes_and_timing_can_fail (test_dtf.ReportTests.test_threshold_equality_passes_and_timing_can_fail) ... ok
+test_completed_worksheet_and_forced_completion_are_cached (test_runtime.CacheTests.test_completed_worksheet_and_forced_completion_are_cached) ... ok
+test_first_fifty_gate_errors_and_malformed (test_runtime.CacheTests.test_first_fifty_gate_errors_and_malformed) ... ok
+test_reuse_exact_payload_and_dry_run_skip (test_runtime.CacheTests.test_reuse_exact_payload_and_dry_run_skip) ... ok
+test_failed_preflights_never_start_worker_or_manage_pod (test_runtime.PodScriptTests.test_failed_preflights_never_start_worker_or_manage_pod) ... ok
+test_hup_is_ignored_by_runner_and_worker (test_runtime.PodScriptTests.test_hup_is_ignored_by_runner_and_worker) ... ok
+test_pack_gzips_and_omits_results_that_are_still_too_large (test_runtime.PodScriptTests.test_pack_gzips_and_omits_results_that_are_still_too_large) ... ok
+test_trap_preserves_results_before_push_then_removes_or_stops (test_runtime.PodScriptTests.test_trap_preserves_results_before_push_then_removes_or_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 22.768s
+
+OK
+diagnose-then-fix: collected=32 ran=32 passed=32 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
+
+--- frozen-baselines ---
+test_actor_model_no_thinking_current_state_and_frozen_prompt (test_baselines.AgentTests.test_actor_model_no_thinking_current_state_and_frozen_prompt) ... ok
+test_advisor_distinct_model_keeps_truncated_thinking (test_baselines.AgentTests.test_advisor_distinct_model_keeps_truncated_thinking) ... ok
+test_invalid_or_failed_actor_output_preserved (test_baselines.AgentTests.test_invalid_or_failed_actor_output_preserved) ... ok
+test_reasoner_prompt_keeps_three_past_actions_as_outcomes (test_baselines.AgentTests.test_reasoner_prompt_keeps_three_past_actions_as_outcomes) ... ok
+test_30_jobs_same_five_seeds_and_descending_cutoffs (test_baselines.BatchTests.test_30_jobs_same_five_seeds_and_descending_cutoffs) ... ok
+test_interrupt_preserves_the_partial_log (test_baselines.BatchTests.test_interrupt_preserves_the_partial_log) ... Started seed=0 time_pressure=256
+ok
+test_missing_grid_cells_and_missing_completed_logs_are_not_success (test_baselines.BatchTests.test_missing_grid_cells_and_missing_completed_logs_are_not_success) ... ok
+test_plots_replay_real_log_and_keep_missing_cells_as_gaps (test_baselines.BatchTests.test_plots_replay_real_log_and_keep_missing_cells_as_gaps) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=6 action=U collision=False
+seed=0 tp=8 turn=7 action=U collision=False
+seed=0 tp=8 turn=8 action=U collision=True
+seed=0 tp=8 turn=9 action=U collision=False
+seed=0 tp=8 turn=10 action=U collision=False
+seed=0 tp=8 turn=11 action=U collision=False
+seed=0 tp=8 turn=12 action=U collision=True
+seed=0 tp=8 turn=13 action=U collision=False
+seed=0 tp=8 turn=14 action=U collision=False
+seed=0 tp=8 turn=15 action=U collision=False
+seed=0 tp=8 turn=16 action=U collision=True
+seed=0 tp=8 turn=17 action=U collision=False
+seed=0 tp=8 turn=18 action=U collision=False
+seed=0 tp=8 turn=19 action=U collision=False
+seed=0 tp=8 turn=20 action=U collision=True
+seed=0 tp=8 turn=21 action=U collision=False
+seed=0 tp=8 turn=22 action=U collision=False
+seed=0 tp=8 turn=23 action=U collision=False
+seed=0 tp=8 turn=24 action=U collision=True
+seed=0 tp=8 turn=25 action=U collision=False
+seed=0 tp=8 turn=26 action=U collision=False
+seed=0 tp=8 turn=27 action=U collision=False
+seed=0 tp=8 turn=28 action=U collision=True
+seed=0 tp=8 turn=29 action=U collision=False
+seed=0 tp=8 turn=30 action=U collision=False
+seed=0 tp=8 turn=31 action=U collision=False
+seed=0 tp=8 turn=32 action=U collision=True
+seed=0 tp=8 turn=33 action=U collision=False
+seed=0 tp=8 turn=34 action=U collision=False
+seed=0 tp=8 turn=35 action=U collision=False
+seed=0 tp=8 turn=36 action=U collision=True
+seed=0 tp=8 turn=37 action=U collision=False
+seed=0 tp=8 turn=38 action=U collision=False
+seed=0 tp=8 turn=39 action=U collision=False
+seed=0 tp=8 turn=40 action=U collision=True
+seed=0 tp=8 turn=41 action=U collision=False
+seed=0 tp=8 turn=42 action=U collision=False
+seed=0 tp=8 turn=43 action=U collision=False
+seed=0 tp=8 turn=44 action=U collision=True
+seed=0 tp=8 turn=45 action=U collision=False
+seed=0 tp=8 turn=46 action=U collision=False
+seed=0 tp=8 turn=47 action=U collision=False
+seed=0 tp=8 turn=48 action=U collision=True
+seed=0 tp=8 turn=49 action=U collision=False
+seed=0 tp=8 turn=50 action=U collision=False
+seed=0 tp=8 turn=51 action=U collision=False
+seed=0 tp=8 turn=52 action=U collision=True
+seed=0 tp=8 turn=53 action=U collision=False
+seed=0 tp=8 turn=54 action=U collision=False
+seed=0 tp=8 turn=55 action=U collision=False
+seed=0 tp=8 turn=56 action=U collision=True
+seed=0 tp=8 turn=57 action=U collision=False
+seed=0 tp=8 turn=58 action=U collision=False
+seed=0 tp=8 turn=59 action=U collision=False
+seed=0 tp=8 turn=60 action=U collision=True
+seed=0 tp=8 turn=61 action=U collision=False
+seed=0 tp=8 turn=62 action=U collision=False
+seed=0 tp=8 turn=63 action=U collision=False
+seed=0 tp=8 turn=64 action=U collision=True
+seed=0 tp=8 turn=65 action=U collision=False
+seed=0 tp=8 turn=66 action=U collision=False
+seed=0 tp=8 turn=67 action=U collision=False
+seed=0 tp=8 turn=68 action=U collision=True
+seed=0 tp=8 turn=69 action=U collision=False
+seed=0 tp=8 turn=70 action=U collision=False
+seed=0 tp=8 turn=71 action=U collision=False
+seed=0 tp=8 turn=72 action=U collision=True
+seed=0 tp=8 turn=73 action=U collision=False
+seed=0 tp=8 turn=74 action=U collision=False
+seed=0 tp=8 turn=75 action=U collision=False
+seed=0 tp=8 turn=76 action=U collision=True
+seed=0 tp=8 turn=77 action=U collision=False
+seed=0 tp=8 turn=78 action=U collision=False
+seed=0 tp=8 turn=79 action=U collision=False
+seed=0 tp=8 turn=80 action=U collision=True
+seed=0 tp=8 turn=81 action=U collision=False
+seed=0 tp=8 turn=82 action=U collision=False
+seed=0 tp=8 turn=83 action=U collision=False
+seed=0 tp=8 turn=84 action=U collision=True
+seed=0 tp=8 turn=85 action=U collision=False
+seed=0 tp=8 turn=86 action=U collision=False
+seed=0 tp=8 turn=87 action=U collision=False
+seed=0 tp=8 turn=88 action=U collision=True
+seed=0 tp=8 turn=89 action=U collision=False
+seed=0 tp=8 turn=90 action=U collision=False
+seed=0 tp=8 turn=91 action=U collision=False
+seed=0 tp=8 turn=92 action=U collision=True
+seed=0 tp=8 turn=93 action=U collision=False
+seed=0 tp=8 turn=94 action=U collision=False
+seed=0 tp=8 turn=95 action=U collision=False
+seed=0 tp=8 turn=96 action=U collision=True
+seed=0 tp=8 turn=97 action=U collision=False
+seed=0 tp=8 turn=98 action=U collision=False
+seed=0 tp=8 turn=99 action=U collision=False
+seed=0 tp=8 turn=100 action=U collision=True
+ok
+test_resume_rejects_implementation_hash_mismatch_before_attempt (test_baselines.BatchTests.test_resume_rejects_implementation_hash_mismatch_before_attempt) ... ok
+test_retry_preserves_failed_attempt_and_checks_frozen_settings (test_baselines.BatchTests.test_retry_preserves_failed_attempt_and_checks_frozen_settings) ... Started seed=0 time_pressure=256
+Finished seed=0 time_pressure=256 status=failed
+Started seed=1 time_pressure=256
+Finished seed=1 time_pressure=256 status=failed
+Started seed=2 time_pressure=256
+Finished seed=2 time_pressure=256 status=failed
+Started seed=3 time_pressure=256
+Finished seed=3 time_pressure=256 status=failed
+Started seed=4 time_pressure=256
+Finished seed=4 time_pressure=256 status=failed
+Started seed=0 time_pressure=128
+Finished seed=0 time_pressure=128 status=failed
+Started seed=1 time_pressure=128
+Finished seed=1 time_pressure=128 status=failed
+Started seed=2 time_pressure=128
+Finished seed=2 time_pressure=128 status=failed
+Started seed=3 time_pressure=128
+Finished seed=3 time_pressure=128 status=failed
+Started seed=4 time_pressure=128
+Finished seed=4 time_pressure=128 status=failed
+Started seed=0 time_pressure=64
+Finished seed=0 time_pressure=64 status=failed
+Started seed=1 time_pressure=64
+Finished seed=1 time_pressure=64 status=failed
+Started seed=2 time_pressure=64
+Finished seed=2 time_pressure=64 status=failed
+Started seed=3 time_pressure=64
+Finished seed=3 time_pressure=64 status=failed
+Started seed=4 time_pressure=64
+Finished seed=4 time_pressure=64 status=failed
+Started seed=0 time_pressure=32
+Finished seed=0 time_pressure=32 status=failed
+Started seed=1 time_pressure=32
+Finished seed=1 time_pressure=32 status=failed
+Started seed=2 time_pressure=32
+Finished seed=2 time_pressure=32 status=failed
+Started seed=3 time_pressure=32
+Finished seed=3 time_pressure=32 status=failed
+Started seed=4 time_pressure=32
+Finished seed=4 time_pressure=32 status=failed
+Started seed=0 time_pressure=16
+Finished seed=0 time_pressure=16 status=failed
+Started seed=1 time_pressure=16
+Finished seed=1 time_pressure=16 status=failed
+Started seed=2 time_pressure=16
+Finished seed=2 time_pressure=16 status=failed
+Started seed=3 time_pressure=16
+Finished seed=3 time_pressure=16 status=failed
+Started seed=4 time_pressure=16
+Finished seed=4 time_pressure=16 status=failed
+Started seed=0 time_pressure=8
+Finished seed=0 time_pressure=8 status=failed
+Started seed=1 time_pressure=8
+Finished seed=1 time_pressure=8 status=failed
+Started seed=2 time_pressure=8
+Finished seed=2 time_pressure=8 status=failed
+Started seed=3 time_pressure=8
+Finished seed=3 time_pressure=8 status=failed
+Started seed=4 time_pressure=8
+Finished seed=4 time_pressure=8 status=failed
+ok
+test_scheduler_order_and_resume_without_extra_model_calls (test_baselines.BatchTests.test_scheduler_order_and_resume_without_extra_model_calls) ... Started seed=0 time_pressure=256
+Finished seed=0 time_pressure=256 status=completed
+Started seed=1 time_pressure=256
+Finished seed=1 time_pressure=256 status=completed
+Started seed=2 time_pressure=256
+Finished seed=2 time_pressure=256 status=completed
+Started seed=3 time_pressure=256
+Finished seed=3 time_pressure=256 status=completed
+Started seed=4 time_pressure=256
+Finished seed=4 time_pressure=256 status=completed
+Started seed=0 time_pressure=128
+Finished seed=0 time_pressure=128 status=completed
+Started seed=1 time_pressure=128
+Finished seed=1 time_pressure=128 status=completed
+Started seed=2 time_pressure=128
+Finished seed=2 time_pressure=128 status=completed
+Started seed=3 time_pressure=128
+Finished seed=3 time_pressure=128 status=completed
+Started seed=4 time_pressure=128
+Finished seed=4 time_pressure=128 status=completed
+Started seed=0 time_pressure=64
+Finished seed=0 time_pressure=64 status=completed
+Started seed=1 time_pressure=64
+Finished seed=1 time_pressure=64 status=completed
+Started seed=2 time_pressure=64
+Finished seed=2 time_pressure=64 status=completed
+Started seed=3 time_pressure=64
+Finished seed=3 time_pressure=64 status=completed
+Started seed=4 time_pressure=64
+Finished seed=4 time_pressure=64 status=completed
+Started seed=0 time_pressure=32
+Finished seed=0 time_pressure=32 status=completed
+Started seed=1 time_pressure=32
+Finished seed=1 time_pressure=32 status=completed
+Started seed=2 time_pressure=32
+Finished seed=2 time_pressure=32 status=completed
+Started seed=3 time_pressure=32
+Finished seed=3 time_pressure=32 status=completed
+Started seed=4 time_pressure=32
+Finished seed=4 time_pressure=32 status=completed
+Started seed=0 time_pressure=16
+Finished seed=0 time_pressure=16 status=completed
+Started seed=1 time_pressure=16
+Finished seed=1 time_pressure=16 status=completed
+Started seed=2 time_pressure=16
+Finished seed=2 time_pressure=16 status=completed
+Started seed=3 time_pressure=16
+Finished seed=3 time_pressure=16 status=completed
+Started seed=4 time_pressure=16
+Finished seed=4 time_pressure=16 status=completed
+Started seed=0 time_pressure=8
+Finished seed=0 time_pressure=8 status=completed
+Started seed=1 time_pressure=8
+Finished seed=1 time_pressure=8 status=completed
+Started seed=2 time_pressure=8
+Finished seed=2 time_pressure=8 status=completed
+Started seed=3 time_pressure=8
+Finished seed=3 time_pressure=8 status=completed
+Started seed=4 time_pressure=8
+Finished seed=4 time_pressure=8 status=completed
+ok
+test_actor_network_error_is_not_a_game_of_fallback_stays (test_baselines.EpisodeTests.test_actor_network_error_is_not_a_game_of_fallback_stays) ... ok
+test_advisor_refresh_after_last_short_chunk_uses_new_state (test_baselines.EpisodeTests.test_advisor_refresh_after_last_short_chunk_uses_new_state) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+ok
+test_failed_or_empty_generation_does_not_invent_moves (test_baselines.EpisodeTests.test_failed_or_empty_generation_does_not_invent_moves) ... ok
+test_goal_counts_y9_despite_empty_terminal_observation (test_baselines.EpisodeTests.test_goal_counts_y9_despite_empty_terminal_observation) ... ok
+test_interrupt_preserves_collision_count_and_does_not_rank_partial (test_baselines.EpisodeTests.test_interrupt_preserves_collision_count_and_does_not_rank_partial) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+ok
+test_timeout_reward_gzip_replay_and_all_model_evidence (test_baselines.EpisodeTests.test_timeout_reward_gzip_replay_and_all_model_evidence) ... seed=0 tp=8 turn=1 action=U collision=False
+seed=0 tp=8 turn=2 action=U collision=False
+seed=0 tp=8 turn=3 action=U collision=False
+seed=0 tp=8 turn=4 action=U collision=True
+seed=0 tp=8 turn=5 action=U collision=False
+seed=0 tp=8 turn=6 action=U collision=False
+seed=0 tp=8 turn=7 action=U collision=False
+seed=0 tp=8 turn=8 action=U collision=True
+seed=0 tp=8 turn=9 action=U collision=False
+seed=0 tp=8 turn=10 action=U collision=False
+seed=0 tp=8 turn=11 action=U collision=False
+seed=0 tp=8 turn=12 action=U collision=True
+seed=0 tp=8 turn=13 action=U collision=False
+seed=0 tp=8 turn=14 action=U collision=False
+seed=0 tp=8 turn=15 action=U collision=False
+seed=0 tp=8 turn=16 action=U collision=True
+seed=0 tp=8 turn=17 action=U collision=False
+seed=0 tp=8 turn=18 action=U collision=False
+seed=0 tp=8 turn=19 action=U collision=False
+seed=0 tp=8 turn=20 action=U collision=True
+seed=0 tp=8 turn=21 action=U collision=False
+seed=0 tp=8 turn=22 action=U collision=False
+seed=0 tp=8 turn=23 action=U collision=False
+seed=0 tp=8 turn=24 action=U collision=True
+seed=0 tp=8 turn=25 action=U collision=False
+seed=0 tp=8 turn=26 action=U collision=False
+seed=0 tp=8 turn=27 action=U collision=False
+seed=0 tp=8 turn=28 action=U collision=True
+seed=0 tp=8 turn=29 action=U collision=False
+seed=0 tp=8 turn=30 action=U collision=False
+seed=0 tp=8 turn=31 action=U collision=False
+seed=0 tp=8 turn=32 action=U collision=True
+seed=0 tp=8 turn=33 action=U collision=False
+seed=0 tp=8 turn=34 action=U collision=False
+seed=0 tp=8 turn=35 action=U collision=False
+seed=0 tp=8 turn=36 action=U collision=True
+seed=0 tp=8 turn=37 action=U collision=False
+seed=0 tp=8 turn=38 action=U collision=False
+seed=0 tp=8 turn=39 action=U collision=False
+seed=0 tp=8 turn=40 action=U collision=True
+seed=0 tp=8 turn=41 action=U collision=False
+seed=0 tp=8 turn=42 action=U collision=False
+seed=0 tp=8 turn=43 action=U collision=False
+seed=0 tp=8 turn=44 action=U collision=True
+seed=0 tp=8 turn=45 action=U collision=False
+seed=0 tp=8 turn=46 action=U collision=False
+seed=0 tp=8 turn=47 action=U collision=False
+seed=0 tp=8 turn=48 action=U collision=True
+seed=0 tp=8 turn=49 action=U collision=False
+seed=0 tp=8 turn=50 action=U collision=False
+seed=0 tp=8 turn=51 action=U collision=False
+seed=0 tp=8 turn=52 action=U collision=True
+seed=0 tp=8 turn=53 action=U collision=False
+seed=0 tp=8 turn=54 action=U collision=False
+seed=0 tp=8 turn=55 action=U collision=False
+seed=0 tp=8 turn=56 action=U collision=True
+seed=0 tp=8 turn=57 action=U collision=False
+seed=0 tp=8 turn=58 action=U collision=False
+seed=0 tp=8 turn=59 action=U collision=False
+seed=0 tp=8 turn=60 action=U collision=True
+seed=0 tp=8 turn=61 action=U collision=False
+seed=0 tp=8 turn=62 action=U collision=False
+seed=0 tp=8 turn=63 action=U collision=False
+seed=0 tp=8 turn=64 action=U collision=True
+seed=0 tp=8 turn=65 action=U collision=False
+seed=0 tp=8 turn=66 action=U collision=False
+seed=0 tp=8 turn=67 action=U collision=False
+seed=0 tp=8 turn=68 action=U collision=True
+seed=0 tp=8 turn=69 action=U collision=False
+seed=0 tp=8 turn=70 action=U collision=False
+seed=0 tp=8 turn=71 action=U collision=False
+seed=0 tp=8 turn=72 action=U collision=True
+seed=0 tp=8 turn=73 action=U collision=False
+seed=0 tp=8 turn=74 action=U collision=False
+seed=0 tp=8 turn=75 action=U collision=False
+seed=0 tp=8 turn=76 action=U collision=True
+seed=0 tp=8 turn=77 action=U collision=False
+seed=0 tp=8 turn=78 action=U collision=False
+seed=0 tp=8 turn=79 action=U collision=False
+seed=0 tp=8 turn=80 action=U collision=True
+seed=0 tp=8 turn=81 action=U collision=False
+seed=0 tp=8 turn=82 action=U collision=False
+seed=0 tp=8 turn=83 action=U collision=False
+seed=0 tp=8 turn=84 action=U collision=True
+seed=0 tp=8 turn=85 action=U collision=False
+seed=0 tp=8 turn=86 action=U collision=False
+seed=0 tp=8 turn=87 action=U collision=False
+seed=0 tp=8 turn=88 action=U collision=True
+seed=0 tp=8 turn=89 action=U collision=False
+seed=0 tp=8 turn=90 action=U collision=False
+seed=0 tp=8 turn=91 action=U collision=False
+seed=0 tp=8 turn=92 action=U collision=True
+seed=0 tp=8 turn=93 action=U collision=False
+seed=0 tp=8 turn=94 action=U collision=False
+seed=0 tp=8 turn=95 action=U collision=False
+seed=0 tp=8 turn=96 action=U collision=True
+seed=0 tp=8 turn=97 action=U collision=False
+seed=0 tp=8 turn=98 action=U collision=False
+seed=0 tp=8 turn=99 action=U collision=False
+seed=0 tp=8 turn=100 action=U collision=True
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.734s
+
+OK
+frozen-baselines: collected=17 ran=17 passed=17 failures=0 errors=0 skipped=0 expected_failures=0 unexpected_successes=0
